@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { environment } from '../../../environments/environment';
 import { OG_IMAGE, SeoPage, SITE_NAME, pageUrl } from './seo.constants';
 
 const JSON_LD_ID = 'seo-jsonld';
@@ -18,7 +19,8 @@ export class SeoService {
   update(page: SeoPage): void {
     const fullTitle = `${page.title} | ${SITE_NAME}`;
     const url = pageUrl(page.path);
-    const robots = page.noindex ? 'noindex, nofollow' : 'index, follow';
+    const hidden = page.noindex || environment.preview;
+    const robots = hidden ? 'noindex, nofollow' : 'index, follow';
 
     this.title.setTitle(fullTitle);
     this.setName('description', page.description);

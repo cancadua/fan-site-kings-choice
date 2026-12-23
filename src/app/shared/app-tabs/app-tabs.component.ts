@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { Location, isPlatformBrowser } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -24,6 +24,7 @@ let nextTabsId = 0;
 })
 export class AppTabsComponent {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly location = inject(Location);
   private readonly tabsContainer =
     viewChild<ElementRef<HTMLElement>>('tabsContainer');
   private readonly tabsWrapper =
@@ -75,6 +76,11 @@ export class AppTabsComponent {
   protected get activeTabId(): string | null {
     const activeTab = this.activeTab();
     return activeTab ? this.tabId(activeTab) : null;
+  }
+
+  /** Includes the base href, so the links also work when the site is served from a subfolder. */
+  protected href(tab: ContentTab): string {
+    return this.location.prepareExternalUrl(this.tabHref()(tab));
   }
 
   protected tabId(tab: ContentTab): string {

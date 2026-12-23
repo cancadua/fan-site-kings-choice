@@ -4,7 +4,7 @@
       <a
         role="tab"
         [id]="tabId(tab)"
-        [href]="tabHref()(tab)"
+        [href]="href(tab)"
         [class.active]="tab.value === activeTab()?.value"
         [attr.aria-selected]="tab.value === activeTab()?.value"
         [attr.aria-controls]="panelId"
@@ -33,7 +33,7 @@
     @if (prevTab; as prev) {
       <a
         class="tab-pager__link tab-pager__link--prev"
-        [href]="tabHref()(prev)"
+        [href]="href(prev)"
         (click)="onTabClick($event, prev, true)"
       >
         <app-icon name="chevronLeft" />
@@ -46,7 +46,7 @@
     @if (nextTab; as next) {
       <a
         class="tab-pager__link tab-pager__link--next"
-        [href]="tabHref()(next)"
+        [href]="href(next)"
         (click)="onTabClick($event, next, true)"
       >
         <span class="tab-pager__text">

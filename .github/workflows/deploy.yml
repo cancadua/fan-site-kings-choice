@@ -1,9 +1,13 @@
 name: Deploy to GitHub Pages
 
+# Every run publishes both versions together: production from `main` at / and the preview from
+# `develop` at /dev/. If either build fails, nothing is published and the live site stays as it is.
+
 on:
   push:
     branches:
       - main
+      - develop
   workflow_dispatch:
 
 # angular-cli-ghpages pushes a commit to the gh-pages branch,
@@ -21,39 +25,58 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout production (main)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          path: main
+
+      - name: Checkout preview (develop)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: develop
+          path: develop
 
       - name: Setup Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '24'
           cache: 'npm'
+          cache-dependency-path: '*/package-lock.json'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build production
+        working-directory: main
+        run: npm ci && npm run build
 
-      - name: Build project
-        run: npm run build
+      - name: Build preview
+        working-directory: develop
+        run: npm ci && npm run build:dev
 
       # Public pages are prerendered to real HTML files (HTTP 200). Anything else, such as the
       # login/alliance tools or an unknown URL, is served by the 404.html fallback, which must be
       # the client-only shell (index.csr.html), not the prerendered home page.
-      - name: Add client-side fallback page
-        run: cp dist/kings-choice/browser/index.csr.html dist/kings-choice/browser/404.html
+      - name: Put both versions together
+        run: |
+          mv main/dist/kings-choice/browser site
+          cp site/index.csr.html site/404.html
+          test ! -e site/dev
+          mv develop/dist/kings-choice/browser site/dev
+          grep -q '<base href="/"' site/index.html
+          grep -q '<base href="/dev/"' site/dev/index.html
+          grep -q 'kc-dev-gate' site/dev/index.html
+          ! grep -rq 'kc-dev-gate' --include='*.html' --exclude-dir=dev site
 
-      # --dir must point at the browser bundle: @angular/build:application
-      # emits dist/kings-choice/browser/, not dist/kings-choice/.
       # --name/--email are required: the runner has no git identity, and
       # without one `git commit` fails inside gh-pages.
       - name: Deploy to GitHub Pages
+        working-directory: main
         run: >-
           npx angular-cli-ghpages
-          --dir=dist/kings-choice/browser
+          --dir=../site
           --cname=kc-lords-tavern.com
           --no-notfound
           --name="github-actions[bot]"
           --email="41898282+github-actions[bot]@users.noreply.github.com"
-          --message="deploy: ${{ github.sha }}"
+          --message="deploy: ${{ github.ref_name }} ${{ github.sha }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

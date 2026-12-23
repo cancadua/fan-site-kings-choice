@@ -2,11 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
   model,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { AppIconComponent } from '../app-icon/app-icon.component';
 import { KeyFactsComponent } from '../key-facts/key-facts.component';
 import { NavHubArticleHeaderComponent } from './nav-hub-article-header.component';
@@ -30,6 +31,8 @@ import { NavHubItem } from './nav-hub.schema';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavHubComponent<T extends string = string> {
+  private readonly location = inject(Location);
+
   title = input.required<string>();
   subtitle = input('');
   navLabel = input('Sections');
@@ -55,6 +58,11 @@ export class NavHubComponent<T extends string = string> {
 
   get activeItem(): NavHubItem<T> | undefined {
     return this.items().find((item) => item.id === this.activeId());
+  }
+
+  /** Includes the base href, so the links also work when the site is served from a subfolder. */
+  protected href(id: T): string {
+    return this.location.prepareExternalUrl(this.itemHref()(id));
   }
 
   protected onQuery(event: Event): void {

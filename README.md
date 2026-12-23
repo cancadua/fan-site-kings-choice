@@ -94,6 +94,10 @@ npm run format
 
 This project is deployed to GitHub Pages and served from the custom domain `kc-lords-tavern.com` (DNS managed at OVH, `CNAME` written by the deploy workflow). The deployment is managed via the Angular CLI GitHub Pages plugin (`angular-cli-ghpages`).
 
+### Preview (`/dev/`)
+
+The `develop` branch is published at `kc-lords-tavern.com/dev/` by the same workflow. A push to `main` or `develop` rebuilds and publishes both. The preview asks for an access code (`scripts/prepare-dev.mjs`), is hidden from search engines, and has the API and analytics turned off (`src/environments/environment.dev.ts`), so sign-in, alliance tools and shared maps don't work there. The code screen is not real protection: never put secrets on `develop`.
+
 ## 🤝 Contributing
 
 When adding new features or components:
