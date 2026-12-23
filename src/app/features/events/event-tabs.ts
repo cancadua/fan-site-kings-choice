@@ -1,5 +1,6 @@
 import { Event } from '../../core/enums/events';
 import { ContentTab } from '../../shared/app-tabs/app-tabs.schema';
+import { MasqueradeBallTabs } from './masquerade-ball/masquerade-ball.schema';
 import { RealmRevivalTabs } from './realm-revival/realm-revival.schema';
 import { ReapWhatYouSowTabs } from './reap-what-you-sow/reap-what-you-sow.schema';
 import { SchoolOfAthensTabs } from './school-of-athens/school-of-athens.schema';
@@ -17,6 +18,7 @@ export const EVENT_TABS: Record<Event, ContentTab[]> = {
   [Event.SiegeOfTheUndead]: SiegeOfTheUndeadTabs,
   [Event.RealmRevival]: RealmRevivalTabs,
   [Event.SpiceRoad]: SpiceRoadTabs,
+  [Event.MasqueradeBall]: MasqueradeBallTabs,
 };
 
 /** URL of an event guide (its default tab). */

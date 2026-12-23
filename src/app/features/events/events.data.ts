@@ -197,4 +197,18 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
       { icon: 'users', label: 'Alliance', value: 'Giant Carriage · 1 h' },
     ],
   },
+  {
+    id: Event.MasqueradeBall,
+    reviewed: '2026-12-23',
+    title: 'Masquerade Ball',
+    subtitle: 'Mask Duel Ranking Event',
+    icon: 'mask',
+    tags: ['Server', 'Cross-Server'],
+    facts: [
+      { icon: 'calendar', label: 'Duration', value: '3 days · 09:00–21:00' },
+      { icon: 'zap', label: 'Chances', value: 'Max 16 · +2 / 30 min' },
+      { icon: 'users', label: 'Lineup', value: '5 Lovers · 5 masks' },
+      { icon: 'trophy', label: 'Win', value: '100 + up to 27 bonus' },
+    ],
+  },
 ];

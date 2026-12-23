@@ -6,4 +6,5 @@ export enum Event {
   SiegeOfTheUndead = 'siege-of-the-undead',
   RealmRevival = 'realm-revival',
   SpiceRoad = 'spice-road',
+  MasqueradeBall = 'masquerade-ball',
 }

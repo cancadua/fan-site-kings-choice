@@ -42,4 +42,9 @@ export const EventsData: EventData[] = [
     value: Event.SpiceRoad,
     image: '',
   },
+  {
+    name: 'Masquerade Ball',
+    value: Event.MasqueradeBall,
+    image: '',
+  },
 ];
