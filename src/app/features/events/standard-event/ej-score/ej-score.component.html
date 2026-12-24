@@ -1,0 +1,181 @@
+<div class="ej">
+  <div>
+    <app-content-section heading="Your energy">
+      @for (field of fields(); track field.key) {
+        <ng-container
+          [ngTemplateOutlet]="row"
+          [ngTemplateOutletContext]="{ $implicit: field }"
+        />
+      }
+      <label class="ej__switch">
+        <input
+          #mode
+          type="checkbox"
+          role="switch"
+          [checked]="plan().journeyMode"
+          (change)="toggleJourneyMode(mode.checked)"
+        />
+        <span class="ej__label">
+          Journey Mode
+          <small>10% more Journey Points, no event points</small>
+        </span>
+      </label>
+      @if (plan().journeyMode) {
+        <ng-container
+          [ngTemplateOutlet]="row"
+          [ngTemplateOutletContext]="{ $implicit: journeyModeField() }"
+        />
+      }
+    </app-content-section>
+    <!-- Phones: the result stays in view while the fields change. -->
+    <p class="ej__bar" aria-hidden="true">
+      <strong>{{ score() | number }}</strong> points ·
+      {{ energy() | number }} energy
+    </p>
+  </div>
+
+  <div>
+    <app-content-section heading="Your EJ score">
+      <div aria-live="polite">
+        <p class="ej__score">
+          <strong>{{ score() | number }}</strong> Journey Points
+        </p>
+        <dl class="ej__facts">
+          <div>
+            <dt>{{ data().resource }}</dt>
+            <dd>{{ energy() | number }}</dd>
+          </div>
+          <div>
+            <dt>Quests done</dt>
+            <dd>{{ reachedCount() }} of {{ quests().length }}</dd>
+          </div>
+          @if (plan().journeyMode) {
+            <div>
+              <dt>From Journey Mode</dt>
+              <dd>+{{ bonus() | number }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+      @if (next(); as next) {
+        <app-content-note>
+          {{ next.items | number }} more
+          {{ next.items === 1 ? 'item' : 'items' }} and you reach the quest at
+          {{ next.energy | number }} energy, worth +{{ next.points | number }}.
+          The next {{ itemSample }} items together bring +{{
+            sampleGain() | number
+          }}.
+        </app-content-note>
+      } @else {
+        <app-content-note>
+          That is the last quest. More energy brings no more Journey Points.
+        </app-content-note>
+      }
+    </app-content-section>
+
+    <app-content-section heading="Items for a goal">
+      <label class="ej__goal">
+        <span class="ej__label">Journey Points you want</span>
+        <input
+          #goalInput
+          type="number"
+          inputmode="numeric"
+          min="0"
+          placeholder="e.g. 500000"
+          (input)="setGoal(goalInput)"
+        />
+      </label>
+      @if (goalPlan(); as plan) {
+        <p class="ej__answer" aria-live="polite">
+          @if (plan.items) {
+            You need
+            <strong
+              >{{ plan.items | number }}
+              {{ plan.items === 1 ? 'item' : 'items' }}</strong
+            >
+            on top of the refills above.
+          } @else {
+            The refills above are enough, <strong>no items</strong> needed.
+          }
+          That is {{ plan.energy | number }} energy for
+          {{ plan.total | number }} points.
+        </p>
+      } @else if (goal()) {
+        <p class="ej__answer" aria-live="polite">
+          Out of reach: all quests together give {{ maxScore() | number }}.
+        </p>
+      }
+    </app-content-section>
+  </div>
+</div>
+
+<app-content-section heading="All Journey Quests">
+  <app-content-text>
+    Later quests pay far more for the same energy, so items saved for one event
+    bring more than items spread over several.
+  </app-content-text>
+  <details class="ej__all">
+    <summary>Show all {{ quests().length }} quests</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Energy</th>
+          <th scope="col">Points</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (quest of quests(); track quest.energy) {
+          <tr [class.done]="quest.energy <= energy()">
+            <td>{{ quest.energy | number }}</td>
+            <td>+{{ quest.points + quest.bonus | number }}</td>
+            <td>{{ quest.total | number }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </details>
+  <app-content-note>
+    Read from the Journey Quest list in the game in December 2026. The list may
+    differ in another season, so compare the first few quests with yours.
+  </app-content-note>
+</app-content-section>
+
+<ng-template #row let-field>
+  <div class="ej__row">
+    <label class="ej__label" [attr.for]="'ej-' + field.key">
+      {{ field.label }}
+      <small [id]="'ej-hint-' + field.key">{{ field.hint }}</small>
+    </label>
+    <div class="ej__stepper">
+      <button
+        type="button"
+        [attr.aria-label]="'Less: ' + field.label"
+        [disabled]="valueOf(field) <= field.min"
+        (click)="step(field, -1)"
+      >
+        −
+      </button>
+      <input
+        #box
+        type="number"
+        inputmode="numeric"
+        [id]="'ej-' + field.key"
+        [attr.aria-describedby]="'ej-hint-' + field.key"
+        [min]="field.min"
+        [max]="field.max"
+        [value]="valueOf(field)"
+        (input)="type(field, box)"
+        (blur)="restore(field, box)"
+      />
+      <button
+        type="button"
+        [attr.aria-label]="'More: ' + field.label"
+        [disabled]="valueOf(field) >= field.max"
+        (click)="step(field, 1)"
+      >
+        +
+      </button>
+    </div>
+  </div>
+</ng-template>

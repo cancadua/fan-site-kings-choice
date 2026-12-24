@@ -1,0 +1,191 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.ej {
+  @media (min-width: 900px) {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: 0.75rem;
+  }
+}
+
+.ej__label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.35;
+
+  small {
+    display: block;
+    margin-top: 0.1rem;
+    color: $muted;
+    font-size: 0.88rem;
+    font-weight: 400;
+  }
+}
+
+.ej__row,
+.ej__switch {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid $line;
+}
+
+.ej__switch {
+  min-height: 48px;
+  cursor: pointer;
+
+  input {
+    order: 1;
+    width: 1.6rem;
+    height: 1.6rem;
+    accent-color: $gold;
+
+    @include focus-ring;
+  }
+}
+
+.ej__stepper {
+  flex: none;
+  display: flex;
+  gap: 0.35rem;
+
+  button {
+    @include button-secondary;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1.25rem;
+  }
+}
+
+input[type='number'] {
+  @include field;
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button {
+    display: none;
+  }
+}
+
+.ej__stepper input[type='number'] {
+  width: 3.9rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.ej__score {
+  margin: 0;
+  color: $muted;
+
+  strong {
+    display: block;
+    color: $gold;
+    font-family: $font-heading;
+    font-size: 2.4rem;
+    line-height: 1.15;
+  }
+}
+
+.ej__bar {
+  position: sticky;
+  bottom: calc(68px + 0.5rem); // above the bottom bar
+  z-index: 2;
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid $gold;
+  border-radius: $radius-small;
+  background: $band;
+  color: $muted;
+
+  strong {
+    color: $gold;
+    font-size: 1.2rem;
+  }
+
+  @media (min-width: 769px) {
+    bottom: 0.75rem;
+  }
+
+  @media (min-width: 900px) {
+    display: none;
+  }
+}
+
+.ej__facts {
+  margin: 0.8rem 0 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-top: 1px solid $line;
+  }
+
+  dt {
+    color: $muted;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+}
+
+.ej__goal {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ej__answer {
+  @include body-text;
+  margin: 0;
+
+  strong {
+    color: $gold;
+  }
+}
+
+.ej__all {
+  summary {
+    min-height: 48px;
+    align-content: center;
+    color: $gold;
+    font-weight: 700;
+    cursor: pointer;
+
+    @include focus-ring;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    color: $muted;
+    font-size: 0.92rem;
+  }
+
+  th,
+  td {
+    padding: 0.45rem 0.25rem;
+    border-bottom: 1px solid $line;
+    text-align: right;
+
+    &:first-child {
+      text-align: left;
+    }
+  }
+
+  .done td {
+    background: $card-hover;
+    color: $good-text;
+  }
+}

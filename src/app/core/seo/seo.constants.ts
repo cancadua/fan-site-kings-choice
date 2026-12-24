@@ -85,6 +85,8 @@ export const EVENT_TAB_DESCRIPTIONS: Record<string, (event: string) => string> =
       `Smart play for the King's Choice ${event} event: a step-by-step strategy checklist and tips to get the most out of it.`,
     'cities-tool': (event) =>
       `Interactive ${event} city planner for King's Choice: sort cities on the map and share the plan with a short link.`,
+    'ej-score': (event) =>
+      `Emperor's Journey calculator for the King's Choice ${event} event: turn energy and items into Journey Points and see what the next quest costs.`,
   };
 
 export const EVENT_SEO: Record<Event, { title: string; description: string }> =

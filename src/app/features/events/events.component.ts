@@ -35,6 +35,7 @@ import { SchoolOfAthensComponent } from './school-of-athens/school-of-athens.com
 import { SiegeOfTheUndeadComponent } from './siege-of-the-undead/siege-of-the-undead.component';
 import { RealmRevivalComponent } from './realm-revival/realm-revival.component';
 import { SpiceRoadComponent } from './spice-road/spice-road.component';
+import { EJ_SCORE_TAB } from './standard-event/event-guide.schema';
 import { isShortGuide } from './standard-event/standard-infos';
 import { StandardEventComponent } from './standard-event/standard-event.component';
 import { MasqueradeBallComponent } from './masquerade-ball/masquerade-ball.component';
@@ -108,7 +109,8 @@ export class EventsComponent {
             ? details.description
             : describeTab(title),
         path,
-        noindex: isShortGuide(event),
+        // A short guide stays out of search engines, but its calculator is complete.
+        noindex: isShortGuide(event) && tab.value !== EJ_SCORE_TAB.value,
         breadcrumbs: [
           { name: 'Events', path: PAGE_SEO.events.path },
           { name: title, path: page },

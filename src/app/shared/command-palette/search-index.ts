@@ -23,8 +23,14 @@ export interface SearchEntry {
   featured?: boolean;
 }
 
-/** The tab that is a tool rather than reading, so it gets its own group. */
-const TOOL_TAB = 'cities-tool';
+/** Tabs that are tools rather than reading, so they get their own group. */
+const TOOL_TABS: Record<string, { icon: IconName; keywords: string }> = {
+  'cities-tool': { icon: 'map', keywords: 'tool planner map cities' },
+  'ej-score': {
+    icon: 'trophy',
+    keywords: 'tool calculator emperor journey points quest energy items',
+  },
+};
 
 function buildIndex(): SearchEntry[] {
   const entries: SearchEntry[] = [];
@@ -42,17 +48,15 @@ function buildIndex(): SearchEntry[] {
       featured: true,
     });
     for (const tab of subTabs(tabs)) {
-      const isTool = tab.value === TOOL_TAB;
+      const tool = TOOL_TABS[tab.value];
       entries.push({
         title: `${event.title} · ${tab.label}`,
-        subtitle: isTool ? 'Interactive tool' : 'Step-by-step strategy',
-        group: isTool ? 'Tools' : 'Event guides',
-        icon: isTool ? 'map' : 'list',
+        subtitle: tool ? 'Interactive tool' : 'Step-by-step strategy',
+        group: tool ? 'Tools' : 'Event guides',
+        icon: tool?.icon ?? 'list',
         url: tabPath(base, tabs, tab.value),
-        keywords: isTool
-          ? 'tool planner map cities'
-          : 'tips strategy smart play checklist',
-        featured: isTool,
+        keywords: tool?.keywords ?? 'tips strategy smart play checklist',
+        featured: !!tool,
       });
     }
   }

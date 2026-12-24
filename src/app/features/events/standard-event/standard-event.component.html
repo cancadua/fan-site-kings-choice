@@ -33,6 +33,8 @@
     </app-content-section>
   } @else if (activeTab().value === 'smart-play') {
     <ng-container [ngTemplateOutlet]="tips" />
+  } @else if (activeTab().value === 'ej-score' && ejScore) {
+    <app-ej-score [data]="ejScore" />
   }
 </app-tabs>
 

@@ -2,8 +2,7 @@
   "event": "dragon-master",
   "resource": "Exploration Energy",
   "checked": "2026-12-24",
-  "complete": false,
-  "nextMissing": 3640,
+  "complete": true,
   "days": 2,
   "journeyModeBonus": 0.1,
   "energyPerDay": {
@@ -498,6 +497,210 @@
     {
       "energy": 3600,
       "points": 29900
+    },
+    {
+      "energy": 3640,
+      "points": 24500
+    },
+    {
+      "energy": 3680,
+      "points": 24500
+    },
+    {
+      "energy": 3720,
+      "points": 21900
+    },
+    {
+      "energy": 3760,
+      "points": 32200
+    },
+    {
+      "energy": 3800,
+      "points": 24500
+    },
+    {
+      "energy": 3840,
+      "points": 24500
+    },
+    {
+      "energy": 3880,
+      "points": 21900
+    },
+    {
+      "energy": 3920,
+      "points": 32200
+    },
+    {
+      "energy": 3960,
+      "points": 24500
+    },
+    {
+      "energy": 4000,
+      "points": 24500
+    },
+    {
+      "energy": 4040,
+      "points": 24500
+    },
+    {
+      "energy": 4080,
+      "points": 21900
+    },
+    {
+      "energy": 4120,
+      "points": 33500
+    },
+    {
+      "energy": 4160,
+      "points": 27200
+    },
+    {
+      "energy": 4200,
+      "points": 27200
+    },
+    {
+      "energy": 4240,
+      "points": 24300
+    },
+    {
+      "energy": 4280,
+      "points": 35800
+    },
+    {
+      "energy": 4320,
+      "points": 27200
+    },
+    {
+      "energy": 4360,
+      "points": 27200
+    },
+    {
+      "energy": 4400,
+      "points": 24300
+    },
+    {
+      "energy": 4440,
+      "points": 35800
+    },
+    {
+      "energy": 4480,
+      "points": 27200
+    },
+    {
+      "energy": 4520,
+      "points": 27200
+    },
+    {
+      "energy": 4560,
+      "points": 27200
+    },
+    {
+      "energy": 4600,
+      "points": 24300
+    },
+    {
+      "energy": 4640,
+      "points": 37200
+    },
+    {
+      "energy": 4680,
+      "points": 29900
+    },
+    {
+      "energy": 4720,
+      "points": 29900
+    },
+    {
+      "energy": 4760,
+      "points": 26700
+    },
+    {
+      "energy": 4800,
+      "points": 39300
+    },
+    {
+      "energy": 4840,
+      "points": 29900
+    },
+    {
+      "energy": 4880,
+      "points": 29900
+    },
+    {
+      "energy": 4920,
+      "points": 26700
+    },
+    {
+      "energy": 4960,
+      "points": 39300
+    },
+    {
+      "energy": 5000,
+      "points": 29900
+    },
+    {
+      "energy": 5040,
+      "points": 29900
+    },
+    {
+      "energy": 5080,
+      "points": 26700
+    },
+    {
+      "energy": 5120,
+      "points": 39300
+    },
+    {
+      "energy": 5160,
+      "points": 32600
+    },
+    {
+      "energy": 5200,
+      "points": 32600
+    },
+    {
+      "energy": 5240,
+      "points": 29100
+    },
+    {
+      "energy": 5280,
+      "points": 42900
+    },
+    {
+      "energy": 5320,
+      "points": 32600
+    },
+    {
+      "energy": 5360,
+      "points": 32600
+    },
+    {
+      "energy": 5400,
+      "points": 29100
+    },
+    {
+      "energy": 5440,
+      "points": 42900
+    },
+    {
+      "energy": 5480,
+      "points": 32600
+    },
+    {
+      "energy": 5520,
+      "points": 32600
+    },
+    {
+      "energy": 5560,
+      "points": 32600
+    },
+    {
+      "energy": 5600,
+      "points": 29100
+    },
+    {
+      "energy": 5640,
+      "points": 44600
     }
   ]
 }

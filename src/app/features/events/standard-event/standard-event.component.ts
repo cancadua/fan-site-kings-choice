@@ -5,6 +5,8 @@ import { AppTabsComponent } from '../../../shared/app-tabs/app-tabs.component';
 import { TabbedPage } from '../../../shared/app-tabs/tabbed-page';
 import { EVENT_CONTENT } from '../../../shared/event-content';
 import { EVENT_TABS, eventPath } from '../event-tabs';
+import { EjScoreComponent } from './ej-score/ej-score.component';
+import { EJ_SCORES } from './ej-score/ej-scores';
 import { STANDARD_GUIDES } from './standard-guides';
 import { StandardEvent, isShortGuide } from './standard-infos';
 
@@ -18,7 +20,12 @@ const eventFromRoute = (): StandardEvent =>
 @Component({
   selector: 'app-standard-event',
   standalone: true,
-  imports: [NgTemplateOutlet, AppTabsComponent, ...EVENT_CONTENT],
+  imports: [
+    NgTemplateOutlet,
+    AppTabsComponent,
+    EjScoreComponent,
+    ...EVENT_CONTENT,
+  ],
   templateUrl: './standard-event.component.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +33,7 @@ const eventFromRoute = (): StandardEvent =>
 export class StandardEventComponent extends TabbedPage {
   protected readonly event = eventFromRoute();
   protected readonly guide = STANDARD_GUIDES[this.event];
+  protected readonly ejScore = EJ_SCORES[this.event];
   protected readonly isShort = isShortGuide(this.event);
 
   constructor() {

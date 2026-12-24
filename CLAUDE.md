@@ -400,6 +400,10 @@ sections, 2–4 tips). A short guide is a single page, listed separately on `/ev
 search engines. Leave it out of the sitemap, and never fill the gaps with guesses. Remove the flag, switch to
 `defineGuide()` and add the sitemap entries once it is complete.
 
+An event can have an "EJ Score" tab, a calculator of Emperor's Journey points. Read the Journey Quest list in the game into
+`<event-id>/<event-id>.ej-score.json` (energy and points of every quest, energy sources a day), add it to
+`standard-event/ej-score/ej-scores.ts`, set `extraTabs: [EJ_SCORE_TAB]` in the info and add the tab's URL to the sitemap.
+
 Only events with their own tools (such as Uncharted Waters) need a separate component.
 
 ### Adding a New Service

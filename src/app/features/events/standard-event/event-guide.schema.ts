@@ -12,6 +12,8 @@ export interface EventInfo {
    * the sitemap and search engines until it grows into a full guide.
    */
   short?: boolean;
+  /** Tabs after the usual ones, for events with a tool of their own. */
+  extraTabs?: ContentTab[];
 }
 
 /**
@@ -45,6 +47,12 @@ export const STANDARD_TABS: ContentTab[] = [
   { label: 'Basic information', value: 'basic-information' },
   { label: 'Smart play', value: 'smart-play' },
 ];
+
+/** Calculator of Journey Points, see `ej-score/ej-scores.ts`. */
+export const EJ_SCORE_TAB: ContentTab = {
+  label: 'EJ Score',
+  value: 'ej-score',
+};
 
 /** A short guide has everything on one page. */
 export const SHORT_GUIDE_TABS: ContentTab[] = STANDARD_TABS.slice(0, 1);

@@ -24,9 +24,10 @@ export const EVENT_TABS: Record<Event, ContentTab[]> = {
   [Event.RealmRevival]: RealmRevivalTabs,
   [Event.SpiceRoad]: SpiceRoadTabs,
   [Event.MasqueradeBall]: MasqueradeBallTabs,
-  ...forStandardEvents((info) =>
-    info.short ? SHORT_GUIDE_TABS : STANDARD_TABS
-  ),
+  ...forStandardEvents((info) => [
+    ...(info.short ? SHORT_GUIDE_TABS : STANDARD_TABS),
+    ...(info.extraTabs ?? []),
+  ]),
 };
 
 /** URL of an event guide (its default tab). */

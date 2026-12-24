@@ -11,6 +11,14 @@ export const dragonMasterGuide = defineShortGuide('Dragon Master', {
         'Exploring can now drop a gold egg, but rarely.',
       ],
     },
+    {
+      heading: 'Exploration Energy',
+      points: [
+        'You start the day with 60 and get 10 more every 30 minutes, 23 times. That is 290 a day.',
+        'Up to 5 refills for Gold and 3 from a pet add 80 a day.',
+        'Every energy item adds 10, with no limit.',
+      ],
+    },
   ],
   tips: [
     {
@@ -31,5 +39,5 @@ export const dragonMasterGuide = defineShortGuide('Dragon Master', {
     },
   ],
   source:
-    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so limits and point values are missing until we see them in the game.",
+    "Energy and the EJ Score tab are checked in the game (December 2026). The rest comes from the game's update notes, and points for the event itself are still missing.",
 });

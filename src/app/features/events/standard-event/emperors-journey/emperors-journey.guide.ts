@@ -29,8 +29,8 @@ export const emperorsJourneyGuide = defineGuide("Emperor's Journey", {
   ],
   tips: [
     {
-      heading: 'Pass 9,000 before anything else',
-      text: 'That is about 1,300 Journey Points a day. Stronger players cannot push you out, so a steady week is safer than one big day at the end.',
+      heading: 'Pass 9,000 in one event',
+      text: 'One event can be enough: in Dragon Master the first 100 Exploration Energy already bring 10,400 Journey Points. Its EJ Score tab counts the rest.',
     },
     {
       heading: 'Pick one event for rank',
@@ -38,7 +38,7 @@ export const emperorsJourneyGuide = defineGuide("Emperor's Journey", {
     },
     {
       heading: 'Skipping the rank? Switch at once',
-      text: 'If you want nothing from the event itself, turn on [[journey-mode|Journey Mode]] right away. With the bonus on all week, about 8,200 points already count as 9,000.',
+      text: 'If you want nothing from the event itself, turn on [[journey-mode|Journey Mode]] right away.',
     },
     {
       heading: 'Playing for rank? Switch last',
