@@ -3,7 +3,7 @@
   "resource": "Dance battles",
   "checked": "2026-12-24",
   "complete": false,
-  "nextAfter": 220,
+  "nextAfter": 892,
   "days": 2,
   "journeyModeBonus": 0.1,
   "energyPerDay": {
@@ -238,6 +238,222 @@
     {
       "energy": 220,
       "points": 6600
+    },
+    {
+      "energy": 228,
+      "points": 6600
+    },
+    {
+      "energy": 236,
+      "points": 6600
+    },
+    {
+      "energy": 244,
+      "points": 6600
+    },
+    {
+      "energy": 252,
+      "points": 5900
+    },
+    {
+      "energy": 260,
+      "points": 9100
+    },
+    {
+      "energy": 268,
+      "points": 7100
+    },
+    {
+      "energy": 276,
+      "points": 7100
+    },
+    {
+      "energy": 284,
+      "points": 6400
+    },
+    {
+      "energy": 292,
+      "points": 9400
+    },
+    {
+      "energy": 300,
+      "points": 7100
+    },
+    {
+      "energy": 308,
+      "points": 7100
+    },
+    {
+      "energy": 316,
+      "points": 7100
+    },
+    {
+      "energy": 324,
+      "points": 6400
+    },
+    {
+      "energy": 332,
+      "points": 9800
+    },
+    {
+      "energy": 346,
+      "points": 18500
+    },
+    {
+      "energy": 360,
+      "points": 18500
+    },
+    {
+      "energy": 374,
+      "points": 16600
+    },
+    {
+      "energy": 388,
+      "points": 24400
+    },
+    {
+      "energy": 402,
+      "points": 18500
+    },
+    {
+      "energy": 416,
+      "points": 18500
+    },
+    {
+      "energy": 430,
+      "points": 18500
+    },
+    {
+      "energy": 444,
+      "points": 16600
+    },
+    {
+      "energy": 458,
+      "points": 25300
+    },
+    {
+      "energy": 472,
+      "points": 22100
+    },
+    {
+      "energy": 486,
+      "points": 22100
+    },
+    {
+      "energy": 500,
+      "points": 22100
+    },
+    {
+      "energy": 514,
+      "points": 19800
+    },
+    {
+      "energy": 528,
+      "points": 30300
+    },
+    {
+      "energy": 542,
+      "points": 22100
+    },
+    {
+      "energy": 556,
+      "points": 22100
+    },
+    {
+      "energy": 570,
+      "points": 22100
+    },
+    {
+      "energy": 584,
+      "points": 19800
+    },
+    {
+      "energy": 598,
+      "points": 30300
+    },
+    {
+      "energy": 612,
+      "points": 25800
+    },
+    {
+      "energy": 626,
+      "points": 25800
+    },
+    {
+      "energy": 640,
+      "points": 23000
+    },
+    {
+      "energy": 654,
+      "points": 33900
+    },
+    {
+      "energy": 668,
+      "points": 25800
+    },
+    {
+      "energy": 682,
+      "points": 25800
+    },
+    {
+      "energy": 696,
+      "points": 25800
+    },
+    {
+      "energy": 710,
+      "points": 23000
+    },
+    {
+      "energy": 724,
+      "points": 35200
+    },
+    {
+      "energy": 738,
+      "points": 29400
+    },
+    {
+      "energy": 752,
+      "points": 29400
+    },
+    {
+      "energy": 766,
+      "points": 29400
+    },
+    {
+      "energy": 780,
+      "points": 26300
+    },
+    {
+      "energy": 794,
+      "points": 40200
+    },
+    {
+      "energy": 808,
+      "points": 29400
+    },
+    {
+      "energy": 822,
+      "points": 29400
+    },
+    {
+      "energy": 836,
+      "points": 29400
+    },
+    {
+      "energy": 850,
+      "points": 26300
+    },
+    {
+      "energy": 864,
+      "points": 40200
+    },
+    {
+      "energy": 878,
+      "points": 33000
+    },
+    {
+      "energy": 892,
+      "points": 33000
     }
   ]
 }
