@@ -29,12 +29,6 @@ export class HomeToolsSectionComponent {
       route: `/events/${Event.UnchartedWaters}/cities-tool`,
     },
     {
-      title: 'Moves calculators',
-      text: 'See when your moves refill to the cap, so none go to waste.',
-      icon: 'calculator',
-      route: `/events/${Event.ReapWhatYouSow}/moves-calculator`,
-    },
-    {
       title: 'Knight development',
       text: 'How growth works and where to spend books and talents.',
       icon: 'swords',

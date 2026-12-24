@@ -67,15 +67,6 @@ export class HomeFeaturesComponent {
       },
     },
     {
-      icon: 'calculator',
-      title: 'Moves calculators',
-      text: 'See when your moves refill to the cap, so none go to waste.',
-      link: {
-        label: 'Try a calculator',
-        route: `/events/${Event.ReapWhatYouSow}/moves-calculator`,
-      },
-    },
-    {
       icon: 'book',
       title: 'Game terms explained',
       text: 'Tap an underlined term for a short definition, right in the text.',

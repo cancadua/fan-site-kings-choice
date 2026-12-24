@@ -23,8 +23,8 @@ export interface SearchEntry {
   featured?: boolean;
 }
 
-/** Tabs that are tools rather than reading, so they get their own group. */
-const TOOL_TABS = new Set(['cities-tool', 'moves-calculator']);
+/** The tab that is a tool rather than reading, so it gets its own group. */
+const TOOL_TAB = 'cities-tool';
 
 function buildIndex(): SearchEntry[] {
   const entries: SearchEntry[] = [];
@@ -42,19 +42,15 @@ function buildIndex(): SearchEntry[] {
       featured: true,
     });
     for (const tab of subTabs(tabs)) {
-      const isTool = TOOL_TABS.has(tab.value);
+      const isTool = tab.value === TOOL_TAB;
       entries.push({
         title: `${event.title} · ${tab.label}`,
         subtitle: isTool ? 'Interactive tool' : 'Step-by-step strategy',
         group: isTool ? 'Tools' : 'Event guides',
-        icon: isTool
-          ? tab.value === 'moves-calculator'
-            ? 'calculator'
-            : 'map'
-          : 'list',
+        icon: isTool ? 'map' : 'list',
         url: tabPath(base, tabs, tab.value),
         keywords: isTool
-          ? 'tool calculator planner stamina moves refill map cities'
+          ? 'tool planner map cities'
           : 'tips strategy smart play checklist',
         featured: isTool,
       });

@@ -82,8 +82,6 @@ export const EVENT_TAB_DESCRIPTIONS: Record<string, (event: string) => string> =
   {
     'smart-play': (event) =>
       `Smart play for the King's Choice ${event} event: a step-by-step strategy checklist and tips to get the most out of it.`,
-    'moves-calculator': (event) =>
-      `${event} moves calculator for King's Choice: see when your moves refill to the cap, so none go to waste.`,
     'cities-tool': (event) =>
       `Interactive ${event} city planner for King's Choice: sort cities on the map and share the plan with a short link.`,
   };
@@ -93,7 +91,7 @@ export const EVENT_SEO: Record<Event, { title: string; description: string }> =
     [Event.UnchartedWaters]: {
       title: 'Uncharted Waters Event Guide & City Planner',
       description:
-        "King's Choice Uncharted Waters guide: how prices and ship skills work, the best goods for your hold, an interactive city planner and a moves calculator.",
+        "King's Choice Uncharted Waters guide: how prices and ship skills work, the best goods for your hold and an interactive city planner.",
     },
     [Event.ReapWhatYouSow]: {
       title: 'Reap What You Sow Event Guide',
@@ -118,7 +116,7 @@ export const EVENT_SEO: Record<Event, { title: string; description: string }> =
     [Event.RealmRevival]: {
       title: 'Realm Revival Event Guide',
       description:
-        "King's Choice Realm Revival alliance ranking event: building economy, raids, cards and combos, tips for your alliance and a dice calculator.",
+        "King's Choice Realm Revival alliance ranking event: building economy, raids, cards and combos, and tips for your alliance.",
     },
     [Event.SpiceRoad]: {
       title: 'Spice Road Event Guide',
