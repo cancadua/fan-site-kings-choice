@@ -1,8 +1,10 @@
 import { Event } from '../../core/enums/events';
 import { NavHubItem } from '../../shared/nav-hub/nav-hub.schema';
+import { forStandardEvents } from './standard-event/standard-infos';
 
 /**
- * Sidebar, title plaque and search data for every event.
+ * Sidebar, title and search data for every event. Standard events bring theirs from
+ * `standard-event/<event-id>/`.
  *
  * - `facts` repeat figures from each event's Basic Information tab; keep them in sync.
  * - `tags` list the variants an event runs in (Server, Cross-Server).
@@ -222,4 +224,5 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
       { icon: 'trophy', label: 'Win', value: '100 + up to 27 bonus' },
     ],
   },
+  ...Object.values(forStandardEvents((info) => info.nav)),
 ];

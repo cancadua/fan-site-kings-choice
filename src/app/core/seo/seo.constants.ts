@@ -1,3 +1,4 @@
+import { forStandardEvents } from '../../features/events/standard-event/standard-infos';
 import { Event } from '../enums/events';
 
 export const SITE_URL = 'https://kc-lords-tavern.com';
@@ -39,7 +40,7 @@ export const PAGE_SEO = {
   events: {
     title: "King's Choice Event Guides",
     description:
-      "Guides for King's Choice events: Uncharted Waters, Reap What You Sow, Struggle for Supremacy, School of Athens, Siege of the Undead, Realm Revival, Spice Road and Masquerade Ball.",
+      "Guides for King's Choice events: Uncharted Waters, Reap What You Sow, Struggle for Supremacy, School of Athens, Siege of the Undead, Realm Revival, Spice Road, Masquerade Ball and War of the Lions.",
     path: '/events',
   },
   knights: {
@@ -128,4 +129,5 @@ export const EVENT_SEO: Record<Event, { title: string; description: string }> =
       description:
         "King's Choice Masquerade Ball guide: mask values by level, slot order, combos that work together, the Charm bonus and how to take the lead dancer position.",
     },
+    ...forStandardEvents((info) => info.seo),
   };

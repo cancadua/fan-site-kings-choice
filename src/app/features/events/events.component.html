@@ -49,5 +49,13 @@
         <app-masquerade-ball></app-masquerade-ball>
       </div>
     }
+    @default {
+      <!-- A new instance per event: the page reads its event only once. -->
+      @for (event of [activeEvent()]; track event) {
+        <div class="events-component">
+          <app-standard-event />
+        </div>
+      }
+    }
   }
 </app-nav-hub>

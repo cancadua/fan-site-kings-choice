@@ -376,6 +376,27 @@ export class MyFeatureComponent {
 }
 ```
 
+### Adding a New Event
+
+Most events use the shared template in `features/events/standard-event/`. An event is two files:
+
+- `<event-id>/<event-id>.info.ts`: title, icon, key facts, artwork and SEO texts
+- `<event-id>/<event-id>.guide.ts`: a short intro, 2–4 rule sections and 5–8 tips, wrapped in `defineGuide()`
+
+Then:
+
+1. Add the id to `core/enums/events.ts`, and the two files to `standard-infos.ts` and `standard-guides.ts`
+2. Add 2–3 terms to `core/constants/glossary.ts` and mark them in the texts as `[[key|words]]`
+3. Point `core/constants/updates.ts` at the new guide and add its two URLs to `public/sitemap.xml`
+
+Writing rules (the build fails when a guide outgrows the limits in `defineGuide()`):
+
+- Write in our own words and keep it simple; never copy the in-game description
+- Rules hold only what a player needs to plan with; tips are for advanced players and not obvious from the game
+- Say in `source` where the numbers come from, and set `reviewed` only after checking them in the game
+
+Only events with their own tools (such as Uncharted Waters) need a separate component.
+
 ### Adding a New Service
 
 ```bash

@@ -108,6 +108,24 @@ export const GLOSSARY = {
       'A Masquerade Ball debuff: the dancer loses extra Popularity with every hit taken, up to a stack limit.',
     event: Event.MasqueradeBall,
   },
+  'war-bugle': {
+    term: 'War Bugle',
+    definition:
+      'Pays for one attack in the Fortress War of War of the Lions. You hold up to 20 and get 1 every 12 minutes, so a full stock wastes refills after 4 hours.',
+    event: Event.WarOfTheLions,
+  },
+  'rally-horn': {
+    term: 'Rally Horn',
+    definition:
+      'Marks the enemy fortress your server should attack in War of the Lions. Hits on it bring 15% more points.',
+    event: Event.WarOfTheLions,
+  },
+  vanguard: {
+    term: 'Vanguard',
+    definition:
+      "The lord who places your server's Rally Horn in War of the Lions. It starts with the strongest attacker and can pass to another of the day's top 10.",
+    event: Event.WarOfTheLions,
+  },
 } as const satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

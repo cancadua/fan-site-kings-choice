@@ -6,6 +6,8 @@ import { ReapWhatYouSowTabs } from './reap-what-you-sow/reap-what-you-sow.schema
 import { SchoolOfAthensTabs } from './school-of-athens/school-of-athens.schema';
 import { SpiceRoadTabs } from './spice-road/spice-road.schema';
 import { SiegeOfTheUndeadTabs } from './siege-of-the-undead/siege-of-the-undead.schema';
+import { STANDARD_TABS } from './standard-event/event-guide.schema';
+import { forStandardEvents } from './standard-event/standard-infos';
 import { StruggleForSupremacyTabs } from './struggle-for-supremacy/struggle-for-supremacy.schema';
 import { UnchartedWaterTabs } from './uncharted-waters/uncharted-waters.schema';
 
@@ -19,6 +21,7 @@ export const EVENT_TABS: Record<Event, ContentTab[]> = {
   [Event.RealmRevival]: RealmRevivalTabs,
   [Event.SpiceRoad]: SpiceRoadTabs,
   [Event.MasqueradeBall]: MasqueradeBallTabs,
+  ...forStandardEvents(() => STANDARD_TABS),
 };
 
 /** URL of an event guide (its default tab). */
