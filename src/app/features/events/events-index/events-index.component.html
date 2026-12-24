@@ -54,4 +54,26 @@
       </li>
     }
   </ul>
+
+  <section class="short" aria-labelledby="short-title">
+    <h2 class="short__title" id="short-title">Short guides</h2>
+    <p class="short__intro">
+      What we can confirm so far. They grow as we check these events in the
+      game.
+    </p>
+    <ul class="short__list">
+      @for (entry of shortEntries; track entry.event.id) {
+        <li>
+          <a class="short__link" [routerLink]="entry.path">
+            <app-icon [name]="entry.event.icon ?? 'scroll'" />
+            <span>
+              <span class="short__name">{{ entry.event.title }}</span>
+              <span class="short__subtitle">{{ entry.event.subtitle }}</span>
+            </span>
+            <app-icon class="short__go" name="chevronRight" />
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
 </main>

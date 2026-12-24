@@ -1,0 +1,35 @@
+import { defineShortGuide } from '../event-guide.schema';
+
+export const mysteriousDesertGuide = defineShortGuide('Mysterious Desert', {
+  intro:
+    'Your knights cross the desert for Jewels and bosses, and your alliance fights others for ancient ruins.',
+  rules: [
+    {
+      heading: 'Good to know',
+      points: [
+        'A battle ends after 25 rounds. It was 20 before January 2026.',
+        'The Sand Zone shows which alliances have attacked you there.',
+      ],
+    },
+  ],
+  tips: [
+    {
+      heading: 'Bring enough damage',
+      text: 'With a limit of 25 rounds, a team that only survives can run out of time. Raise your damage first if a boss keeps outlasting you.',
+    },
+    {
+      heading: 'Change Jewels for each boss',
+      text: 'One tap takes all Jewels off, so a new set costs seconds. In quest prep, icon mode shows their shapes and makes them easier to tell apart.',
+    },
+    {
+      heading: 'Fight big bosses before Journey Mode',
+      text: 'During [[journey-mode|Journey Mode]], higher bosses stop giving event points.',
+    },
+    {
+      heading: 'Attack one ruin at a time',
+      text: 'Leaders and deputies can mark ruins. One mark that everybody follows is worth more than five.',
+    },
+  ],
+  source:
+    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so limits and point values are missing until we see them in the game.",
+});

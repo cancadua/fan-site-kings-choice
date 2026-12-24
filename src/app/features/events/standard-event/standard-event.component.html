@@ -23,24 +23,34 @@
         }
       </app-content-section>
     }
-    <app-content-section heading="About these numbers">
+    @if (isShort) {
+      <ng-container [ngTemplateOutlet]="tips" />
+    }
+    <app-content-section
+      [heading]="isShort ? 'What is still missing' : 'About these numbers'"
+    >
       <app-content-text>{{ guide.source }}</app-content-text>
     </app-content-section>
   } @else if (activeTab().value === 'smart-play') {
-    <app-content-steps [checklist]="event">
-      @for (tip of guide.tips; track tip.heading) {
-        <app-content-step [heading]="tip.heading">
-          @if (tip.text; as text) {
-            <app-content-text><app-rich-text [text]="text" /></app-content-text>
-          }
-          @if (tip.points; as points) {
-            <app-content-list [items]="points" />
-          }
-          @if (tip.note; as note) {
-            <app-content-note><app-rich-text [text]="note" /></app-content-note>
-          }
-        </app-content-step>
-      }
-    </app-content-steps>
+    <ng-container [ngTemplateOutlet]="tips" />
   }
 </app-tabs>
+
+<!-- Smart play tab, or part of the only page of a short guide. -->
+<ng-template #tips>
+  <app-content-steps [checklist]="isShort ? '' : event">
+    @for (tip of guide.tips; track tip.heading) {
+      <app-content-step [heading]="tip.heading">
+        @if (tip.text; as text) {
+          <app-content-text><app-rich-text [text]="text" /></app-content-text>
+        }
+        @if (tip.points; as points) {
+          <app-content-list [items]="points" />
+        }
+        @if (tip.note; as note) {
+          <app-content-note><app-rich-text [text]="note" /></app-content-note>
+        }
+      </app-content-step>
+    }
+  </app-content-steps>
+</ng-template>

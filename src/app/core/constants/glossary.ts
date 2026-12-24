@@ -126,6 +126,48 @@ export const GLOSSARY = {
       "The lord who places your server's Rally Horn in War of the Lions. It starts with the strongest attacker and can pass to another of the day's top 10.",
     event: Event.WarOfTheLions,
   },
+  'ritual-exp': {
+    term: 'Ritual EXP',
+    definition:
+      'Collected on a climb in Snow Mountain Exploration. It raises attributes or adds other bonuses, and stops appearing once it is full.',
+    event: Event.SnowMountainExploration,
+  },
+  'altar-wish': {
+    term: 'Altar wish',
+    definition:
+      'Bought with altar fragments in Snow Mountain Exploration. One wish is one summon for your faction.',
+    event: Event.SnowMountainExploration,
+  },
+  'silver-sword': {
+    term: 'Silver Sword',
+    definition:
+      'Pays for attacks in Scarlet Beauty. You hold up to 20, and hitting the same monster again and again costs more of them.',
+    event: Event.ScarletBeauty,
+  },
+  'ally-intelligence': {
+    term: 'Ally Intelligence',
+    definition:
+      'The list of monsters your allies found in Scarlet Beauty but did not finish. You can filter it by level.',
+    event: Event.ScarletBeauty,
+  },
+  affection: {
+    term: 'Affection',
+    definition:
+      'What cocktails give in Knight Encounter. At 100 you have everything needed to recruit the guest.',
+    event: Event.KnightEncounter,
+  },
+  bloodline: {
+    term: 'Bloodline',
+    definition:
+      'A pet trait that helps in one event or activity. Several events have their own, for example Dragon Island Treasure Hunt.',
+    event: Event.DragonIslandTreasureHunt,
+  },
+  'journey-mode': {
+    term: 'Journey Mode',
+    definition:
+      "A switch in Emperor's Journey: more Journey Points, but the event you are playing stops giving its own points.",
+    event: Event.EmperorsJourney,
+  },
 } as const satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

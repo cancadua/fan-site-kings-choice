@@ -1,0 +1,22 @@
+import { Event } from '../../../../core/enums/events';
+import { EventInfo } from '../event-guide.schema';
+
+export const throneOfTheWolvesInfo: EventInfo = {
+  nav: {
+    id: Event.ThroneOfTheWolves,
+    title: 'Throne of the Wolves',
+    subtitle: 'Hunt for the Lupine King',
+    icon: 'moon',
+    tags: ['Server', 'Cross-Server', 'Short guide'],
+    facts: [
+      { icon: 'zap', label: 'Stamina', value: 'Max 64' },
+      { icon: 'crown', label: 'Prize', value: 'Become Lupine King' },
+    ],
+  },
+  seo: {
+    title: 'Throne of the Wolves Event Guide',
+    description:
+      "King's Choice Throne of the Wolves tips: read the damage preview, practice for free and know when you turn into a werewolf.",
+  },
+  short: true,
+};

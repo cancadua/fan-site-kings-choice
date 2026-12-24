@@ -1,29 +1,32 @@
-<div class="tabs-wrapper" #tabsWrapper>
-  <div class="tabs" role="tablist" #tabsContainer>
-    @for (tab of visibleTabs; track tab.value) {
-      <a
-        role="tab"
-        [id]="tabId(tab)"
-        [href]="href(tab)"
-        [class.active]="tab.value === activeTab()?.value"
-        [attr.aria-selected]="tab.value === activeTab()?.value"
-        [attr.aria-controls]="panelId"
-        [tabIndex]="tab.value === activeTab()?.value ? 0 : -1"
-        (click)="onTabClick($event, tab)"
-        (keydown)="onTabKeydown($event)"
-      >
-        {{ tab.label }}
-      </a>
-    }
+<!-- A page with a single tab needs no tab bar. -->
+@if (visibleTabs.length > 1) {
+  <div class="tabs-wrapper" #tabsWrapper>
+    <div class="tabs" role="tablist" #tabsContainer>
+      @for (tab of visibleTabs; track tab.value) {
+        <a
+          role="tab"
+          [id]="tabId(tab)"
+          [href]="href(tab)"
+          [class.active]="tab.value === activeTab()?.value"
+          [attr.aria-selected]="tab.value === activeTab()?.value"
+          [attr.aria-controls]="panelId"
+          [tabIndex]="tab.value === activeTab()?.value ? 0 : -1"
+          (click)="onTabClick($event, tab)"
+          (keydown)="onTabKeydown($event)"
+        >
+          {{ tab.label }}
+        </a>
+      }
+    </div>
   </div>
-</div>
+}
 
 <div
   class="tab-content"
   #panel
-  role="tabpanel"
+  [attr.role]="visibleTabs.length > 1 ? 'tabpanel' : null"
   [id]="panelId"
-  [attr.aria-labelledby]="activeTabId"
+  [attr.aria-labelledby]="visibleTabs.length > 1 ? activeTabId : null"
 >
   <ng-content></ng-content>
 </div>

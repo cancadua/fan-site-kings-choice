@@ -40,7 +40,7 @@ export const PAGE_SEO = {
   events: {
     title: "King's Choice Event Guides",
     description:
-      "Guides for King's Choice events: Uncharted Waters, Reap What You Sow, Struggle for Supremacy, School of Athens, Siege of the Undead, Realm Revival, Spice Road, Masquerade Ball and War of the Lions.",
+      "Guides for King's Choice events, from Uncharted Waters and Realm Revival to War of the Lions and Scarlet Beauty: rules, key numbers and tips.",
     path: '/events',
   },
   knights: {

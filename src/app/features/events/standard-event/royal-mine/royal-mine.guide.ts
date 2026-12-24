@@ -1,0 +1,27 @@
+import { defineShortGuide } from '../event-guide.schema';
+
+export const royalMineGuide = defineShortGuide('Royal Mine', {
+  intro:
+    'Mine for points and attack other lords for theirs. The last hour of the event is played by hand.',
+  rules: [
+    {
+      heading: 'Good to know',
+      points: [
+        'Quick Mode is switched off only during the last hour of the final day.',
+        'Lords from one server can fight practice battles.',
+      ],
+    },
+  ],
+  tips: [
+    {
+      heading: 'Trade practice battles',
+      text: 'The attacker earns points as usual and the defender loses none. Agree with friends on your server and attack each other.',
+    },
+    {
+      heading: 'Do the routine early',
+      text: 'Use Quick Mode for ordinary mining before the last hour of the final day. After that you play every move yourself.',
+    },
+  ],
+  source:
+    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so limits and point values are missing until we see them in the game.",
+});

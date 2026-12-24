@@ -1,0 +1,27 @@
+import { defineShortGuide } from '../event-guide.schema';
+
+export const shadowOfTheWarrenGuide = defineShortGuide('Shadow of the Warren', {
+  intro:
+    'First you and your allies drive monsters out of a village. Then you go down into the warrens they came from.',
+  rules: [
+    {
+      heading: 'Good to know',
+      points: [
+        'Crystals in the warrens are mined while you explore.',
+        'Quick battles need less stamina since July 2026.',
+      ],
+    },
+  ],
+  tips: [
+    {
+      heading: 'Check your pets before it starts',
+      text: 'The event has its own pet [[bloodline|bloodline]]. Find out whether you own one before the first day.',
+    },
+    {
+      heading: 'Let quick battles do the easy part',
+      text: 'Now that they need less stamina, use them for fights you win anyway and keep your attention for the hard ones.',
+    },
+  ],
+  source:
+    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so limits and point values are missing until we see them in the game.",
+});

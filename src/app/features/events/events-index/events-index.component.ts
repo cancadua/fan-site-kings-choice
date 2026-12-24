@@ -15,6 +15,7 @@ import { NavHubItem } from '../../../shared/nav-hub/nav-hub.schema';
 import { EVENT_TABS, eventPath } from '../event-tabs';
 import { EVENTS_NAV } from '../events.data';
 import { loadLastEvent } from '../last-event';
+import { isShortGuide } from '../standard-event/standard-infos';
 
 interface EventEntry {
   event: NavHubItem<Event>;
@@ -40,7 +41,7 @@ export class EventsIndexComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  protected readonly entries: EventEntry[] = EVENTS_NAV.map((event) => {
+  private readonly allEntries: EventEntry[] = EVENTS_NAV.map((event) => {
     const page = eventPath(event.id);
     const tabs = EVENT_TABS[event.id];
     return {
@@ -56,6 +57,15 @@ export class EventsIndexComponent {
     };
   });
 
+  protected readonly entries = this.allEntries.filter(
+    (entry) => !isShortGuide(entry.event.id)
+  );
+
+  /** Events with only a short guide so far, in a compact list under the full ones. */
+  protected readonly shortEntries = this.allEntries.filter((entry) =>
+    isShortGuide(entry.event.id)
+  );
+
   /** The event viewed last time, offered as a shortcut (browser only). */
   protected readonly lastEntry = signal<EventEntry | null>(null);
 
@@ -68,7 +78,7 @@ export class EventsIndexComponent {
     afterNextRender(() => {
       // Old `/events?event=<id>` links open that event's guide.
       const legacy = this.route.snapshot.queryParamMap.get('event');
-      const legacyEntry = this.entries.find((e) => e.event.id === legacy);
+      const legacyEntry = this.allEntries.find((e) => e.event.id === legacy);
       if (legacyEntry) {
         this.router.navigate([legacyEntry.path], {
           queryParams: { event: null },
@@ -78,7 +88,9 @@ export class EventsIndexComponent {
         return;
       }
       const last = loadLastEvent();
-      this.lastEntry.set(this.entries.find((e) => e.event.id === last) ?? null);
+      this.lastEntry.set(
+        this.allEntries.find((e) => e.event.id === last) ?? null
+      );
     });
   }
 }

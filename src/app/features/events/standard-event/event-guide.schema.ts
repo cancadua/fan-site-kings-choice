@@ -7,6 +7,11 @@ export interface EventInfo {
   nav: NavHubItem<Event>;
   /** Title and description for search engines. */
   seo: { title: string; description: string };
+  /**
+   * A short guide: one page with the little we can confirm. It stays out of the home page,
+   * the sitemap and search engines until it grows into a full guide.
+   */
+  short?: boolean;
 }
 
 /**
@@ -41,10 +46,19 @@ export const STANDARD_TABS: ContentTab[] = [
   { label: 'Smart play', value: 'smart-play' },
 ];
 
+/** A short guide has everything on one page. */
+export const SHORT_GUIDE_TABS: ContentTab[] = STANDARD_TABS.slice(0, 1);
+
+interface GuideSize {
+  rules: readonly [min: number, max: number];
+  tips: readonly [min: number, max: number];
+}
+
+const FULL: GuideSize = { rules: [2, 4], tips: [5, 8] };
+const SHORT: GuideSize = { rules: [1, 2], tips: [2, 4] };
+
 const LIMITS = {
   intro: 220,
-  rules: [2, 4],
-  tips: [5, 8],
   points: 4,
   sentenceBlock: 260,
 } as const;
@@ -54,11 +68,24 @@ const LIMITS = {
  * so a guide that is too long fails the build and never reaches the site.
  */
 export function defineGuide(name: string, guide: EventGuide): EventGuide {
+  return checkGuide(name, guide, FULL);
+}
+
+/** For events with little confirmed information: fewer rules and tips, never guesses. */
+export function defineShortGuide(name: string, guide: EventGuide): EventGuide {
+  return checkGuide(name, guide, SHORT);
+}
+
+function checkGuide(
+  name: string,
+  guide: EventGuide,
+  size: GuideSize
+): EventGuide {
   const fail = (problem: string): never => {
     throw new Error(`Guide "${name}": ${problem}`);
   };
-  const [minRules, maxRules] = LIMITS.rules;
-  const [minTips, maxTips] = LIMITS.tips;
+  const [minRules, maxRules] = size.rules;
+  const [minTips, maxTips] = size.tips;
 
   if (guide.intro.length > LIMITS.intro)
     fail(`the intro is over ${LIMITS.intro} characters`);

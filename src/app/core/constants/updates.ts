@@ -1,5 +1,3 @@
-import { Event } from '../enums/events';
-
 export interface SiteUpdate {
   /** Changing the id shows the banner again to people who dismissed the previous one. */
   id: string;
@@ -9,7 +7,7 @@ export interface SiteUpdate {
 }
 
 export const LATEST_UPDATE: SiteUpdate = {
-  id: 'war-of-the-lions',
-  text: 'New guide: War of the Lions',
-  route: `/events/${Event.WarOfTheLions}`,
+  id: 'event-guides-2026-12',
+  text: 'New: guides for 21 more events',
+  route: '/events',
 };

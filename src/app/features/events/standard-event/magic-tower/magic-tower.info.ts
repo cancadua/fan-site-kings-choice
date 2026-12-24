@@ -1,0 +1,22 @@
+import { Event } from '../../../../core/enums/events';
+import { EventInfo } from '../event-guide.schema';
+
+export const magicTowerInfo: EventInfo = {
+  nav: {
+    id: Event.MagicTower,
+    title: 'Magic Tower',
+    subtitle: 'Push your luck in a tower',
+    icon: 'levelUp',
+    tags: ['Short guide'],
+    facts: [
+      { icon: 'trophy', label: 'Score', value: 'Magic Knowledge' },
+      { icon: 'gem', label: 'You upgrade', value: 'Runestones' },
+    ],
+  },
+  seo: {
+    title: 'Magic Tower Event Guide',
+    description:
+      "King's Choice Magic Tower: how the event works and how to decide when to leave the tower.",
+  },
+  short: true,
+};

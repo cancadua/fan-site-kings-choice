@@ -395,6 +395,11 @@ Writing rules (the build fails when a guide outgrows the limits in `defineGuide(
 - Rules hold only what a player needs to plan with; tips are for advanced players and not obvious from the game
 - Say in `source` where the numbers come from, and set `reviewed` only after checking them in the game
 
+When there is little confirmed information, set `short: true` in the info and use `defineShortGuide()` (1–2 rule
+sections, 2–4 tips). A short guide is a single page, listed separately on `/events` and hidden from the home page and
+search engines. Leave it out of the sitemap, and never fill the gaps with guesses. Remove the flag, switch to
+`defineGuide()` and add the sitemap entries once it is complete.
+
 Only events with their own tools (such as Uncharted Waters) need a separate component.
 
 ### Adding a New Service

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LATEST_UPDATE } from '../../core/constants/updates';
 import { EVENTS_NAV } from '../../features/events/events.data';
+import { isShortGuide } from '../../features/events/standard-event/standard-infos';
 import { AppIconComponent } from '../app-icon/app-icon.component';
 import { SectionHeadingComponent } from '../section-heading/section-heading.component';
 
@@ -18,7 +19,10 @@ import { SectionHeadingComponent } from '../section-heading/section-heading.comp
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeEventsHighlightComponent {
-  protected readonly events = EVENTS_NAV;
+  /** Short guides are listed only on the Events page. */
+  protected readonly events = EVENTS_NAV.filter(
+    (event) => !isShortGuide(event.id)
+  );
   /** The event announced in the "What's new" banner gets a "New" ribbon. */
   protected readonly newRoute = LATEST_UPDATE.route;
 }

@@ -87,3 +87,8 @@
   height: 20px;
   color: $gold;
 }
+
+.events__all {
+  @include button-secondary;
+  margin-top: 1rem;
+}

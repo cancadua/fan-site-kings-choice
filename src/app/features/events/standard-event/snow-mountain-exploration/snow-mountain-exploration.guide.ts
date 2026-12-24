@@ -1,0 +1,54 @@
+import { defineGuide } from '../event-guide.schema';
+
+export const snowMountainExplorationGuide = defineGuide(
+  'Snow Mountain Exploration',
+  {
+    intro:
+      'Three factions climb the same mountain. You explore for points and fragments, and your faction wins by making the most summons.',
+    rules: [
+      {
+        heading: 'How a climb works',
+        points: [
+          'Exploring costs stamina and leads to random encounters: points, altar fragments, [[ritual-exp|Ritual EXP]] or astrology skills.',
+          'Astrology skills boost your knights only for a few rounds.',
+          'After every 5 moves you reach a Bonfire, where you meet other players and can help them.',
+        ],
+      },
+      {
+        heading: 'How your faction scores',
+        points: [
+          'Altar fragments pay for an [[altar-wish|altar wish]].',
+          'Each wish is one summon, and the faction with the most summons wins.',
+        ],
+      },
+    ],
+    tips: [
+      {
+        heading: 'Never leave a climb open',
+        text: "Points from an unfinished climb don't enter the ranking when the event ends. Start your last one early enough to finish it.",
+      },
+      {
+        heading: 'Max out Ritual EXP first',
+        text: 'Encounters that give Ritual EXP stop once it is full. From then on, every encounter can bring points, fragments or skills instead.',
+      },
+      {
+        heading: 'Turn every fragment into a wish',
+        text: 'Only summons count for the faction. Fragments left in your bag at the end help nobody, so spend them before the last day closes.',
+      },
+      {
+        heading: 'Climb deep once, then skip',
+        text: 'Quick climb takes you straight to half of your best progress. One long climb early makes all the later ones shorter.',
+      },
+      {
+        heading: 'Read the faction ranking twice',
+        text: "After you join, it shows each faction's players and their total Intellect talents. A big faction with little Intellect may be weaker than it looks.",
+      },
+      {
+        heading: 'Buy Climbing Sticks ahead',
+        text: "Since autumn 2026 the event's items are sold in the Trial Store, no longer in the Alliance Store. Look there before the event starts.",
+      },
+    ],
+    source:
+      "Based on the community wiki and the game's update notes up to December 2026. Stamina limits and point values are missing until we check them in the game.",
+  }
+);
