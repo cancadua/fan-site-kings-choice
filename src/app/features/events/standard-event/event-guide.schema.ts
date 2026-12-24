@@ -1,6 +1,9 @@
 import { Event } from '../../../core/enums/events';
 import { ContentTab } from '../../../shared/app-tabs/app-tabs.schema';
-import { NavHubItem } from '../../../shared/nav-hub/nav-hub.schema';
+import {
+  NavHubBanner,
+  NavHubItem,
+} from '../../../shared/nav-hub/nav-hub.schema';
 
 /** Name, facts and artwork of a standard event. Loaded on the home page, so keep it small. */
 export interface EventInfo {
@@ -14,6 +17,18 @@ export interface EventInfo {
   short?: boolean;
   /** Tabs after the usual ones, for events with a tool of their own. */
   extraTabs?: ContentTab[];
+}
+
+/** Artwork in `assets/img/events/<event-id>/`: banner.webp, card.webp and og.jpg. */
+export function eventArtwork(event: Event): NavHubBanner {
+  const folder = `assets/img/events/${event}`;
+  return {
+    src: `${folder}/banner.webp`,
+    width: 1672,
+    height: 941,
+    card: `${folder}/card.webp`,
+    og: { src: `${folder}/og.jpg`, width: 1200, height: 630 },
+  };
 }
 
 /**

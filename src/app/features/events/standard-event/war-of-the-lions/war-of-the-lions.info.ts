@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const warOfTheLionsInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const warOfTheLionsInfo: EventInfo = {
     subtitle: 'Server fortress war',
     icon: 'castle',
     tags: ['Cross-Server'],
+    banner: eventArtwork(Event.WarOfTheLions),
     facts: [
       { icon: 'calendar', label: 'Duration', value: '4 days · 1 + 3' },
       { icon: 'users', label: 'Fortress War', value: 'Top 100 per server' },

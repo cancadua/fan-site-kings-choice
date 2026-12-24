@@ -389,6 +389,9 @@ Then:
 2. Add 2–3 terms to `core/constants/glossary.ts` and mark them in the texts as `[[key|words]]`
 3. Point `core/constants/updates.ts` at the new guide and add its two URLs to `public/sitemap.xml`
 
+With artwork, put `banner.webp` (1672×941), `card.webp` (640×360) and `og.jpg` (1200×630) in `src/assets/img/events/<event-id>/`
+and set `banner: eventArtwork(Event.X)` in the info.
+
 Writing rules (the build fails when a guide outgrows the limits in `defineGuide()`):
 
 - Write in our own words and keep it simple; never copy the in-game description
