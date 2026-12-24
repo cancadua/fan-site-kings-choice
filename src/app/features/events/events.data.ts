@@ -201,7 +201,6 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
   },
   {
     id: Event.MasqueradeBall,
-    reviewed: '2026-12-23',
     title: 'Masquerade Ball',
     subtitle: 'Mask duel ranking event',
     icon: 'mask',
@@ -220,7 +219,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     facts: [
       { icon: 'calendar', label: 'Duration', value: '3 days · 09:00–21:00' },
       { icon: 'zap', label: 'Chances', value: 'Max 16 · +2 / 30 min' },
-      { icon: 'users', label: 'Lineup', value: '5 Lovers · 5 masks' },
+      { icon: 'mask', label: 'New mask', value: 'Every 2 battles' },
       { icon: 'trophy', label: 'Win', value: '100 + up to 27 bonus' },
     ],
   },

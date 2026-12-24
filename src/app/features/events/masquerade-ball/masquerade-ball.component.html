@@ -40,14 +40,14 @@
       </app-content-text>
       <app-content-list
         [items]="[
-          'Blue: 9 at level 1, 13 at level 2, 21 at MAX.',
+          'Blue: 9 at level 1, 13 at level 2, 17 at level 4, 21 at level 5 and MAX.',
           'Purple: 12 at level 1, 18 at levels 2 and 3, about 24 at level 4.',
           'Golden: 19 at level 1.',
         ]"
       />
       <app-content-note>
-        A MAX blue mask has more raw stats than a new golden one. Purple level 3
-        improves the skill, not the stats.
+        A blue mask at level 5 has more raw stats than a new golden one. Purple
+        level 2 raises only the stats, level 3 only the skill.
       </app-content-note>
     </app-content-section>
     <app-content-section heading="Same-type masks">
@@ -58,31 +58,26 @@
         break this rule.
       </app-content-text>
       <app-content-note>
-        This page is based on in-game screens from December 2026, the game's
-        update notes and community guides. Skill values can change between
-        updates.
+        Points, chances and mask stats are checked in the game (December 2026).
+        Wearing down the lead dancer and the skills of some masks come from
+        player guides and still wait for a check.
       </app-content-note>
     </app-content-section>
   } @else if (activeTab().value === 'smart-play') {
     <app-content-steps checklist="masquerade-ball">
-      <app-content-step heading="Invite Charm, not favorites">
-        <app-content-text>
-          Bring your five highest-Charm Lovers. It costs nothing in battle and
-          can add 15 points to each one.
-        </app-content-text>
-      </app-content-step>
       <app-content-step heading="Never sit at 16 chances">
         <app-content-text>
-          Chances refill by about 2 every 30 minutes, so an empty bar is full
-          again after 4 hours. Even a loss scores, so an unused chance is always
-          the worst result.
+          Chances refill by 2 every 30 minutes, so an empty bar is full again
+          after 4 hours. Even a loss scores 50, and every second battle brings a
+          mask, so a full bar left waiting costs you both.
         </app-content-text>
       </app-content-step>
       <app-content-step heading="Upgrade a few masks, ignore the rest">
         <app-content-list
           [items]="[
             'There are 62 masks, so take UP! on a mask you wear before a NEW one.',
-            'Build a core of maxed blue masks first. Purple masks beat them on stats only from level 4, before that pick them for the skill.',
+            'Open the ! button before you upgrade. Some levels raise only the stats, others only the skill.',
+            'Build a core of level 5 blue masks first, MAX adds no more stats. Purple masks beat them on stats only from level 4.',
             'Swap in a level 1 golden mask for its skill, not for its stats.',
           ]"
         />
@@ -99,7 +94,7 @@
         <app-content-list
           [items]="[
             'Slots 1–2: skills that fire at battle start (Elephant, Buffalo, Whale) or when the wearer leaves (Gargoyle, Anubis, Owl, Hippogriff).',
-            'Slots 3–4: masks that support the dancer next to them. Check whether the skill says left or right.',
+            'Slots 2–4: masks that need a neighbor. Zebra does nothing in slot 1, it needs a dancer on its left. Turtle does nothing in slot 5, it protects those who dance after it.',
             'Slots 4–5: masks that grow or hit while others leave (Kraken, Racoon, Cerberus, Shark).',
           ]"
         />
@@ -109,8 +104,8 @@
           [items]="[
             'Knockout chain: Elephant + Buffalo + Kraken. Early hits force the first exit, and each exit lets Kraken hit the weakest opponent, up to 5 times.',
             'Kraken + Unicorn: put Unicorn directly to the right, it repeats the skill of the mask on its left.',
-            'Exit chain: Anubis or Gargoyle first, Hippogriff or Owl next, Cerberus or Shark last. Every exit makes the next dancers stronger.',
-            'Shield: Turtle directly to the left of your key mask. When Turtle leaves, that mask ignores one Popularity loss.',
+            'Exit chain: Anubis first. When it leaves, everyone still waiting gets +2 Technique and +1 Popularity. The game suggests Shark or Wild Boar behind it.',
+            'Shield: Turtle directly to the left of your key mask, so the protection is there when that mask starts to dance.',
           ]"
         />
         <app-content-note>
@@ -126,21 +121,29 @@
           ]"
         />
       </app-content-step>
-      <app-content-step heading="Replay your losses">
-        <app-content-text>
-          Find who left first and why. Moving one mask often fixes a matchup
-          that another upgrade would not.
-        </app-content-text>
+      <app-content-step heading="Replay the loss, then retest for free">
+        <app-content-list
+          [items]="[
+            'In the replay, find who left first and why. Moving one mask often fixes more than another upgrade.',
+            'Dance Practice lets you fight any player by UID. It takes no chances and gives no points, so test the new order there.',
+            'Try it on two or three opponents. A lineup that beats only one player is not a better lineup.',
+            'Peak Records show the best lineups. Compare mask levels before you copy one.',
+          ]"
+        />
       </app-content-step>
-      <app-content-step heading="Take the lead dancer spot early">
-        <app-content-text>
-          The challenge compares Charm, so masks don't help. Send the
-          highest-Charm player in your alliance (or server) first: the +12
-          counts in every later battle of the whole group.
-        </app-content-text>
+      <app-content-step heading="Wear down the lead dancer together">
+        <app-content-list
+          [items]="[
+            'The challenge compares only total Charm, masks don\'t help.',
+            'A lost challenge still takes your Charm off the leader\'s total. Against a leader with 80K, two allies with 30K each leave just 20K to beat.',
+            'So weaker allies go first and the strongest one finishes. Everyone gets the same +12, no matter who leads.',
+            'A new lead dancer is protected for 10 minutes. Agree on the order while the timer runs.',
+          ]"
+        />
         <app-content-note>
-          You get one free challenge a day. Don't spend it on a lead dancer who
-          already gives you the bonus.
+          You get one free challenge a day, so never use it on a leader from
+          your own side. If your side is about to win the spot, hold your
+          chances for it: a full bar is worth 192 extra points.
         </app-content-note>
       </app-content-step>
     </app-content-steps>
