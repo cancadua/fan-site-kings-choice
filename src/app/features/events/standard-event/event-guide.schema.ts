@@ -48,7 +48,7 @@ export const STANDARD_TABS: ContentTab[] = [
   { label: 'Smart play', value: 'smart-play' },
 ];
 
-/** Calculator of Journey Points, see `ej-score/ej-scores.ts`. */
+/** Calculator of Journey Points, see `events/ej-score/ej-scores.ts`. */
 export const EJ_SCORE_TAB: ContentTab = {
   label: 'EJ Score',
   value: 'ej-score',

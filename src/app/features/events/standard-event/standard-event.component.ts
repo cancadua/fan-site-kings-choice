@@ -5,8 +5,8 @@ import { AppTabsComponent } from '../../../shared/app-tabs/app-tabs.component';
 import { TabbedPage } from '../../../shared/app-tabs/tabbed-page';
 import { EVENT_CONTENT } from '../../../shared/event-content';
 import { EVENT_TABS, eventPath } from '../event-tabs';
-import { EjScoreComponent } from './ej-score/ej-score.component';
-import { EJ_SCORES } from './ej-score/ej-scores';
+import { EjScoreComponent } from '../ej-score/ej-score.component';
+import { EJ_SCORES } from '../ej-score/ej-scores';
 import { STANDARD_GUIDES } from './standard-guides';
 import { StandardEvent, isShortGuide } from './standard-infos';
 

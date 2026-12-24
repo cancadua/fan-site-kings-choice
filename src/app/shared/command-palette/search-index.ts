@@ -28,7 +28,8 @@ const TOOL_TABS: Record<string, { icon: IconName; keywords: string }> = {
   'cities-tool': { icon: 'map', keywords: 'tool planner map cities' },
   'ej-score': {
     icon: 'trophy',
-    keywords: 'tool calculator emperor journey points quest energy items',
+    keywords:
+      'tool calculator emperor journey points quest energy chances items',
   },
 };
 

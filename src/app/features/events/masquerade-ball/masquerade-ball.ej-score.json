@@ -1,9 +1,14 @@
 {
   "event": "masquerade-ball",
   "resource": "Dance battles",
+  "terms": {
+    "heading": "Your dance battles",
+    "gained": "chances",
+    "used": "battles",
+    "items": "Chance items"
+  },
   "checked": "2026-12-24",
-  "complete": false,
-  "nextAfter": 892,
+  "complete": true,
   "days": 2,
   "journeyModeBonus": 0.1,
   "energyPerDay": {
@@ -454,6 +459,146 @@
     {
       "energy": 892,
       "points": 33000
+    },
+    {
+      "energy": 906,
+      "points": 29500
+    },
+    {
+      "energy": 920,
+      "points": 43400
+    },
+    {
+      "energy": 934,
+      "points": 33000
+    },
+    {
+      "energy": 948,
+      "points": 33000
+    },
+    {
+      "energy": 962,
+      "points": 33000
+    },
+    {
+      "energy": 976,
+      "points": 29500
+    },
+    {
+      "energy": 990,
+      "points": 45100
+    },
+    {
+      "energy": 1004,
+      "points": 36600
+    },
+    {
+      "energy": 1018,
+      "points": 36600
+    },
+    {
+      "energy": 1032,
+      "points": 32800
+    },
+    {
+      "energy": 1046,
+      "points": 48200
+    },
+    {
+      "energy": 1060,
+      "points": 36600
+    },
+    {
+      "energy": 1074,
+      "points": 36600
+    },
+    {
+      "energy": 1088,
+      "points": 36600
+    },
+    {
+      "energy": 1102,
+      "points": 32800
+    },
+    {
+      "energy": 1116,
+      "points": 50100
+    },
+    {
+      "energy": 1130,
+      "points": 40200
+    },
+    {
+      "energy": 1144,
+      "points": 40200
+    },
+    {
+      "energy": 1158,
+      "points": 40200
+    },
+    {
+      "energy": 1172,
+      "points": 36000
+    },
+    {
+      "energy": 1186,
+      "points": 55000
+    },
+    {
+      "energy": 1200,
+      "points": 40200
+    },
+    {
+      "energy": 1214,
+      "points": 40200
+    },
+    {
+      "energy": 1228,
+      "points": 40200
+    },
+    {
+      "energy": 1242,
+      "points": 36000
+    },
+    {
+      "energy": 1256,
+      "points": 55000
+    },
+    {
+      "energy": 1270,
+      "points": 43900
+    },
+    {
+      "energy": 1284,
+      "points": 43900
+    },
+    {
+      "energy": 1298,
+      "points": 39200
+    },
+    {
+      "energy": 1312,
+      "points": 57700
+    },
+    {
+      "energy": 1326,
+      "points": 43900
+    },
+    {
+      "energy": 1340,
+      "points": 43900
+    },
+    {
+      "energy": 1354,
+      "points": 43900
+    },
+    {
+      "energy": 1368,
+      "points": 39200
+    },
+    {
+      "energy": 1382,
+      "points": 60000
     }
   ]
 }

@@ -147,5 +147,7 @@
         </app-content-note>
       </app-content-step>
     </app-content-steps>
+  } @else if (activeTab().value === 'ej-score' && ejScore) {
+    <app-ej-score [data]="ejScore" />
   }
 </app-tabs>

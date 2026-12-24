@@ -1,4 +1,5 @@
 import { ContentTab } from '../../../shared/app-tabs/app-tabs.schema';
+import { EJ_SCORE_TAB } from '../standard-event/event-guide.schema';
 
 export const MasqueradeBallTabs: ContentTab[] = [
   {
@@ -9,4 +10,5 @@ export const MasqueradeBallTabs: ContentTab[] = [
     label: 'Smart play',
     value: 'smart-play',
   },
+  EJ_SCORE_TAB,
 ];

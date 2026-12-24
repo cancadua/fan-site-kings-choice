@@ -1,6 +1,12 @@
 {
   "event": "dragon-master",
   "resource": "Exploration Energy",
+  "terms": {
+    "heading": "Your energy",
+    "gained": "energy",
+    "used": "energy",
+    "items": "Energy items"
+  },
   "checked": "2026-12-24",
   "complete": true,
   "days": 2,

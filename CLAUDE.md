@@ -401,8 +401,8 @@ search engines. Leave it out of the sitemap, and never fill the gaps with guesse
 `defineGuide()` and add the sitemap entries once it is complete.
 
 An event can have an "EJ Score" tab, a calculator of Emperor's Journey points. Read the Journey Quest list in the game into
-`<event-id>/<event-id>.ej-score.json` (energy and points of every quest, energy sources a day), add it to
-`standard-event/ej-score/ej-scores.ts`, set `extraTabs: [EJ_SCORE_TAB]` in the info and add the tab's URL to the sitemap.
+`<event-id>/<event-id>.ej-score.json` (energy and points of every quest, energy sources a day, the event's words for energy), add it to
+`events/ej-score/ej-scores.ts`, set `extraTabs: [EJ_SCORE_TAB]` in the info and add the tab's URL to the sitemap.
 
 Only events with their own tools (such as Uncharted Waters) need a separate component.
 
@@ -513,7 +513,6 @@ npm run ng -- cache clean
 1. Check TypeScript errors: `npm run ng -- build --stats-json`
 2. Clear dist folder: `rm -r dist`
 3. Check bundle size: `npm run build --stats-json`
-
 
 ---
 

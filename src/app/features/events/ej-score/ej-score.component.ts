@@ -1,4 +1,4 @@
-import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet, TitleCasePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,7 +7,7 @@ import {
   linkedSignal,
   signal,
 } from '@angular/core';
-import { EVENT_CONTENT } from '../../../../shared/event-content';
+import { EVENT_CONTENT } from '../../../shared/event-content';
 import {
   EjScoreData,
   EnergyPlan,
@@ -36,7 +36,7 @@ const ITEM_SAMPLE = 10;
 @Component({
   selector: 'app-ej-score',
   standalone: true,
-  imports: [DecimalPipe, NgTemplateOutlet, ...EVENT_CONTENT],
+  imports: [DecimalPipe, NgTemplateOutlet, TitleCasePipe, ...EVENT_CONTENT],
   templateUrl: './ej-score.component.html',
   styleUrl: './ej-score.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,7 +60,7 @@ export class EjScoreComponent {
   });
 
   protected readonly fields = computed<Field[]>(() => {
-    const { days, energyPerDay, itemEnergy } = this.data();
+    const { days, energyPerDay, itemEnergy, terms } = this.data();
     const { free, gold, pet } = energyPerDay;
     return [
       {
@@ -73,28 +73,28 @@ export class EjScoreComponent {
       {
         key: 'refills',
         label: 'Free refills a day',
-        hint: `${free.perRefill} energy each, plus ${free.start} at the start`,
+        hint: `${free.perRefill} ${terms.gained} each, plus ${free.start} at the start`,
         min: 0,
         max: free.refills,
       },
       {
         key: 'gold',
         label: 'Gold refills a day',
-        hint: `${gold.energy} energy each`,
+        hint: `${gold.energy} ${terms.gained} each`,
         min: 0,
         max: gold.uses,
       },
       {
         key: 'pet',
         label: 'Pet refills a day',
-        hint: `${pet.energy} energy each`,
+        hint: `${pet.energy} ${terms.gained} each`,
         min: 0,
         max: pet.uses,
       },
       {
         key: 'items',
-        label: 'Energy items, total',
-        hint: `${itemEnergy} energy each, no limit`,
+        label: `${terms.items}, total`,
+        hint: `${itemEnergy} ${terms.gained} each, no limit`,
         min: 0,
         max: MAX_ITEMS,
       },
@@ -103,8 +103,8 @@ export class EjScoreComponent {
 
   protected readonly journeyModeField = computed<Field>(() => ({
     key: 'journeyModeFrom',
-    label: 'Turned on at energy',
-    hint: '0 = on from the start',
+    label: 'Turned on after',
+    hint: `0 ${this.data().terms.used} = on from the start`,
     min: 0,
     max: this.lastQuest().energy,
   }));

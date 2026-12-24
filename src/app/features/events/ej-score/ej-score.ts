@@ -1,13 +1,24 @@
-/** One Journey Quest: points paid once this much energy has been used in the event. */
+/** One Journey Quest: points paid once this much energy (or battles, see `EjTerms`) has been used in the event. */
 export interface JourneyQuest {
   energy: number;
   points: number;
+}
+
+/** Words for the energy of an event, such as chances that turn into battles. */
+export interface EjTerms {
+  heading: string;
+  /** What refills and items give. */
+  gained: string;
+  /** What Journey Quests count. */
+  used: string;
+  items: string;
 }
 
 /** Journey Quests of an event and where its energy comes from, read from the game. */
 export interface EjScoreData {
   /** What the event calls its energy. */
   resource: string;
+  terms: EjTerms;
   /** How many days the event usually lasts. */
   days: number;
   /** Share added by Journey Mode, 0.1 = 10%. */

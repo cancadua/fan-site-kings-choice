@@ -1,6 +1,6 @@
 <div class="ej">
   <div>
-    <app-content-section heading="Your energy">
+    <app-content-section [heading]="data().terms.heading">
       @for (field of fields(); track field.key) {
         <ng-container
           [ngTemplateOutlet]="row"
@@ -29,8 +29,8 @@
     </app-content-section>
     <!-- Phones: the result stays in view while the fields change. -->
     <p class="ej__bar" aria-hidden="true">
-      <strong>{{ score() | number }}</strong> points ·
-      {{ energy() | number }} energy
+      <strong>{{ score() | number }}</strong> points · {{ energy() | number }}
+      {{ data().terms.used }}
     </p>
   </div>
 
@@ -61,14 +61,15 @@
         <app-content-note>
           {{ next.items | number }} more
           {{ next.items === 1 ? 'item' : 'items' }} and you reach the quest at
-          {{ next.energy | number }} energy, worth +{{ next.points | number }}.
-          The next {{ itemSample }} items together bring +{{
+          {{ next.energy | number }} {{ data().terms.used }}, worth +{{
+            next.points | number
+          }}. The next {{ itemSample }} items together bring +{{
             sampleGain() | number
           }}.
         </app-content-note>
       } @else {
         <app-content-note>
-          That is the last quest. More energy brings no more Journey Points.
+          That is the last quest. There are no more Journey Points to earn here.
         </app-content-note>
       }
     </app-content-section>
@@ -97,7 +98,7 @@
           } @else {
             The refills above are enough, <strong>no items</strong> needed.
           }
-          That is {{ plan.energy | number }} energy for
+          That is {{ plan.energy | number }} {{ data().terms.used }} for
           {{ plan.total | number }} points.
         </p>
       } @else if (goal()) {
@@ -111,15 +112,15 @@
 
 <app-content-section heading="All Journey Quests">
   <app-content-text>
-    Later quests pay far more for the same energy, so items saved for one event
-    bring more than items spread over several.
+    Later quests pay far more for the same number of items, so items saved for
+    one event bring more than items spread over several.
   </app-content-text>
   <details class="ej__all">
     <summary>Show all {{ quests().length }} quests</summary>
     <table>
       <thead>
         <tr>
-          <th scope="col">Energy</th>
+          <th scope="col">{{ data().terms.used | titlecase }}</th>
           <th scope="col">Points</th>
           <th scope="col">Total</th>
         </tr>
