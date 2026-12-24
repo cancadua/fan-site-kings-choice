@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const warForTheCrownInfo: EventInfo = {
@@ -9,10 +10,13 @@ export const warForTheCrownInfo: EventInfo = {
     icon: 'flag',
     tags: ['Cross-Server', 'Short guide'],
     banner: eventArtwork(Event.WarForTheCrown),
-    facts: [
-      { icon: 'swords', label: 'Score', value: 'Battle Merits' },
-      { icon: 'users', label: 'Allies', value: 'Form a Union' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      key: [
+        ['Score', 'Battle Merits'],
+        ['Allies', 'Form a Union'],
+      ],
+    }),
   },
   seo: {
     title: 'War for the Crown Event Guide',

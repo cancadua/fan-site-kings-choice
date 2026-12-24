@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const knightEncounterInfo: EventInfo = {
@@ -8,12 +9,14 @@ export const knightEncounterInfo: EventInfo = {
     subtitle: 'Cocktails for a rare knight',
     icon: 'martini',
     banner: eventArtwork(Event.KnightEncounter),
-    facts: [
-      { icon: 'trophy', label: 'Goal', value: '100 Affection' },
-      { icon: 'zap', label: 'Free mixes', value: '8 a day' },
-      { icon: 'crown', label: 'Best score', value: 'Exactly 21' },
-      { icon: 'calendar', label: 'Returns', value: 'Every few months' },
-    ],
+    facts: eventFacts({
+      type: 'Individual',
+      energy: ['Free mixes', '8 a day'],
+      key: [
+        ['Goal', '100 Affection'],
+        ['Best score', 'Exactly 21'],
+      ],
+    }),
   },
   seo: {
     title: 'Knight Encounter Event Guide',

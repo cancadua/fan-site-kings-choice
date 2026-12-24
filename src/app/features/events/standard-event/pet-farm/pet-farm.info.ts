@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const petFarmInfo: EventInfo = {
@@ -8,11 +9,12 @@ export const petFarmInfo: EventInfo = {
     subtitle: 'Pet harvest ranking event',
     icon: 'paw',
     banner: eventArtwork(Event.PetFarm),
-    facts: [
-      { icon: 'sprout', label: 'Manor', value: '5 crops at a time' },
-      { icon: 'clock', label: 'Crops stay', value: '2 hours' },
-      { icon: 'trophy', label: 'Best crop', value: '1,200 points' },
-    ],
+    facts: eventFacts({
+      key: [
+        ['Best crop', '1,200 points'],
+        ['Crops stay', '2 hours'],
+      ],
+    }),
   },
   seo: {
     title: 'Pet Farm Event Guide',

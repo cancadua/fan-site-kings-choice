@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const shadowOfTheWarrenInfo: EventInfo = {
@@ -7,12 +8,15 @@ export const shadowOfTheWarrenInfo: EventInfo = {
     title: 'Shadow of the Warren',
     subtitle: 'Village defense with allies',
     icon: 'layers',
-    tags: ['Alliance', 'Short guide'],
+    tags: ['Short guide'],
     banner: eventArtwork(Event.ShadowOfTheWarren),
-    facts: [
-      { icon: 'users', label: 'Stage 1', value: 'Save the village' },
-      { icon: 'gem', label: 'Stage 2', value: 'Explore the warrens' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      key: [
+        ['Stage 1', 'Save the village'],
+        ['Stage 2', 'Explore the warrens'],
+      ],
+    }),
   },
   seo: {
     title: 'Shadow of the Warren Event Guide',

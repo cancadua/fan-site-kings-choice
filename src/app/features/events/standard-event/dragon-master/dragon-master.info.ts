@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { EJ_SCORE_TAB, eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const dragonMasterInfo: EventInfo = {
@@ -9,12 +10,11 @@ export const dragonMasterInfo: EventInfo = {
     icon: 'flame',
     tags: ['Short guide'],
     banner: eventArtwork(Event.DragonMaster),
-    facts: [
-      { icon: 'calendar', label: 'Duration', value: 'Usually 2 days' },
-      { icon: 'zap', label: 'Free energy', value: '290 a day' },
-      { icon: 'layers', label: 'Dragons', value: '5 elements' },
-      { icon: 'flame', label: 'Double stamina', value: 'From stage 5' },
-    ],
+    facts: eventFacts({
+      duration: 'Usually 2 days',
+      energy: ['Energy', '290 free a day'],
+      key: [['Double stamina', 'From stage 5']],
+    }),
   },
   seo: {
     title: 'Dragon Master Event Guide',

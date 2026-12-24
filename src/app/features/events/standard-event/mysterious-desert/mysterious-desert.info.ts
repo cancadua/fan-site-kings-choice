@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const mysteriousDesertInfo: EventInfo = {
@@ -7,12 +8,12 @@ export const mysteriousDesertInfo: EventInfo = {
     title: 'Mysterious Desert',
     subtitle: 'Jewels, bosses and ruins',
     icon: 'sun',
-    tags: ['Alliance', 'Short guide'],
+    tags: ['Short guide'],
     banner: eventArtwork(Event.MysteriousDesert),
-    facts: [
-      { icon: 'swords', label: 'Battle limit', value: '25 rounds' },
-      { icon: 'gem', label: 'You collect', value: 'Jewels' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      key: [['Battle limit', '25 rounds']],
+    }),
   },
   seo: {
     title: 'Mysterious Desert Event Guide',

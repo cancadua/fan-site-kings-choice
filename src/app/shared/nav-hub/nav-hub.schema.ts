@@ -2,7 +2,6 @@ import { IconName } from '../app-icon/icons';
 
 /** One at-a-glance fact shown in the strip under an article title. */
 export interface NavHubFact {
-  icon: IconName;
   label: string;
   value: string;
 }

@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const battleOfRuinsInfo: EventInfo = {
@@ -7,12 +8,15 @@ export const battleOfRuinsInfo: EventInfo = {
     title: 'Battle of Ruins',
     subtitle: 'Alliances fight for ruins',
     icon: 'map',
-    tags: ['Cross-Server', 'Alliance', 'Short guide'],
+    tags: ['Cross-Server', 'Short guide'],
     banner: eventArtwork(Event.BattleOfRuins),
-    facts: [
-      { icon: 'users', label: 'Map', value: '6 or 12 alliances' },
-      { icon: 'trophy', label: 'Shared out', value: 'Battle Merit, daily' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      key: [
+        ['Map', '6 or 12 alliances'],
+        ['Battle Merit', 'Shared out daily'],
+      ],
+    }),
   },
   seo: {
     title: 'Battle of Ruins Event Guide',

@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const warOfTheLionsInfo: EventInfo = {
@@ -9,12 +10,15 @@ export const warOfTheLionsInfo: EventInfo = {
     icon: 'castle',
     tags: ['Cross-Server'],
     banner: eventArtwork(Event.WarOfTheLions),
-    facts: [
-      { icon: 'calendar', label: 'Duration', value: '4 days · 1 + 3' },
-      { icon: 'users', label: 'Fortress War', value: 'Top 100 per server' },
-      { icon: 'shield', label: 'Knights', value: '3 attack · 3 defend' },
-      { icon: 'zap', label: 'War Bugles', value: 'Max 20 · +1 / 12 min' },
-    ],
+    facts: eventFacts({
+      duration: '4 days · 1 + 3',
+      type: 'Server',
+      energy: ['War Bugles', 'Max 20 · +1 / 12 min'],
+      key: [
+        ['Fortress War', 'Top 100 per server'],
+        ['Knights', '3 attack · 3 defend'],
+      ],
+    }),
   },
   seo: {
     title: 'War of the Lions Event Guide',

@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const cityOfSerenadesInfo: EventInfo = {
@@ -9,10 +10,10 @@ export const cityOfSerenadesInfo: EventInfo = {
     icon: 'music',
     tags: ['Short guide'],
     banner: eventArtwork(Event.CityOfSerenades),
-    facts: [
-      { icon: 'users', label: 'Team', value: 'Factions' },
-      { icon: 'calendar', label: 'New', value: 'December 2026' },
-    ],
+    facts: eventFacts({
+      type: 'Faction',
+      key: [['Cities won by', 'Gaining fans']],
+    }),
   },
   seo: {
     title: 'City of Serenades Event Guide',

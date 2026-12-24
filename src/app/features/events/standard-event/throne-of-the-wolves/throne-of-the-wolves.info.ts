@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const throneOfTheWolvesInfo: EventInfo = {
@@ -9,10 +10,10 @@ export const throneOfTheWolvesInfo: EventInfo = {
     icon: 'moon',
     tags: ['Server', 'Cross-Server', 'Short guide'],
     banner: eventArtwork(Event.ThroneOfTheWolves),
-    facts: [
-      { icon: 'zap', label: 'Stamina', value: 'Max 64' },
-      { icon: 'crown', label: 'Prize', value: 'Become Lupine King' },
-    ],
+    facts: eventFacts({
+      energy: ['Stamina', 'Max 64'],
+      key: [['Prize', 'Become Lupine King']],
+    }),
   },
   seo: {
     title: 'Throne of the Wolves Event Guide',

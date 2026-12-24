@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const emperorsJourneyInfo: EventInfo = {
@@ -9,12 +10,14 @@ export const emperorsJourneyInfo: EventInfo = {
     icon: 'trophy',
     tags: ['Cross-Server'],
     banner: eventArtwork(Event.EmperorsJourney),
-    facts: [
-      { icon: 'calendar', label: 'Season', value: '4 phases · 7 days each' },
-      { icon: 'trophy', label: 'To move on', value: '9,000 points' },
-      { icon: 'zap', label: 'Journey Mode', value: '+10% points' },
-      { icon: 'hourglass', label: 'Decoration', value: 'Choose in 72 hours' },
-    ],
+    facts: eventFacts({
+      duration: '4 weeks',
+      type: 'Individual',
+      key: [
+        ['To move on', '9,000 a phase'],
+        ['Journey Mode', '+10% points'],
+      ],
+    }),
   },
   seo: {
     title: "Emperor's Journey Event Guide",

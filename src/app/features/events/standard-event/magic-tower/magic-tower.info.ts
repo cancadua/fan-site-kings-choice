@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const magicTowerInfo: EventInfo = {
@@ -9,10 +10,12 @@ export const magicTowerInfo: EventInfo = {
     icon: 'levelUp',
     tags: ['Short guide'],
     banner: eventArtwork(Event.MagicTower),
-    facts: [
-      { icon: 'trophy', label: 'Score', value: 'Magic Knowledge' },
-      { icon: 'gem', label: 'You upgrade', value: 'Runestones' },
-    ],
+    facts: eventFacts({
+      key: [
+        ['Score', 'Magic Knowledge'],
+        ['You upgrade', 'Runestones'],
+      ],
+    }),
   },
   seo: {
     title: 'Magic Tower Event Guide',

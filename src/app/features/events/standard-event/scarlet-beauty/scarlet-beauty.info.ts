@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const scarletBeautyInfo: EventInfo = {
@@ -9,12 +10,14 @@ export const scarletBeautyInfo: EventInfo = {
     icon: 'droplet',
     tags: ['Server', 'Cross-Server'],
     banner: eventArtwork(Event.ScarletBeauty),
-    facts: [
-      { icon: 'compass', label: 'Exploration', value: 'Max 40 · +1 / 6 min' },
-      { icon: 'swords', label: 'Silver Swords', value: 'Max 20' },
-      { icon: 'hourglass', label: 'Boss', value: '30 minutes' },
-      { icon: 'trophy', label: 'Cross-Server', value: 'Top 150' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      energy: ['Exploration', 'Max 40 · +1 / 6 min'],
+      key: [
+        ['Silver Swords', 'Max 20'],
+        ['Cross-Server', 'Top 150'],
+      ],
+    }),
   },
   seo: {
     title: 'Scarlet Beauty Event Guide',

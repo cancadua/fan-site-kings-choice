@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const dragonIslandTreasureHuntInfo: EventInfo = {
@@ -8,11 +9,10 @@ export const dragonIslandTreasureHuntInfo: EventInfo = {
     subtitle: 'Sailing ranking event',
     icon: 'ship',
     banner: eventArtwork(Event.DragonIslandTreasureHunt),
-    facts: [
-      { icon: 'zap', label: 'Stamina', value: 'Max 32' },
-      { icon: 'gem', label: 'You collect', value: 'Dragon Crystals' },
-      { icon: 'ship', label: 'Counts only', value: 'Ships back home' },
-    ],
+    facts: eventFacts({
+      energy: ['Stamina', 'Max 32'],
+      key: [['Score', 'Crystals brought home']],
+    }),
   },
   seo: {
     title: 'Dragon Island Treasure Hunt Event Guide',

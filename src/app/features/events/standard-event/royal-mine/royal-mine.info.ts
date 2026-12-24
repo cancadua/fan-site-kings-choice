@@ -1,4 +1,5 @@
 import { Event } from '../../../../core/enums/events';
+import { eventFacts } from '../../event-facts';
 import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const royalMineInfo: EventInfo = {
@@ -9,10 +10,12 @@ export const royalMineInfo: EventInfo = {
     icon: 'gem',
     tags: ['Server', 'Cross-Server', 'Short guide'],
     banner: eventArtwork(Event.RoyalMine),
-    facts: [
-      { icon: 'clock', label: 'Quick Mode', value: 'Off in the last hour' },
-      { icon: 'swords', label: 'Practice', value: 'Same server' },
-    ],
+    facts: eventFacts({
+      key: [
+        ['Quick Mode', 'Off in the last hour'],
+        ['Practice', 'Same server'],
+      ],
+    }),
   },
   seo: {
     title: 'Royal Mine Event Guide',

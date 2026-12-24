@@ -1,5 +1,6 @@
 import { Event } from '../../core/enums/events';
 import { NavHubItem } from '../../shared/nav-hub/nav-hub.schema';
+import { eventFacts } from './event-facts';
 import { forStandardEvents } from './standard-event/standard-infos';
 
 const EVENTS: NavHubItem<Event>[] = [
@@ -21,12 +22,11 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      { icon: 'globe', label: 'Format', value: 'Alliance · Cross-Server' },
-      { icon: 'shield', label: 'Entry', value: 'Alliance with vouchers' },
-      { icon: 'map', label: 'Planner', value: 'Interactive cities map' },
-      { icon: 'zap', label: 'Moves', value: 'Max 10 · +1 / 30 min' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      energy: ['Moves', 'Max 10 · +1 / 30 min'],
+      key: [['Entry', 'Alliance with vouchers']],
+    }),
   },
   {
     id: Event.ReapWhatYouSow,
@@ -46,15 +46,11 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      {
-        icon: 'globe',
-        label: 'Format',
-        value: 'Alliance · Server / Cross-Server',
-      },
-      { icon: 'zap', label: 'Stamina', value: 'Max 28 · +4 / 30 min' },
-      { icon: 'layers', label: 'Crop rarities', value: '8 tiers' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      energy: ['Stamina', 'Max 28 · +4 / 30 min'],
+      key: [['Crop rarities', '8 tiers']],
+    }),
   },
   {
     id: Event.StruggleForSupremacy,
@@ -74,11 +70,11 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      { icon: 'hourglass', label: 'Duration', value: '4 weeks' },
-      { icon: 'globe', label: 'Format', value: 'Alliance · Cross-Server' },
-      { icon: 'users', label: 'Eligibility', value: 'Top 110 by power' },
-    ],
+    facts: eventFacts({
+      duration: '4 weeks',
+      type: 'Alliance',
+      key: [['Eligibility', 'Top 110 by power']],
+    }),
   },
   {
     id: Event.SchoolOfAthens,
@@ -98,16 +94,11 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      {
-        icon: 'globe',
-        label: 'Format',
-        value: '3-player team + Individual · Server / Cross-Server',
-      },
-      { icon: 'users', label: 'Team', value: '3 players' },
-      { icon: 'layers', label: 'Floors', value: '3 · PvP on the top' },
-      { icon: 'zap', label: 'Stamina', value: 'Max 40 · +1 / 6 min' },
-    ],
+    facts: eventFacts({
+      type: 'Team of 3',
+      energy: ['Stamina', 'Max 40 · +1 / 6 min'],
+      key: [['Floors', '3 · PvP on the top']],
+    }),
   },
   {
     id: Event.SiegeOfTheUndead,
@@ -127,17 +118,14 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      {
-        icon: 'globe',
-        label: 'Format',
-        value: 'Alliance · Server / Cross-Server',
-      },
-      { icon: 'castle', label: 'Goal', value: 'Defend the gate' },
-      { icon: 'zap', label: 'NPC cost', value: '100 energy (max 1680)' },
-      { icon: 'clock', label: 'Undead advance', value: 'Every 5 min' },
-      { icon: 'levelUp', label: 'NPC max level', value: '20 · skill at 10' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      energy: ['Energy', 'Max 1,680'],
+      key: [
+        ['Undead advance', 'Every 5 min'],
+        ['NPC max level', '20 · skill at 10'],
+      ],
+    }),
   },
   {
     id: Event.RealmRevival,
@@ -156,15 +144,11 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      { icon: 'zap', label: 'Dice', value: 'Max 32 · +4 / 30 min' },
-      {
-        icon: 'globe',
-        label: 'Format',
-        value: 'Alliance · Server / Cross-Server',
-      },
-      { icon: 'trophy', label: 'Titles', value: 'Alliance + voted MVP' },
-    ],
+    facts: eventFacts({
+      type: 'Alliance',
+      energy: ['Dice', 'Max 32 · +4 / 30 min'],
+      key: [['Titles', 'Alliance + voted MVP']],
+    }),
   },
   {
     id: Event.SpiceRoad,
@@ -182,11 +166,11 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      { icon: 'calendar', label: 'Duration', value: '3 days' },
-      { icon: 'trophy', label: 'Ranking', value: 'Individual' },
-      { icon: 'users', label: 'Alliance', value: 'Giant Carriage · 1 h' },
-    ],
+    facts: eventFacts({
+      duration: '3 days',
+      type: 'Individual',
+      key: [['Giant Carriage', '1 hour with your alliance']],
+    }),
   },
   {
     id: Event.MasqueradeBall,
@@ -205,12 +189,15 @@ const EVENTS: NavHubItem<Event>[] = [
         height: 630,
       },
     },
-    facts: [
-      { icon: 'calendar', label: 'Duration', value: '2 days · 12 hours each' },
-      { icon: 'zap', label: 'Chances', value: 'Max 16 · +2 / 30 min' },
-      { icon: 'mask', label: 'New mask', value: 'Every 2 battles' },
-      { icon: 'trophy', label: 'Win', value: '100 + up to 27 bonus' },
-    ],
+    facts: eventFacts({
+      duration: '2 days · 12 hours each',
+      type: 'Individual',
+      energy: ['Chances', 'Max 16 · +2 / 30 min'],
+      key: [
+        ['Win', '100 + up to 27 bonus'],
+        ['New mask', 'Every 2 battles'],
+      ],
+    }),
   },
   ...Object.values(forStandardEvents((info) => info.nav)),
 ];
@@ -220,6 +207,7 @@ const EVENTS: NavHubItem<Event>[] = [
  * events bring theirs from `standard-event/<event-id>/`.
  *
  * - `facts` repeat figures from each event's Basic Information tab; keep them in sync.
+ *   `eventFacts()` puts them in the same order everywhere.
  * - `tags` list the variants an event runs in (Server, Cross-Server).
  * - `reviewed` is the date the guide was last checked against the game.
  * - `banner`: artwork lives in `assets/img/events/<event-id>/`: `banner.webp`

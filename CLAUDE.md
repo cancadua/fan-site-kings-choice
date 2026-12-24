@@ -392,6 +392,9 @@ Then:
 With artwork, put `banner.webp` (1672×941), `card.webp` (640×360) and `og.jpg` (1200×630) in `src/assets/img/events/<event-id>/`
 and set `banner: eventArtwork(Event.X)` in the info.
 
+Key facts go through `eventFacts()`, which gives every event the same order: duration, type, energy (under its name in the game),
+then one or two facts that decide the event. Leave out what is not known instead of guessing.
+
 Writing rules (the build fails when a guide outgrows the limits in `defineGuide()`):
 
 - Write in our own words and keep it simple; never copy the in-game description
