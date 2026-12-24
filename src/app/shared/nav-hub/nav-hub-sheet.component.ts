@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   afterNextRender,
-  computed,
   input,
   output,
   viewChild,
@@ -12,7 +11,7 @@ import { AppIconComponent } from '../app-icon/app-icon.component';
 import { NavHubItem } from './nav-hub.schema';
 
 /**
- * Phone-sized picker for a nav-hub: a sticky bar showing the current item that
+ * Phone-sized picker for a nav-hub: a button over the page artwork that
  * opens a bottom sheet with the full list. Built on a modal <dialog>, so focus
  * is trapped while open and Esc, the back gesture or a tap outside close it.
  */
@@ -21,23 +20,13 @@ import { NavHubItem } from './nav-hub.schema';
   standalone: true,
   imports: [AppIconComponent],
   template: `
-    @let current = active();
     <button
       type="button"
       class="trigger"
       aria-haspopup="dialog"
       (click)="open()"
     >
-      @if (current?.icon; as icon) {
-        <app-icon class="trigger__icon" [name]="icon" />
-      }
-      <span class="trigger__text">
-        <span class="trigger__label">{{ label() }}</span>
-        <span class="trigger__title">{{ current?.title }}</span>
-      </span>
-      <span class="trigger__change">
-        Change <app-icon name="chevronDown" />
-      </span>
+      {{ label() }} <app-icon name="chevronDown" />
     </button>
 
     <dialog
@@ -102,10 +91,6 @@ export class NavHubSheetComponent<T extends string = string> {
 
   private readonly dialog =
     viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
-
-  protected readonly active = computed(() =>
-    this.items().find((item) => item.id === this.activeId())
-  );
 
   constructor() {
     // A tap that lands on the <dialog> itself is a tap on the dimmed backdrop.

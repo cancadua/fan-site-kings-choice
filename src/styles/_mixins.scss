@@ -1,107 +1,215 @@
 @use 'variables' as *;
-@use 'typography' as *;
 
-// Keyboard focus ring shared by interactive controls (dropdown, buttons, dots).
+// Keyboard focus ring shared by every interactive control.
 @mixin focus-ring($offset: 2px) {
   &:focus-visible {
-    outline: 2px solid $emerald;
+    outline: 2px solid $gold;
     outline-offset: $offset;
   }
 }
 
-// Dark "chrome" bar used by the top navbar, bottom nav and site footer.
-// $edge: which side gets the gold divider ('top' or 'bottom').
-@mixin chrome-bar($edge: top, $angle: 180deg) {
-  background: linear-gradient(
-    $angle,
-    rgba(10, 10, 10, 0.95) 0%,
-    rgba(26, 26, 26, 0.98) 100%
-  );
-  border-#{$edge}: 2px solid $gold-primary;
-  box-shadow:
-    inset 0 2px 8px rgba($gold-primary, 0.1),
-    0 -8px 16px $shadow;
-  color: $parchment;
-  font-family: $font-lore;
+// The one surface content sits on: a section, a list row, a form, a table.
+@mixin card {
+  background: $card;
+  border: 1px solid $line;
+  border-radius: $radius;
 }
 
-// Centered article column shared by the guide sub-pages.
-@mixin guide-page($max-width: 900px) {
-  max-width: $max-width;
-  margin: 0 auto;
-  padding: 40px 20px;
+// A card that is a link or a button.
+@mixin card-link {
+  @include card;
+  color: $text;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 
-  h2 {
-    @include lore-heading(
-      2rem,
-      $shadow-size: 2px 2px 4px,
-      $letter-spacing: normal
-    );
-    margin-bottom: 30px;
-    border-bottom: 3px solid $gold-primary;
-    padding-bottom: 15px;
+  &:hover {
+    background: $card-hover;
+    border-color: $gold;
   }
 
-  @media (max-width: 768px) {
-    padding: 20px 16px;
+  @include focus-ring;
+}
 
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 20px;
+@mixin heading($size: 1.3rem) {
+  margin: 0;
+  color: $text;
+  font-family: $font-heading;
+  font-size: $size;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+// The h1 of a page, the same size everywhere.
+@mixin page-title {
+  @include heading(clamp(1.9rem, 1.6rem + 1.4vw, 2.6rem));
+}
+
+@mixin body-text {
+  color: $text;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+// Bullet list with a small gold dot.
+@mixin dot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    @include body-text;
+    position: relative;
+    padding-left: 1.15rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: $gold;
     }
   }
 }
 
-// Wooden tavern panel: organic grain, edge vignette, torchlight from above and four iron
-// nails. The background itself is the global --tavern-wood variable (styles.scss), so the
-// texture data is shipped once instead of in every component stylesheet.
-// $dark: true uses the darker wood cut meant for panels of long reading text.
-@mixin tavern-panel($dark: false) {
-  @if $dark {
-    background: var(--tavern-wood-dark);
-  } @else {
-    background: var(--tavern-wood);
+@mixin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: $radius-small;
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
-  outline: 1px solid rgba($gold-primary, 0.35);
-  outline-offset: -6px;
+
+  @include focus-ring(3px);
 }
 
-// Ornamental divider under a heading: fading gold rules either side of a star.
-@mixin ornate-underline {
-  &::after {
-    content: '✦';
-    display: block;
-    max-width: 260px;
-    margin: 12px auto 0;
-    color: $gold-primary;
-    font-size: 1rem;
-    letter-spacing: 0;
-    text-shadow: none;
-    background:
-      linear-gradient(90deg, transparent, $gold-primary) left center /
-        calc(50% - 18px) 1px no-repeat,
-      linear-gradient(90deg, $gold-primary, transparent) right center /
-        calc(50% - 18px) 1px no-repeat;
+@mixin button-primary {
+  @include button;
+  background: $gold;
+  color: $ink;
+
+  &:hover:not(:disabled) {
+    background: $gold-hover;
   }
 }
 
-// Backdrop for the sub-pages: a dark room lit by torchlight from above and the corners.
-@mixin tavern-room {
-  background:
-    radial-gradient(
-      ellipse 60% 30% at 50% 0%,
-      rgba(255, 160, 60, 0.1),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 45% 30% at 0% 100%,
-      rgba(255, 120, 40, 0.07),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 45% 30% at 100% 100%,
-      rgba(255, 120, 40, 0.07),
-      transparent 70%
-    ),
-    linear-gradient(135deg, $tavern-bg-start 0%, $tavern-bg-end 100%);
+@mixin button-secondary {
+  @include button;
+  background: transparent;
+  border-color: $field-line;
+  color: $text;
+
+  &:hover:not(:disabled) {
+    background: $card-hover;
+    border-color: $gold;
+  }
+}
+
+@mixin field {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  border: 1px solid $field-line;
+  border-radius: $radius-small;
+  background: $page;
+  color: $text;
+  font-family: $font-body;
+  font-size: 1rem;
+
+  &::placeholder {
+    color: $muted;
+    opacity: 0.75;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold;
+    outline-offset: 0;
+    border-color: $gold;
+  }
+}
+
+@mixin field-label {
+  color: $muted;
+  font-size: 0.92rem;
+}
+
+// Row of text tabs with a gold line under the active one; scrolls sideways on phones.
+@mixin tab-row {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  border-bottom: 1px solid $line;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    gap: 1.15rem;
+  }
+}
+
+@mixin tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: $muted;
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: $text;
+  }
+
+  @include focus-ring(-2px);
+}
+
+@mixin tab-active {
+  color: $text;
+  border-bottom-color: $gold;
+}
+
+// Small rounded label.
+@mixin pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid $field-line;
+  border-radius: 999px;
+  color: $muted;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }

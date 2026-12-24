@@ -1,439 +1,91 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
-.medieval-container {
-  padding: 40px 20px;
-  min-width: 0;
-  background: linear-gradient(135deg, $black-dark 0%, $black-light 100%);
-  border-radius: 12px;
-  font-family: $font-lore;
-}
-
-.search-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-bottom: 50px;
-  position: relative;
-
-  .search-wrapper {
-    flex-grow: 1;
-    min-width: 0;
-    max-width: 500px;
-  }
-
-  .search-input-group {
-    display: flex;
-    gap: 0;
-    align-items: stretch;
-  }
-
-  .decorative-line {
-    flex-grow: 1;
-    min-width: 0;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      $gold-primary 50%,
-      transparent 100%
-    );
-    box-shadow: 0 0 8px rgba($gold-primary, 0.3);
-
-    &.left {
-      max-width: 150px;
-    }
-
-    &.right {
-      max-width: 150px;
-    }
-  }
-}
-
-.search-input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px 20px;
-  border: 3px solid $gold-primary;
-  background: linear-gradient(135deg, $parchment 0%, $stone-light 100%);
-  border-radius: 6px 0 0 6px;
-  font-size: 15px;
-  font-family: $font-lore;
-  font-weight: 500;
-  color: $stone-dark;
-  box-shadow:
-    inset 0 4px 8px rgba(0, 0, 0, 0.1),
-    0 0 12px rgba($gold-primary, 0.2);
-  transition: all 0.3s ease;
-  text-align: center;
-
-  &:focus {
-    outline: none;
-    border-color: $gold-light;
-    box-shadow:
-      inset 0 4px 8px rgba(0, 0, 0, 0.1),
-      0 0 20px rgba($gold-primary, 0.4);
-    background: linear-gradient(135deg, #ffffff 0%, $stone-light 100%);
-  }
-
-  &::placeholder {
-    color: $gold-dark;
-    opacity: 0.7;
-  }
-}
-
-.confirm-button {
-  padding: 14px 16px;
-  border: 3px solid $gold-primary;
-  border-left: none;
-  background: linear-gradient(135deg, $gold-primary 0%, $gold-dark 100%);
-  border-radius: 0 6px 6px 0;
-  font-size: 18px;
-  font-family: $font-lore;
-  font-weight: 700;
-  color: $stone-dark;
-  cursor: pointer;
-  box-shadow:
-    inset 0 4px 8px rgba(0, 0, 0, 0.1),
-    0 0 12px rgba($gold-primary, 0.2);
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: linear-gradient(135deg, $gold-light 0%, $gold-primary 100%);
-    box-shadow:
-      inset 0 4px 8px rgba(0, 0, 0, 0.1),
-      0 0 20px rgba($gold-primary, 0.4);
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-}
-
-.segmented-tabs {
-  display: flex;
-  margin-bottom: 24px;
-  border: 3px solid $gold-primary;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
-.segment {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 14px 12px;
-  border: none;
-  background: linear-gradient(135deg, $black-light 0%, $black-dark 100%);
-  color: $gold-light;
-  font-family: $font-lore;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    box-shadow 0.25s ease;
-
-  &:not(:last-child) {
-    border-right: 2px solid $gold-primary;
-  }
-
-  .count {
-    font-size: 12px;
-    background: rgba($gold-primary, 0.2);
-    border-radius: 10px;
-    padding: 2px 8px;
-    min-width: 20px;
-  }
-
-  &.active {
-    background: linear-gradient(
-      135deg,
-      rgba($gold-primary, 0.25) 0%,
-      rgba($crimson-dark, 0.15) 100%
-    );
-    box-shadow: inset 0 0 12px rgba($gold-primary, 0.2);
-  }
-}
-
-.cities-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 30px;
-}
-
-.column {
+:host {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 0.75rem;
+}
 
-  .column-header {
-    text-align: center;
+.search {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.search__input {
+  @include field;
+  flex: 1;
+  min-width: 0;
+}
+
+.search__move {
+  @include button-primary;
+}
+
+.switch {
+  display: none;
+  gap: 0.6rem;
+
+  button {
+    @include button-secondary;
+    flex: 1;
+    padding: 0 0.5rem;
+
+    &.active {
+      background: $page;
+      border: 2px solid $gold;
+    }
+  }
+
+  @media (max-width: 768px) {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 16px;
-    background: linear-gradient(
-      135deg,
-      rgba($gold-primary, 0.1) 0%,
-      rgba($crimson-dark, 0.05) 100%
-    );
-    border-radius: 8px;
-    border: 2px solid $gold-primary;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-
-    h2 {
-      margin: 0;
-      color: $gold-light;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    .crown,
-    .skull {
-      font-size: 28px;
-      animation: bob 2s ease-in-out infinite;
-    }
   }
+}
 
-  @keyframes bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-4px);
-    }
-  }
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 
-  &.populated-column {
-    .column-header {
-      background: linear-gradient(
-        135deg,
-        rgba(33, 136, 56, 0.15) 0%,
-        rgba($gold-primary, 0.1) 100%
-      );
-      border-color: $emerald;
-      box-shadow: 0 4px 15px rgba(33, 136, 56, 0.2);
-    }
-  }
-
-  &.empty-column {
-    .column-header {
-      background: linear-gradient(
-        135deg,
-        rgba($crimson-dark, 0.15) 0%,
-        rgba($gold-primary, 0.1) 100%
-      );
-      border-color: $crimson;
-      box-shadow: 0 4px 15px rgba($crimson-dark, 0.2);
-    }
+  @media (max-width: 768px) {
+    display: block;
   }
 }
 
 .column {
-  &:not(.active) {
+  h3 {
+    margin-bottom: 0.5rem;
+    font-family: $font-body;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 768px) {
     display: none;
-  }
-}
 
-.uw-cities-space {
-  background: linear-gradient(
-    135deg,
-    rgba(244, 241, 222, 0.95) 0%,
-    rgba(232, 228, 208, 0.95) 100%
-  );
-  border: 4px solid $gold-primary;
-  border-radius: 8px;
-  padding: 30px;
-  min-height: 300px;
-  box-shadow:
-    inset 0 2px 8px rgba(0, 0, 0, 0.1),
-    0 8px 24px rgba(0, 0, 0, 0.4),
-    0 0 20px rgba($gold-primary, 0.2);
-  position: relative;
-  overflow: hidden;
+    &.active {
+      display: block;
+    }
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image:
-      repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 2px,
-        rgba($crimson-dark, 0.02) 2px,
-        rgba($crimson-dark, 0.02) 4px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba($crimson-dark, 0.02) 2px,
-        rgba($crimson-dark, 0.02) 4px
-      );
-    pointer-events: none;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border: 1px solid rgba($gold-primary, 0.3);
-    border-radius: 4px;
-    pointer-events: none;
+    // The switch above already names the list.
+    h3 {
+      display: none;
+    }
   }
 }
 
 .city-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  position: relative;
-  z-index: 1;
-}
+  align-content: flex-start;
+  gap: 0.5rem;
+  height: calc(100% - 2rem);
+  min-height: 60px;
 
-.city-item {
-  cursor: grab;
-  transition: all 0.2s ease;
-  border-radius: 4px;
-
-  &:active {
-    cursor: grabbing;
-    opacity: 0.8;
-  }
-
-  &:hover {
-    transform: translateY(-2px);
+  @media (max-width: 768px) {
+    height: auto;
   }
 }
 
-@media (max-width: 768px) {
-  .medieval-container {
-    padding: 24px 16px;
-  }
-
-  .search-header {
-    gap: 12px;
-    margin-bottom: 30px;
-
-    .decorative-line {
-      &.left,
-      &.right {
-        max-width: 40px;
-      }
-    }
-  }
-
-  .uw-cities-space {
-    padding: 16px;
-    min-height: 200px;
-  }
-
-  .column .column-header h2 {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 480px) {
-  .medieval-container {
-    padding: 16px 12px;
-  }
-
-  .search-header {
-    .decorative-line {
-      &.left,
-      &.right {
-        display: none;
-      }
-    }
-  }
-
-  .search-input {
-    padding: 12px 14px;
-    font-size: 14px;
-  }
-
-  .confirm-button {
-    padding: 12px 14px;
-  }
-
-  .uw-cities-space {
-    padding: 12px;
-  }
-}
-
-@media (max-width: 360px) {
-  .medieval-container {
-    padding: 12px 8px;
-  }
-
-  .search-input {
-    padding: 10px 8px;
-    font-size: 13px;
-  }
-
-  .confirm-button {
-    padding: 10px 10px;
-    font-size: 16px;
-  }
-
-  .segmented-tabs {
-    margin-bottom: 16px;
-  }
-
-  .segment {
-    gap: 4px;
-    min-height: 40px;
-    padding: 8px 4px;
-    font-size: 11px;
-    letter-spacing: 0;
-
-    .count {
-      font-size: 10px;
-      padding: 1px 6px;
-      min-width: 16px;
-    }
-  }
-
-  .column .column-header {
-    gap: 6px;
-    padding: 10px;
-
-    h2 {
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
-
-    .crown,
-    .skull {
-      font-size: 18px;
-    }
-  }
-
-  .uw-cities-space {
-    padding: 8px;
-    min-height: 160px;
-  }
-
-  .city-list {
-    gap: 8px;
-  }
+.empty {
+  color: $muted;
 }

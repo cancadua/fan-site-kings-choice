@@ -1,75 +1,36 @@
 @use 'variables' as *;
-
-.toc {
-  padding: 1rem 0.25rem 1rem 1rem;
-  border-left: 1px solid rgba($gold-primary, 0.3);
-}
+@use 'mixins' as *;
 
 .toc__title {
-  margin: 0 0 0.6rem;
+  margin-bottom: 0.5rem;
   font-family: $font-heading;
-  font-size: 0.78rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: $gold-light;
 }
 
 .toc__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  margin: 0;
-  padding: 0;
+  border-left: 1px solid $line;
   list-style: none;
 }
 
 .toc__link {
-  position: relative;
   display: block;
-  padding: 0.3rem 0.5rem;
-  border-radius: 4px;
-  color: $knight-text-muted;
-  font-family: $font-lore;
-  font-size: 0.86rem;
+  margin-left: -1px;
+  padding: 0.35rem 0.75rem;
+  border-left: 2px solid transparent;
+  color: $muted;
+  font-size: 0.92rem;
   line-height: 1.35;
   text-decoration: none;
-  transition: color 0.2s ease;
 
   &:hover {
-    color: $gold-light;
+    color: $text;
   }
 
-  &:focus-visible {
-    outline: 2px solid $knight-amber;
-    outline-offset: 1px;
-  }
-
-  // Gold marker on the rail for the section being read.
-  &::before {
-    content: '';
-    position: absolute;
-    left: calc(-1rem - 1px);
-    top: 0.2rem;
-    bottom: 0.2rem;
-    width: 2px;
-    background: $gold-primary;
-    transform: scaleY(0);
-    transition: transform 0.2s ease;
-  }
+  @include focus-ring;
 }
 
 .toc__link--active {
-  color: $gold-primary;
-
-  &::before {
-    transform: scaleY(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toc__link,
-  .toc__link::before {
-    transition: none;
-  }
+  border-left-color: $gold;
+  color: $text;
 }

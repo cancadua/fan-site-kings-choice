@@ -1,10 +1,7 @@
-<main class="events-index">
-  <header class="events-index__header">
-    <h1>King's Choice Event Guides</h1>
-    <p class="events-index__intro">
-      Rules, key numbers and step-by-step strategy for every event. Pick an
-      event below, or jump straight to one of its sections.
-    </p>
+<main class="page">
+  <header class="page-header">
+    <h1>King's Choice event guides</h1>
+    <p>Rules, key numbers and step-by-step strategy for every event.</p>
     @if (lastEntry(); as last) {
       <a class="events-index__continue" [routerLink]="last.path">
         Continue with {{ last.event.title }}
@@ -16,13 +13,13 @@
   <ul class="events-index__list">
     @for (entry of entries; track entry.event.id) {
       <li class="event">
-        @if (entry.event.banner; as banner) {
-          <a
-            class="event__art"
-            [routerLink]="entry.path"
-            tabindex="-1"
-            aria-hidden="true"
-          >
+        <a
+          class="event__art"
+          [routerLink]="entry.path"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          @if (entry.event.banner; as banner) {
             <img
               [src]="banner.card ?? banner.src"
               width="640"
@@ -31,8 +28,10 @@
               loading="lazy"
               decoding="async"
             />
-          </a>
-        }
+          } @else {
+            <app-icon [name]="entry.event.icon ?? 'scroll'" />
+          }
+        </a>
         <div class="event__body">
           <h2 class="event__title">
             <a [routerLink]="entry.path">{{ entry.event.title }}</a>

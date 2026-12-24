@@ -1,12 +1,19 @@
-<app-tabs
-  [tabs]="tabs"
-  [tabHref]="tabHref"
-  [activeTab]="activeTab()"
-  (activeTabChange)="onTabChange($event)"
->
-  @if (activeTab().value === 'guide') {
-    <app-guide-advanced></app-guide-advanced>
-  } @else if (activeTab().value === 'tips') {
-    <app-guide-tips></app-guide-tips>
-  }
-</app-tabs>
+<main class="page">
+  <header class="page-header">
+    <h1>Progression guide</h1>
+    <p>Where to put your effort once you know the basics.</p>
+  </header>
+
+  <app-tabs
+    [tabs]="tabs"
+    [tabHref]="tabHref"
+    [activeTab]="activeTab()"
+    (activeTabChange)="onTabChange($event)"
+  >
+    @if (activeTab().value === 'guide') {
+      <app-guide-advanced></app-guide-advanced>
+    } @else if (activeTab().value === 'tips') {
+      <app-guide-tips></app-guide-tips>
+    }
+  </app-tabs>
+</main>

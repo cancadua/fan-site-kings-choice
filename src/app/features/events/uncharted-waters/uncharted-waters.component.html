@@ -5,8 +5,8 @@
   (activeTabChange)="onTabChange($event)"
 >
   @if (activeTab().value === 'basic-information') {
-    <app-content-section heading="Event Overview">
-      <app-content-text lead>
+    <app-content-section heading="Event overview">
+      <app-content-text>
         Trade goods between famous harbors: buy where a good is cheap, sell
         where it's expensive and grow your
         <app-term key="voyagers-coins">Voyager's Coins</app-term> for
@@ -33,7 +33,7 @@
       </app-content-text>
     </app-content-section>
 
-    <app-content-section heading="Ship Upgrades">
+    <app-content-section heading="Ship upgrades">
       <app-content-text>
         Upgrade your ship with voyage EXP or Gold. Each upgrade lets you pick
         one of two random skills:
@@ -75,7 +75,7 @@
       <app-content-step heading="Fill the hold with dense goods">
         <app-content-text>
           Diamonds, Dye, Meat and Medicine carry the most value per weight. See
-          the Goods table on the Basic Information tab.
+          the Goods table on the Basic information tab.
         </app-content-text>
       </app-content-step>
       <app-content-step heading="Share prices with your alliance">
@@ -100,14 +100,14 @@
         <app-content-note>
           Then share your alliance if the city is empty based on your
           arrangements or if you use the tool mark the city as Vacant in the
-          Cities Tool so your alliance skips it.
+          Cities tool so your alliance skips it.
         </app-content-note>
       </app-content-step>
     </app-content-steps>
   } @else if (activeTab().value === 'advanced-tips') {
-    <span class="placeholder-icon">🎯</span>
-    <h3 class="placeholder-title">Advanced Tips</h3>
-    <p class="placeholder-text">Coming soon.</p>
+    <app-content-section heading="Advanced tips">
+      <app-content-text>Coming soon.</app-content-text>
+    </app-content-section>
   } @else if (activeTab().value === 'cities-tool') {
     <app-uw-cities-tool data-no-swipe></app-uw-cities-tool>
   } @else if (activeTab().value === 'moves-calculator') {

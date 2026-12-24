@@ -10,6 +10,7 @@ import { Location } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
+import { AppIconComponent } from '../../../../shared/app-icon/app-icon.component';
 import { UwCitiesContainer } from './uw-cities-container/uw-cities-container.component';
 import { uwCities } from '../../../../core/constants/uw-cities';
 import { City } from './uw-cities-container/uw-cities-container.schema';
@@ -60,7 +61,7 @@ function formatRemaining(ms: number): string {
 
 @Component({
   selector: 'app-uw-cities-tool',
-  imports: [UwCitiesContainer],
+  imports: [AppIconComponent, UwCitiesContainer],
   templateUrl: './uw-cities-tool.component.html',
   styleUrl: './uw-cities-tool.component.scss',
   providers: [SharedMapSession],

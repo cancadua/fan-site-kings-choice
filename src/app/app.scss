@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 :host {
   display: block;
   width: 100%;
@@ -7,6 +9,6 @@
   padding: 0.5rem 1rem;
   text-align: center;
   font-size: 0.9rem;
-  color: #3b2f00;
-  background: #ffd965;
+  color: $ink;
+  background: $gold;
 }

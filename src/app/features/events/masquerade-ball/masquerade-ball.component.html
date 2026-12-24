@@ -5,8 +5,8 @@
   (activeTabChange)="onTabChange($event)"
 >
   @if (activeTab().value === 'basic-information') {
-    <app-content-section heading="Event Overview">
-      <app-content-text lead>
+    <app-content-section heading="Event overview">
+      <app-content-text>
         Masquerade Ball is a 3-day individual ranking event. Five Lovers in
         masks fight automatic dance battles, so the masks you pick and their
         order decide the result.
@@ -16,7 +16,7 @@
         automatically when the event starts.
       </app-content-note>
     </app-content-section>
-    <app-content-section heading="Points per Battle">
+    <app-content-section heading="Points per battle">
       <app-content-list
         [items]="[
           'Result: 100 for a win, 75 for a draw, 50 for a loss.',
@@ -25,7 +25,7 @@
         ]"
       />
     </app-content-section>
-    <app-content-section heading="Lovers and Masks Do Separate Jobs">
+    <app-content-section heading="Lovers and masks do separate jobs">
       <app-content-text>
         A mask alone sets the
         <app-term key="technique">Technique</app-term> and
@@ -34,7 +34,7 @@
         and the lead dancer challenge.
       </app-content-text>
     </app-content-section>
-    <app-content-section heading="What a Mask Level Is Worth">
+    <app-content-section heading="What a mask level is worth">
       <app-content-text>
         Technique + Popularity of a typical mask, without its skill:
       </app-content-text>
@@ -50,7 +50,7 @@
         improves the skill, not the stats.
       </app-content-note>
     </app-content-section>
-    <app-content-section heading="Same-Type Masks">
+    <app-content-section heading="Same-type masks">
       <app-content-text>
         Masks of the same type can't be worn together, for example Kraken and
         Merman. Mask Details lists the conflicts and the combos the game

@@ -24,7 +24,6 @@ const STORAGE_PREFIX = 'kc.checklist.';
   standalone: true,
   imports: [AppIconComponent, HeadingAnchorComponent],
   host: {
-    class: 'reveal-on-scroll',
     '[class.ec-step--done]': 'done()',
     '[attr.id]': 'stepId()',
     '[attr.data-toc]': 'heading() || null',
@@ -32,10 +31,10 @@ const STORAGE_PREFIX = 'kc.checklist.';
   template: `
     <div class="ec-step__header">
       <span class="ec-step__marker">{{ marker() }}</span>
-      <h4 class="ec-step__title">
+      <h2 class="ec-step__title">
         {{ heading() }}
         <app-heading-anchor [anchorId]="stepId()" [label]="heading()" />
-      </h4>
+      </h2>
       @if (isChecklist()) {
         <label class="ec-step__check">
           <input

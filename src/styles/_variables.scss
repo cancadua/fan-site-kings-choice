@@ -1,45 +1,37 @@
-// ========== COLOR PALETTE ==========
-// Primary: Black & Gold
-$black-primary: #0a0a0a;
-$black-dark: #1a1a1a;
-$black-light: #2d2d2d;
-$gold-primary: #d4af37;
-$gold-light: #f0e68c;
-$gold-dark: #9d7e2a;
+// ========== COLOR TOKENS ==========
+// One warm, calm palette for the whole site. Pages are a dark brown room, content sits on
+// slightly lighter cards, and gold is kept for actions, active items and small marks.
 
-// Accent Colors (dynamically applied)
-$crimson: #c41e3a;
-$crimson-dark: #8b0000;
-$emerald: #218838;
-$emerald-light: #28a745;
-$azure: #0066cc;
-$azure-light: #4d94ff;
-$amber: #ff9800;
-$amber-light: #ffb84d;
-$purple: #663399;
-$purple-light: #9966cc;
-$teal: #20b2aa;
-$teal-light: #48d1cc;
+// Surfaces
+$page: #1b130d; // page background, and insets inside a card
+$band: #2a1e15; // every second home page section
+$chrome: #120c08; // top bar, bottom bar and footer
+$card: #32261b; // one card per section
+$card-hover: #3e3023;
+$line: #5c4833; // card borders and dividers
+$field-line: #947a5a; // input borders (3:1 against the field)
 
-// Neutral
-$stone-light: #e8e4d0;
-$stone-dark: #4a4a42;
-$parchment: #f4f1de;
-$shadow: rgba(0, 0, 0, 0.4);
+// Text
+$text: #fbf3e4;
+$muted: #d9c9b2;
+$ink: #1b130d; // text on gold and on light fields
 
-// Amber theme (Knight Development / Nav Hub pages)
-$knight-amber: #ffc107;
-$knight-bg-start: #1a1a2e;
-$knight-bg-end: #16213e;
+// Accent
+$gold: #e9bd58;
+$gold-hover: #f3cf7c;
 
-// Warm tavern-room backdrop for the sub-pages
-$tavern-bg-start: #211811;
-$tavern-bg-end: #120d09;
-$knight-text: #f0ead6;
-$knight-text-muted: #d2cbb6;
-$knight-text-body: #e6e0cc;
+// Status
+$good: #1f7044;
+$good-text: #9bd8a8;
+$danger: #ff9f91;
+$danger-surface: #5f2519;
+$tier-earl: #8cc5f7;
+$tier-duke: #dba6e6;
 
 // ========== TYPOGRAPHY ==========
-$font-lore: 'Lora', serif;
-$font-heading: 'Cinzel', serif;
-$font-body: 'Georgia', serif;
+$font-heading: 'Lora', Georgia, serif;
+$font-body: 'Mulish', system-ui, sans-serif;
+
+// ========== SHAPE ==========
+$radius: 14px; // cards
+$radius-small: 10px; // fields, buttons, thumbnails

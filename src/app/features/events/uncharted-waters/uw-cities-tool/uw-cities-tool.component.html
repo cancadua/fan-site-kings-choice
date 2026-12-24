@@ -1,143 +1,134 @@
-<div class="row">
-  <section class="share-panel" aria-label="Shared map">
-    <p class="share-hint">
-      A planning board: move cities between your two lists by hand. It is not
-      connected to the game and shows no live game data.
-    </p>
-    @if (shared.code(); as code) {
-      @if (shared.expired()) {
-        <p class="share-text">This map has expired or doesn't exist.</p>
-        <div class="share-actions">
-          <button
-            type="button"
-            class="share-button"
-            [disabled]="sharing()"
-            (click)="share()"
-          >
-            {{ sharing() ? 'Creating…' : 'Create a new shared map' }}
-          </button>
-          <button type="button" class="share-link-button" (click)="leave()">
-            Use a local map
-          </button>
-        </div>
-      } @else {
-        <p class="share-text">
-          Shared map <strong class="share-code">{{ code }}</strong>
-          @if (shared.loading()) {
-            · loading…
-          } @else if (remaining(); as left) {
-            · expires in <span class="share-countdown">{{ left }}</span>
-          }
-        </p>
-        <p class="share-hint">
-          Everyone with the link sees and edits the same cities.
-        </p>
-        <div class="share-actions">
-          <input
-            class="share-url"
-            type="text"
-            readonly
-            aria-label="Shared map link"
-            [value]="shareLink()"
-            (focus)="$any($event.target).select()"
-          />
-          <button type="button" class="share-button" (click)="copyLink()">
-            {{ copied() ? 'Copied' : 'Copy' }}
-          </button>
-          <button type="button" class="share-link-button" (click)="leave()">
-            Leave
-          </button>
-        </div>
-      }
-      @if (shared.error(); as error) {
-        <p class="share-error" role="alert">{{ error }}</p>
-      }
-    } @else {
-      <p class="share-hint">
-        Plan together with your alliance: share the map and everyone with the
-        link edits the same lists for 4 hours.
-      </p>
-      <button
-        type="button"
-        class="share-button"
-        [disabled]="sharing()"
-        (click)="share()"
-      >
-        {{ sharing() ? 'Sharing…' : '🔗 Share map' }}
-      </button>
-    }
-    @if (shareError(); as error) {
-      <p class="share-error" role="alert">{{ error }}</p>
-    }
-  </section>
-
-  <div class="col-24">
-    <app-uw-cities-container
-      #citiesContainer
-      [(nonEmpty)]="nonEmpty"
-      [(empty)]="empty"
-    ></app-uw-cities-container>
-  </div>
+<section class="card">
+  <h2>Cities</h2>
+  <p class="hint">
+    A planning board: tap a city to move it to the other list. It is not
+    connected to the game and shows no live data.
+  </p>
+  <app-uw-cities-container
+    #citiesContainer
+    [(nonEmpty)]="nonEmpty"
+    [(empty)]="empty"
+  ></app-uw-cities-container>
 
   <div class="copy-lists">
     <button
       type="button"
-      class="share-link-button"
+      class="button-secondary"
       [disabled]="nonEmpty().length === 0"
       (click)="copyCities('populated')"
     >
-      {{ copiedList() === 'populated' ? 'Copied' : '📋 Copy populated' }}
+      {{ copiedList() === 'populated' ? 'Copied' : 'Copy populated' }}
     </button>
     <button
       type="button"
-      class="share-link-button"
+      class="button-secondary"
       [disabled]="empty().length === 0"
       (click)="copyCities('vacant')"
     >
-      {{ copiedList() === 'vacant' ? 'Copied' : '📋 Copy vacant' }}
+      {{ copiedList() === 'vacant' ? 'Copied' : 'Copy vacant' }}
     </button>
   </div>
+</section>
 
+<section class="card" aria-labelledby="share-title">
+  <h2 id="share-title">Shared map</h2>
+  @if (shared.code(); as code) {
+    @if (shared.expired()) {
+      <p class="share-text">This map has expired or doesn't exist.</p>
+      <div class="share-actions">
+        <button
+          type="button"
+          class="button-primary"
+          [disabled]="sharing()"
+          (click)="share()"
+        >
+          {{ sharing() ? 'Creating…' : 'Create a new shared map' }}
+        </button>
+        <button type="button" class="button-secondary" (click)="leave()">
+          Use a local map
+        </button>
+      </div>
+    } @else {
+      <p class="share-text">
+        Shared map <strong class="share-code">{{ code }}</strong>
+        @if (shared.loading()) {
+          · loading…
+        } @else if (remaining(); as left) {
+          · expires in <span class="share-countdown">{{ left }}</span>
+        }
+      </p>
+      <p class="hint">Everyone with the link sees and edits the same cities.</p>
+      <div class="share-actions">
+        <input
+          class="share-url"
+          type="text"
+          readonly
+          aria-label="Shared map link"
+          [value]="shareLink()"
+          (focus)="$any($event.target).select()"
+        />
+        <button type="button" class="button-primary" (click)="copyLink()">
+          {{ copied() ? 'Copied' : 'Copy' }}
+        </button>
+        <button type="button" class="button-secondary" (click)="leave()">
+          Leave
+        </button>
+      </div>
+    }
+    @if (shared.error(); as error) {
+      <p class="share-error" role="alert">{{ error }}</p>
+    }
+  } @else {
+    <p class="hint">
+      Plan together with your alliance: share the map and everyone with the link
+      edits the same lists for 4 hours.
+    </p>
+    <button
+      type="button"
+      class="button-primary"
+      [disabled]="sharing()"
+      (click)="share()"
+    >
+      {{ sharing() ? 'Sharing…' : 'Share map' }}
+    </button>
+  }
+  @if (shareError(); as error) {
+    <p class="share-error" role="alert">{{ error }}</p>
+  }
+</section>
+
+<section class="card" aria-labelledby="map-title">
+  <h2 id="map-title">Map</h2>
   <button
     type="button"
-    class="map-toggle"
+    class="button-secondary map-toggle"
     (click)="toggleMap()"
     [attr.aria-expanded]="mapExpanded()"
   >
-    <span class="chevron" [class.open]="mapExpanded()">▶</span>
-    🗺 {{ mapExpanded() ? 'Hide Map' : 'View Map' }}
+    <app-icon name="map" />
+    {{ mapExpanded() ? 'Hide map' : 'View map' }}
   </button>
 
-  <div class="row relative map-section" [class.expanded]="mapExpanded()">
+  <div class="map-section" [class.expanded]="mapExpanded()">
     @for (item of full(); track $index) {
       <button
         type="button"
         class="dot"
+        [class.dot--vacant]="!isPopulated(item)"
         [title]="item.name"
         [attr.aria-label]="item.name + ' — tap to move'"
-        [style]="
-          'left: ' +
-          item.position?.left +
-          '; top: ' +
-          item.position?.top +
-          '; background-color: ' +
-          item.color +
-          '; box-shadow: 0 0 8px ' +
-          item.color +
-          ', 0 0 16px ' +
-          item.color +
-          ';'
-        "
+        [style.left]="item.position?.left"
+        [style.top]="item.position?.top"
         (click)="citiesContainer.moveCity(item, isPopulated(item) ? 'A' : 'B')"
       ></button>
     }
     <!-- Mouse-only dev helper that logs map coordinates for placing cities. -->
     <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <div
-      class="col-24 map"
+      class="map"
       role="img"
       aria-label="Map of the Uncharted Waters event with the city locations"
       (click)="logClickPosition($event)"
     ></div>
   </div>
-</div>
+</section>

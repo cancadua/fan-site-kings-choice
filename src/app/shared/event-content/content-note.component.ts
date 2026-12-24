@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppIconComponent } from '../app-icon/app-icon.component';
 
-/** A framed tip or caveat that sits beside the main text. */
+/** A tip or caveat that sits beside the main text. */
 @Component({
   selector: 'app-content-note',
   standalone: true,

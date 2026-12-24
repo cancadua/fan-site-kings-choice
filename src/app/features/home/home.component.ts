@@ -6,14 +6,12 @@ import { HomeEventsHighlightComponent } from '../../shared/home-events-highlight
 import { HomeFeaturesComponent } from '../../shared/home-features/home-features.component';
 import { HomeHeroComponent } from '../../shared/home-hero/home-hero.component';
 import { HomeToolsSectionComponent } from '../../shared/home-tools-section/home-tools-section.component';
-import { WhatsNewComponent } from '../../shared/whats-new/whats-new.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
     HomeHeroComponent,
-    WhatsNewComponent,
     HomeEventsHighlightComponent,
     HomeFeaturesComponent,
     HomeToolsSectionComponent,

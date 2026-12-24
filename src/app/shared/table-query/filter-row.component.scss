@@ -1,23 +1,30 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 .filter-cell {
-  padding: 0.35rem 0.5rem 0.6rem;
+  padding: 0.6rem 0.6rem 0.7rem;
+  border-bottom: 1px solid $line;
   vertical-align: top;
-  border-bottom: 1px solid rgba($knight-amber, 0.15);
 }
 
 input,
 select,
 summary,
 button {
-  box-sizing: border-box;
-  padding: 0.3rem 0.45rem;
-  background: rgba(0, 0, 0, 0.35);
-  color: $knight-text;
-  border: 1px solid rgba($knight-amber, 0.3);
-  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid $field-line;
+  border-radius: 8px;
+  background: $page;
+  color: $text;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.92rem;
+
+  @include focus-ring(0);
+}
+
+input::placeholder {
+  color: $muted;
+  opacity: 0.75;
 }
 
 input[type='search'] {
@@ -26,18 +33,18 @@ input[type='search'] {
 }
 
 input[type='number'] {
-  width: 4.5rem;
+  width: 5rem;
 }
 
 input[type='date'] {
-  width: 8.5rem;
+  width: 9.5rem;
   color-scheme: dark;
 }
 
 .range {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .multi {
@@ -45,8 +52,8 @@ input[type='date'] {
 
   summary {
     min-width: 6rem;
-    cursor: pointer;
     list-style: none;
+    cursor: pointer;
 
     &::after {
       content: ' ▾';
@@ -61,25 +68,27 @@ input[type='date'] {
   left: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.5rem 0.75rem;
-  background: $knight-bg-end;
-  border: 1px solid rgba($knight-amber, 0.4);
-  border-radius: 8px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid $field-line;
+  border-radius: $radius-small;
+  background: $page;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
 
   label {
     display: flex;
-    gap: 0.4rem;
+    gap: 0.5rem;
     align-items: center;
+    font-size: 0.95rem;
     white-space: nowrap;
-    font-size: 0.85rem;
-    color: $knight-text;
+  }
+
+  input {
+    accent-color: $gold;
   }
 }
 
 .clear {
-  color: $knight-amber;
-  border-color: $knight-amber;
+  color: $gold;
   cursor: pointer;
 }

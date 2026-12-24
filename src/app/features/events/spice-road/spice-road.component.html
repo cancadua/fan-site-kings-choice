@@ -5,14 +5,14 @@
   (activeTabChange)="onTabChange($event)"
 >
   @if (activeTab().value === 'basic-information') {
-    <app-content-section heading="Event Overview">
-      <app-content-text lead>
+    <app-content-section heading="Event overview">
+      <app-content-text>
         Spice Road is a 3-day individual ranking event. You explore for spices,
         fill orders, dispatch carriages, raid other players' carriages and
         defend your own.
       </app-content-text>
     </app-content-section>
-    <app-content-section heading="Where Points Come From">
+    <app-content-section heading="Where points come from">
       <app-content-list
         [items]="[
           'Dispatching a carriage: part of the points is paid immediately on dispatch, the rest when the transport completes.',
@@ -22,7 +22,7 @@
         ]"
       />
     </app-content-section>
-    <app-content-section heading="EXP and Skills">
+    <app-content-section heading="EXP and skills">
       <app-content-list
         [items]="[
           'EXP levels unlock skills.',
@@ -31,7 +31,7 @@
         ]"
       />
     </app-content-section>
-    <app-content-section heading="Carriages and Raids">
+    <app-content-section heading="Carriages and raids">
       <app-content-list
         [items]="[
           'The carriage list prioritizes opponents with a transport level similar to yours.',

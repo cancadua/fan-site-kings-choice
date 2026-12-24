@@ -5,7 +5,7 @@
   (activeTabChange)="onTabChange($event)"
 >
   @if (activeTab().value === 'basic-information') {
-    <app-content-section heading="Event Overview">
+    <app-content-section heading="Event overview">
       <app-content-text>
         RWYS is an Alliance event followed by a Cross-Server stage using the
         same mechanics.
@@ -37,7 +37,7 @@
       <app-content-text>Stamina:</app-content-text>
       <app-content-list [items]="['Max 28', '+4 every 30 minutes']" />
     </app-content-section>
-    <app-content-section heading="Exploration Level">
+    <app-content-section heading="Exploration level">
       <app-content-text>
         Higher
         <app-term key="exploration-level">Exploration Level</app-term> increases
@@ -54,24 +54,17 @@
         >Maximum EXP bonus from delegation: +20%</app-content-note
       >
     </app-content-section>
-    <app-content-section heading="Crop Rarity">
-      <div class="rarity-chain">
-        <span class="rarity-badge rarity-badge--flawed">Flawed</span>
-        <span class="rarity-arrow">→</span>
-        <span class="rarity-badge rarity-badge--common">Common</span>
-        <span class="rarity-arrow">→</span>
-        <span class="rarity-badge rarity-badge--fine">Fine</span>
-        <span class="rarity-arrow">→</span>
-        <span class="rarity-badge rarity-badge--excellent">Excellent</span>
-        <span class="rarity-arrow">→</span>
-        <span class="rarity-badge rarity-badge--rare">Rare</span>
-        <span class="rarity-arrow">→</span>
-        <span class="rarity-badge rarity-badge--exquisite">Exquisite</span>
-        <span class="rarity-arrow">→</span>
-        <span class="rarity-badge rarity-badge--perfect">Perfect</span>
-        <span class="rarity-arrow">→</span>
-        <span class="rarity-badge rarity-badge--legendary">Legendary</span>
-      </div>
+    <app-content-section heading="Crop rarity">
+      <ol class="rarity-chain">
+        <li class="rarity-badge rarity-badge--flawed">Flawed</li>
+        <li class="rarity-badge rarity-badge--common">Common</li>
+        <li class="rarity-badge rarity-badge--fine">Fine</li>
+        <li class="rarity-badge rarity-badge--excellent">Excellent</li>
+        <li class="rarity-badge rarity-badge--rare">Rare</li>
+        <li class="rarity-badge rarity-badge--exquisite">Exquisite</li>
+        <li class="rarity-badge rarity-badge--perfect">Perfect</li>
+        <li class="rarity-badge rarity-badge--legendary">Legendary</li>
+      </ol>
       <app-content-text>Higher rarity means:</app-content-text>
       <app-content-list
         [items]="['More points', 'Longer production', 'Better loot']"
@@ -79,21 +72,21 @@
     </app-content-section>
     <app-content-section heading="Items">
       <div class="item-block">
-        <h5 class="item-title">Blessing Tree</h5>
+        <h3 class="item-title">Blessing Tree</h3>
         <app-content-text>
           Multiple trees stack to provide cumulative benefits.
         </app-content-text>
       </div>
       <div class="item-block">
-        <h5 class="item-title">Hourglass</h5>
+        <h3 class="item-title">Hourglass</h3>
         <app-content-text>Speeds up nearby crops</app-content-text>
       </div>
       <div class="item-block">
-        <h5 class="item-title">Loot Tool</h5>
+        <h3 class="item-title">Loot Tool</h3>
         <app-content-text>Used to attack enemy crops</app-content-text>
       </div>
       <div class="item-block">
-        <h5 class="item-title">Healing Potion</h5>
+        <h3 class="item-title">Healing Potion</h3>
         <app-content-text>Revives injured knights</app-content-text>
       </div>
     </app-content-section>
@@ -163,7 +156,7 @@
           Don't waste defenses on low-value crops — ignore them if necessary.
         </app-content-note>
       </app-content-step>
-      <app-content-step heading="Expand Land & Build Statues">
+      <app-content-step heading="Expand land & build statues">
         <app-content-text>
           Spend materials throughout the event, keep common focus with the
           alliance.

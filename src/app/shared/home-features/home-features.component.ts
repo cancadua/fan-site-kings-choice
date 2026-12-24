@@ -19,25 +19,28 @@ interface Feature {
   imports: [RouterLink, AppIconComponent, SectionHeadingComponent],
   template: `
     <section class="features">
-      <app-section-heading
-        eyebrow="Inside every guide"
-        heading="More Than a Wall of Text"
-        subtitle="Built for quick answers in the middle of an event"
-      />
-      <ul class="features__grid">
-        @for (feature of features; track feature.title) {
-          <li class="feature reveal-on-scroll">
-            <span class="feature__icon"
-              ><app-icon [name]="feature.icon"
-            /></span>
-            <h3 class="feature__title">{{ feature.title }}</h3>
-            <p class="feature__text">{{ feature.text }}</p>
-            <a class="feature__link" [routerLink]="feature.link.route"
-              >{{ feature.link.label }} <app-icon name="chevronRight"
-            /></a>
-          </li>
-        }
-      </ul>
+      <div class="features__inner">
+        <app-section-heading
+          heading="Inside every guide"
+          subtitle="Built for quick answers in the middle of an event."
+        />
+        <ul class="features__grid">
+          @for (feature of features; track feature.title) {
+            <li class="feature">
+              <span class="feature__icon"
+                ><app-icon [name]="feature.icon"
+              /></span>
+              <div>
+                <h3 class="feature__title">{{ feature.title }}</h3>
+                <p class="feature__text">{{ feature.text }}</p>
+                <a class="feature__link" [routerLink]="feature.link.route">{{
+                  feature.link.label
+                }}</a>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
     </section>
   `,
   styleUrl: './home-features.component.scss',
@@ -56,7 +59,7 @@ export class HomeFeaturesComponent {
     },
     {
       icon: 'check',
-      title: 'Smart Play checklists',
+      title: 'Smart play checklists',
       text: 'Tick off each step as you go. Progress is saved in your browser.',
       link: {
         label: 'Open a checklist',

@@ -1,109 +1,69 @@
 @use 'variables' as *;
-@use 'typography' as *;
+@use 'mixins' as *;
 
 :host {
   display: contents;
-  width: 100%;
-  min-height: 100vh;
-}
-
-.item-block {
-  margin: 10px 0;
-
-  &:first-child {
-    margin-top: 6px;
-  }
 }
 
 .item-title {
-  @include lore-heading(
-    1rem,
-    $shadow-size: 1px 1px 2px,
-    $letter-spacing: 0.3px
-  );
-  margin: 0 0 4px;
+  margin-bottom: 0.1rem;
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
+// Lowest to highest, left to right; the dot carries the in-game rarity color.
 .rarity-chain {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 6px 0;
+  gap: 0.5rem;
+  list-style: none;
 }
 
 .rarity-badge {
-  font-family: $font-lore;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: $parchment;
-  background: rgba($gold-primary, 0.12);
-  border: 1px solid rgba($gold-primary, 0.4);
-  border-radius: 4px;
-  padding: 3px 8px;
-  text-shadow: 1px 1px 2px $shadow;
+  --rarity: #b5ada0;
+  @include pill;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-color: $line;
+  background: $page;
+  color: $text;
+  font-size: 0.94rem;
 
-  &--flawed {
-    border-color: rgba(158, 158, 158, 0.6);
-    background: rgba(158, 158, 158, 0.15);
-    color: #d6d0bc;
+  &::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rarity);
   }
 
   &--common {
-    border-color: rgba(150, 105, 60, 0.6);
-    background: rgba(150, 105, 60, 0.15);
-    color: #c68f5e;
+    --rarity: #b98555;
   }
 
   &--fine {
-    border-color: rgba(76, 175, 80, 0.6);
-    background: rgba(76, 175, 80, 0.15);
-    color: #7cd482;
+    --rarity: #6cc872;
   }
 
   &--excellent {
-    border-color: rgba(66, 133, 244, 0.6);
-    background: rgba(66, 133, 244, 0.15);
-    color: #6fa8ff;
+    --rarity: #6fa8ff;
   }
 
   &--rare {
-    border-color: rgba(0, 172, 193, 0.6);
-    background: rgba(0, 172, 193, 0.15);
-    color: #4dd0e1;
+    --rarity: #4dd0e1;
   }
 
   &--exquisite {
-    border-color: rgba(156, 39, 176, 0.6);
-    background: rgba(156, 39, 176, 0.15);
-    color: #ce7fdb;
+    --rarity: #ce7fdb;
   }
 
   &--perfect {
-    border-color: rgba(241, 196, 15, 0.6);
-    background: rgba(241, 196, 15, 0.15);
-    color: #f5da5c;
+    --rarity: #f5da5c;
   }
 
   &--legendary {
-    border-color: rgba(230, 126, 34, 0.6);
-    background: rgba(230, 126, 34, 0.15);
-    color: #ff9f43;
-  }
-}
-
-.rarity-arrow {
-  color: $gold-primary;
-  font-weight: bold;
-}
-
-@media (max-width: 768px) {
-  .item-title {
-    font-size: 0.95rem;
-  }
-
-  .rarity-badge {
-    font-size: 0.85rem;
-    padding: 2px 6px;
+    --rarity: #ff9f43;
   }
 }

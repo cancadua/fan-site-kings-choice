@@ -3,7 +3,7 @@ import { MovesRules } from '../../../shared/moves-calculator/moves-formulas';
 
 export const SchoolOfAthensTabs: ContentTab[] = [
   {
-    label: 'Basic Information',
+    label: 'Basic information',
     value: 'basic-information',
   },
   {

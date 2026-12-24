@@ -1,19 +1,8 @@
-<div class="nav-hub torchlit reading-scope">
+<div class="nav-hub reading-scope">
   <div class="reading-progress" aria-hidden="true"></div>
 
-  <div class="nav-hub-header">
-    @if (articleHeading() === 'h1') {
-      <p class="nav-hub-title">{{ title() }}</p>
-    } @else {
-      <h1 class="nav-hub-title">{{ title() }}</h1>
-    }
-    @if (subtitle()) {
-      <p class="nav-hub-subtitle">{{ subtitle() }}</p>
-    }
-  </div>
-
   <div class="nav-hub-container" [class.has-toc]="toc.entries().length > 1">
-    <!-- Phones: sticky bar + bottom sheet instead of the sidebar -->
+    <!-- Phones: a button over the artwork + bottom sheet instead of the sidebar -->
     <app-nav-hub-sheet
       [items]="items()"
       [activeId]="activeId()"
@@ -61,11 +50,8 @@
     <!-- Content Area -->
     <main class="nav-hub-content" #content>
       @if (activeItem; as active) {
-        <article class="nav-hub-article reading-subject">
-          <app-nav-hub-article-header
-            [item]="active"
-            [headingLevel]="articleHeading()"
-          />
+        <article class="reading-subject">
+          <app-nav-hub-article-header [item]="active" />
 
           @if (active.facts; as facts) {
             @if (facts.length) {
@@ -73,9 +59,7 @@
             }
           }
 
-          <div class="nav-hub-article-body">
-            <ng-content></ng-content>
-          </div>
+          <ng-content></ng-content>
         </article>
       }
     </main>

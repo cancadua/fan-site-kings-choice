@@ -6,282 +6,120 @@
   width: 100%;
 }
 
-header {
-  width: 100%;
-  background:
-    linear-gradient(rgba($black-primary, 0.7), rgba($black-dark, 0.8)),
-    url('../../../assets/img/background.webp') no-repeat center center/cover;
-  color: $parchment;
-  text-align: center;
-  font-family: $font-lore;
-  border-bottom: 4px solid $gold-primary;
-  box-shadow: 0 8px 16px $shadow;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 16px 40px;
-  background: linear-gradient(
-    90deg,
-    rgba($black-primary, 0.95) 0%,
-    rgba($black-dark, 0.95) 100%
-  );
-  border-bottom: 2px solid $gold-primary;
-  box-shadow: inset 0 2px 8px rgba($gold-primary, 0.1);
-  position: relative;
-}
-
-.nav-left,
-.nav-right {
+// ---------- Top bar (wide screens) ----------
+.topbar {
   display: flex;
   align-items: center;
-  gap: 40px;
-}
+  gap: 1.75rem;
+  min-height: 64px;
+  padding: 0 2rem;
+  background: $chrome;
+  border-bottom: 1px solid $line;
 
-.nav-left a,
-.nav-right a {
-  color: $gold-light;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-  position: relative;
-  text-transform: uppercase;
-  display: block;
+  a {
+    color: $muted;
+    font-weight: 600;
+    text-decoration: none;
 
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: $gold-primary;
-    transition: width 0.3s ease;
+    &:hover {
+      color: $text;
+    }
+
+    @include focus-ring(4px);
   }
 
-  &:hover {
-    color: $gold-primary;
-    text-shadow: 0 0 10px rgba($gold-primary, 0.5);
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
 
-    &::after {
-      width: 100%;
+.topbar .topbar__brand {
+  color: $text;
+  font-family: $font-heading;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.topbar__nav {
+  display: flex;
+  flex: 1;
+  gap: 1.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    height: 64px;
+    border-bottom: 3px solid transparent;
+
+    &.active {
+      color: $text;
+      border-bottom-color: $gold;
     }
   }
 }
 
-.nav-right a.kofi-link {
-  padding: 6px 14px;
-  border: 1px solid $gold-primary;
-  border-radius: 999px;
-  font-size: 0.85rem;
-
-  &::after {
-    display: none;
-  }
-
-  &:hover {
-    background: rgba($gold-primary, 0.15);
-  }
-}
-
-.search-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 5px 8px 5px 12px;
-  border: 1px solid rgba($gold-primary, 0.45);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
-  color: $gold-light;
-  font-family: $font-lore;
-  font-size: 0.85rem;
-  cursor: pointer;
+.topbar__search {
+  @include button-secondary;
+  min-height: 40px;
+  padding: 0 0.6rem 0 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
 
   app-icon {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
 
   kbd {
     padding: 1px 6px;
-    border: 1px solid rgba($gold-primary, 0.35);
-    border-radius: 4px;
+    border: 1px solid $line;
+    border-radius: 5px;
+    color: $muted;
     font-family: inherit;
-    font-size: 0.7rem;
-    color: $stone-light;
-  }
-
-  &:hover {
-    border-color: $gold-primary;
-    background: rgba($gold-primary, 0.12);
-  }
-
-  &:focus-visible {
-    outline: 2px solid $knight-amber;
-    outline-offset: 2px;
+    font-size: 0.8rem;
   }
 }
 
-button.bottom-nav-link {
-  border: none;
-  background: none;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.hamburger {
-  display: none;
-  flex-direction: column;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  gap: 6px;
-  z-index: 10;
-
-  .line {
-    width: 28px;
-    height: 3px;
-    background: $gold-light;
-    border-radius: 2px;
-    transition: all 0.3s ease;
-  }
-
-  &.active {
-    .line1 {
-      transform: rotate(45deg) translateY(15px);
-    }
-
-    .line2 {
-      opacity: 0;
-    }
-
-    .line3 {
-      transform: rotate(-45deg) translateY(-14px);
-    }
-  }
-}
-
-.title {
-  font-size: 3.5rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  margin: 0 0 15px 0;
-  color: $gold-light;
-  text-shadow:
-    2px 2px 8px $shadow,
-    0 0 20px rgba($gold-primary, 0.3);
-  line-height: 1.2;
-}
-
-.subtitle {
-  font-size: 1.25rem;
-  font-style: italic;
-  color: $parchment;
-  margin: 0;
-  text-shadow: 1px 1px 4px $shadow;
-  opacity: 0.9;
-  letter-spacing: 1px;
-}
-
+// ---------- Bottom bar (phones and tablets) ----------
 .bottom-nav {
   display: none;
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 70px;
-  @include chrome-bar(top);
+  inset: auto 0 0;
   z-index: 100;
-  justify-content: space-around;
-  align-items: center;
-  padding: 8px 0;
-  gap: 0;
+  height: 68px;
+  padding: 0 4px;
+  background: $chrome;
+  border-top: 1px solid $line;
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
 }
 
-.bottom-nav-link {
+.bottom-nav__link {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: $gold-light;
-  text-decoration: none;
-  flex: 1;
-  height: 100%;
   gap: 4px;
-  transition: all 0.3s ease;
-  position: relative;
+  border: none;
+  background: none;
+  color: $muted;
+  font-family: $font-body;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 
-  .icon {
-    font-size: 1.5rem;
-  }
-
-  .label {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
-
-  &:hover {
-    color: $gold-primary;
-    background: rgba($gold-primary, 0.1);
-    text-shadow: 0 0 8px rgba($gold-primary, 0.5);
+  app-icon {
+    width: 23px;
+    height: 23px;
   }
 
   &.active {
-    color: $gold-primary;
-    background: rgba($gold-primary, 0.15);
-
-    .icon {
-      filter: drop-shadow(0 0 6px rgba($gold-primary, 0.6));
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .navbar {
-    padding: 10px 12px;
-    display: none;
+    color: $gold;
   }
 
-  .hamburger .line {
-    width: 24px;
-    height: 2.5px;
-  }
-
-  .nav-right {
-    &.open {
-      max-height: 350px;
-    }
-
-    a {
-      padding: 10px 16px;
-      font-size: 0.9rem;
-    }
-  }
-
-  .nav-left a {
-    font-size: 0.85rem;
-  }
-
-  .title {
-    font-size: 1.5rem;
-    letter-spacing: 1px;
-    margin: 0 0 10px 0;
-  }
-
-  .subtitle {
-    font-size: 0.85rem;
-  }
-
-  .bottom-nav {
-    display: flex;
-  }
+  @include focus-ring(-3px);
 }

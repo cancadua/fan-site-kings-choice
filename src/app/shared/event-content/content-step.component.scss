@@ -1,22 +1,24 @@
 @use 'variables' as *;
-@use 'typography' as *;
+@use 'mixins' as *;
 
+// One card per step.
 :host {
+  @include card;
   display: block;
   counter-increment: ec-step;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba($gold-primary, 0.2);
-}
+  margin-bottom: 0.75rem;
+  padding: 1.05rem 1.3rem 1.25rem;
 
-:host(:last-child) {
-  border-bottom: none;
+  @media (max-width: 480px) {
+    padding: 0.9rem 1.1rem 1.15rem;
+  }
 }
 
 .ec-step__header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: 0.75rem;
+  min-height: 44px;
 
   &:hover {
     --anchor-opacity: 1;
@@ -24,11 +26,11 @@
 }
 
 .ec-step__marker {
-  @include lore-font;
-  min-width: 1ch;
-  font-size: 1.2rem;
-  color: $gold-primary;
-  text-shadow: 1px 1px 3px $shadow;
+  color: $gold;
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
 
   // Fall back to the automatic step number when no custom marker is given.
   &:empty::before {
@@ -37,16 +39,26 @@
 }
 
 .ec-step__title {
-  @include lore-heading(clamp(1rem, 0.92rem + 0.3vw, 1.1rem));
+  @include heading(1.2rem);
   flex: 1;
-  margin: 0;
+}
+
+.ec-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.3rem;
 }
 
 // Custom tick box; the real checkbox stays in the page for keyboard and screen readers.
 .ec-step__check {
   position: relative;
-  display: inline-grid;
-  flex-shrink: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
   cursor: pointer;
 }
 
@@ -54,53 +66,44 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  margin: 0;
   cursor: pointer;
 }
 
 .ec-step__box {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 2px solid rgba($gold-primary, 0.6);
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.4);
+  width: 28px;
+  height: 28px;
+  border: 2px solid $gold;
+  border-radius: 7px;
   color: transparent;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 
   app-icon {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
 }
 
 .ec-step__input:hover + .ec-step__box {
-  border-color: $gold-primary;
+  background: $card-hover;
 }
 
 .ec-step__input:focus-visible + .ec-step__box {
-  outline: 2px solid $knight-amber;
+  outline: 2px solid $text;
   outline-offset: 2px;
 }
 
 .ec-step__input:checked + .ec-step__box {
-  background: $gold-primary;
-  border-color: $gold-primary;
-  color: $black-primary;
+  background: $gold;
+  color: $ink;
 }
 
-// A finished step fades back so the remaining ones stand out.
+// A finished step steps back so the remaining ones stand out, but stays readable.
 :host(.ec-step--done) {
-  .ec-step__title {
-    text-decoration: line-through;
-    text-decoration-color: rgba($gold-primary, 0.6);
-    opacity: 0.6;
-  }
+  background: transparent;
 
+  .ec-step__title,
   .ec-step__body {
-    opacity: 0.55;
+    opacity: 0.7;
   }
 }

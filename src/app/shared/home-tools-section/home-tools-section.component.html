@@ -1,18 +1,14 @@
-<section class="tools-section">
+<section class="tools">
   <app-section-heading
-    eyebrow="Free to use"
-    heading="Tools of the Tavern"
-    subtitle="Everything a Lord needs, hanging on the tavern wall"
+    heading="Tools of the tavern"
+    subtitle="Free, with no game login. Nothing here connects to the game."
   />
-  <div class="tools-grid">
-    @for (tool of tools; track tool.title; let i = $index) {
-      <a class="tool-card" [routerLink]="tool.route" [style.--i]="i">
-        <span class="tool-emblem" aria-hidden="true"
-          ><app-icon [name]="tool.icon"
-        /></span>
+  <div class="tools__grid">
+    @for (tool of tools; track tool.title) {
+      <a class="tool" [routerLink]="tool.route">
+        <app-icon [name]="tool.icon" />
         <h3>{{ tool.title }}</h3>
         <p>{{ tool.text }}</p>
-        <span class="tool-link">Open <app-icon name="chevronRight" /></span>
       </a>
     }
   </div>

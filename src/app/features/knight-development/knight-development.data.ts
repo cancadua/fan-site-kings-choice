@@ -21,7 +21,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'overview',
     title: 'Knight Development Guide',
-    subtitle: 'Advanced Optimization for Serious Players',
+    subtitle: 'Advanced optimization for serious players',
     content: [
       {
         text: [
@@ -33,7 +33,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     ],
     subsections: [
       {
-        title: 'Knight Selection',
+        title: 'Knight selection',
         content: [
           {
             text: [
@@ -52,7 +52,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'golden-rule',
     title: 'The Golden Rule',
-    subtitle: 'The Foundation of Success',
+    subtitle: 'The foundation of success',
     content: [
       {
         text: [
@@ -64,7 +64,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     ],
     subsections: [
       {
-        title: 'Strength Specialist',
+        title: 'Strength specialist',
         content: [
           {
             text: [
@@ -82,7 +82,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         ],
       },
       {
-        title: 'Intellect Specialist',
+        title: 'Intellect specialist',
         content: [
           {
             text: [
@@ -99,7 +99,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         ],
       },
       {
-        title: 'Leadership Specialist',
+        title: 'Leadership specialist',
         content: [
           {
             text: [
@@ -115,7 +115,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         ],
       },
       {
-        title: 'Charisma Specialist',
+        title: 'Charisma specialist',
         content: [
           {
             text: ['Charisma → Epic Hero.'],
@@ -128,7 +128,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'power-breakdown',
     title: 'Actual State Power',
-    subtitle: 'Understanding the Math Behind Growth',
+    subtitle: 'Understanding the math behind growth',
     content: [
       {
         text: [
@@ -140,7 +140,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     ],
     subsections: [
       {
-        title: 'The Book Revelation',
+        title: 'The book revelation',
         content: [
           {
             text: [
@@ -156,7 +156,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'intellect-priority',
     title: 'The Hidden Snowball',
-    subtitle: 'Why Silver Income Is Hidden Gem',
+    subtitle: 'Why silver income is a hidden gem',
     content: [
       {
         text: [
@@ -177,7 +177,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'edict-mathematics',
     title: 'Edict Mathematics',
-    subtitle: 'Maximizing Talent Investment',
+    subtitle: 'Maximizing talent investment',
     content: [
       {
         text: [
@@ -189,7 +189,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     ],
     subsections: [
       {
-        title: 'Advanced Strategy',
+        title: 'Advanced strategy',
         content: [
           {
             text: [
@@ -204,7 +204,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'knight-power',
     title: 'Knight Power vs State Power',
-    subtitle: 'Two Different Metrics, Different Strategies',
+    subtitle: 'Two different metrics, different strategies',
     content: [
       {
         text: [
@@ -216,7 +216,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     ],
     subsections: [
       {
-        title: 'Key Insight',
+        title: 'Key insight',
         content: [
           {
             text: [
@@ -232,7 +232,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'aura-knights',
     title: 'Aura Knights',
-    subtitle: 'The Ultimate Knight Investment',
+    subtitle: 'The ultimate knight investment',
     content: [
       {
         text: [
@@ -242,7 +242,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     ],
     subsections: [
       {
-        title: 'Aura Sets',
+        title: 'Aura sets',
         content: [
           {
             text: [],
@@ -260,7 +260,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'progression-stages',
     title: 'Progression Stages',
-    subtitle: 'How to Evolve Over Time',
+    subtitle: 'How to evolve over time',
     content: [
       {
         text: [
@@ -295,7 +295,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         ],
       },
       {
-        title: 'After Unlocking Aura Knights',
+        title: 'After unlocking Aura Knights',
         content: [
           {
             text: [
@@ -309,7 +309,7 @@ export const KNIGHT_SECTIONS: Section[] = [
   {
     id: 'university-optimization',
     title: 'University Optimization',
-    subtitle: 'Free Talent EXP Every Day',
+    subtitle: 'Free talent EXP every day',
     content: [
       {
         text: [

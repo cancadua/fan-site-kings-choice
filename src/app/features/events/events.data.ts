@@ -16,7 +16,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     id: Event.UnchartedWaters,
     reviewed: '2026-11-15',
     title: 'Uncharted Waters',
-    subtitle: 'Trade & Plunder Event',
+    subtitle: 'Trade & plunder event',
     icon: 'compass',
     tags: ['Cross-Server'],
     banner: {
@@ -41,7 +41,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     id: Event.ReapWhatYouSow,
     reviewed: '2026-10-10',
     title: 'Reap What You Sow',
-    subtitle: 'Flora & Fauna Event',
+    subtitle: 'Flora & fauna event',
     icon: 'sprout',
     tags: ['Server', 'Cross-Server'],
     banner: {
@@ -69,7 +69,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     id: Event.StruggleForSupremacy,
     reviewed: '2026-10-31',
     title: 'Struggle for Supremacy',
-    subtitle: 'Alliance Season Event',
+    subtitle: 'Alliance season event',
     icon: 'crown',
     tags: ['Cross-Server'],
     banner: {
@@ -93,7 +93,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     id: Event.SchoolOfAthens,
     reviewed: '2026-10-31',
     title: 'School of Athens',
-    subtitle: '3-Player Team Event',
+    subtitle: '3-player team event',
     icon: 'book',
     tags: ['Server', 'Cross-Server'],
     banner: {
@@ -122,7 +122,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     id: Event.SiegeOfTheUndead,
     reviewed: '2026-10-31',
     title: 'Siege of the Undead',
-    subtitle: 'Alliance Defense Event',
+    subtitle: 'Alliance defense event',
     icon: 'skull',
     tags: ['Server', 'Cross-Server'],
     banner: {
@@ -151,7 +151,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
   {
     id: Event.RealmRevival,
     title: 'Realm Revival',
-    subtitle: 'Alliance Ranking Event',
+    subtitle: 'Alliance ranking event',
     icon: 'swords',
     tags: ['Server', 'Cross-Server'],
     banner: {
@@ -178,7 +178,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
   {
     id: Event.SpiceRoad,
     title: 'Spice Road',
-    subtitle: 'Trade & Raid Ranking Event',
+    subtitle: 'Trade & raid ranking event',
     icon: 'coins',
     banner: {
       src: 'assets/img/events/spice-road/banner.webp',
@@ -201,7 +201,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     id: Event.MasqueradeBall,
     reviewed: '2026-12-23',
     title: 'Masquerade Ball',
-    subtitle: 'Mask Duel Ranking Event',
+    subtitle: 'Mask duel ranking event',
     icon: 'mask',
     tags: ['Server', 'Cross-Server'],
     facts: [

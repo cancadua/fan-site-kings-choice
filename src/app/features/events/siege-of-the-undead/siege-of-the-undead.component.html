@@ -5,14 +5,14 @@
   (activeTabChange)="onTabChange($event)"
 >
   @if (activeTab().value === 'basic-information') {
-    <app-content-section heading="Event Overview">
-      <app-content-text lead>
+    <app-content-section heading="Event overview">
+      <app-content-text>
         Siege of the Undead is an alliance event. Undead invade your town, and
         you and your alliance have to protect the gate. Members place NPCs on a
         grid to fight randomly generated undead that arrive in waves.
       </app-content-text>
     </app-content-section>
-    <app-content-section heading="The Basics">
+    <app-content-section heading="The basics">
       <app-content-list
         [items]="[
           'Placing an NPC costs 100 energy. Energy recovers over time, up to a maximum of 1680.',

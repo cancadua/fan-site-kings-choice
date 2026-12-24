@@ -3,7 +3,7 @@ import { MovesRules } from '../../../shared/moves-calculator/moves-formulas';
 
 export const UnchartedWaterTabs: ContentTab[] = [
   {
-    label: 'Basic Information',
+    label: 'Basic information',
     value: 'basic-information',
   },
   {
@@ -11,12 +11,12 @@ export const UnchartedWaterTabs: ContentTab[] = [
     value: 'smart-play',
   },
   {
-    label: 'Advanced Tips',
+    label: 'Advanced tips',
     value: 'advanced-tips',
     hidden: true,
   },
   {
-    label: 'Cities Tool',
+    label: 'Cities tool',
     value: 'cities-tool',
   },
   {

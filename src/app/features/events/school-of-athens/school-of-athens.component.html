@@ -5,14 +5,14 @@
   (activeTabChange)="onTabChange($event)"
 >
   @if (activeTab().value === 'basic-information') {
-    <app-content-section heading="Event Overview">
-      <app-content-text lead>
+    <app-content-section heading="Event overview">
+      <app-content-text>
         School of Athens is a 3-player team event where you explore three
         floors, defeat Students, Professors and Masters, and earn Debate Points
         and team progress.
       </app-content-text>
     </app-content-section>
-    <app-content-section heading="The 3 Floors">
+    <app-content-section heading="The 3 floors">
       <app-content-text>Floor 1</app-content-text>
       <app-content-list
         [items]="[
@@ -65,7 +65,7 @@
         But you can also lose Certificates when another player defeats you.
       </app-content-note>
     </app-content-section>
-    <app-content-section heading="Debate Score">
+    <app-content-section heading="Debate score">
       <app-content-text>
         Your <app-term key="debate-score">Debate Score</app-term> is based on
         your total Knight Power.

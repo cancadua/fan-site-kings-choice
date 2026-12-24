@@ -5,6 +5,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AppIconComponent } from '../app-icon/app-icon.component';
 import { LATEST_UPDATE } from '../../core/constants/updates';
 
 const DISMISSED_KEY = 'kc.dismissedUpdate';
@@ -12,7 +13,7 @@ const DISMISSED_KEY = 'kc.dismissedUpdate';
 @Component({
   selector: 'app-whats-new',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, AppIconComponent],
   templateUrl: './whats-new.component.html',
   styleUrl: './whats-new.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

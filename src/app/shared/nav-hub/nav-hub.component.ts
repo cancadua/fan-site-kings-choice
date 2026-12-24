@@ -7,7 +7,7 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { CommonModule, Location } from '@angular/common';
+import { Location } from '@angular/common';
 import { AppIconComponent } from '../app-icon/app-icon.component';
 import { KeyFactsComponent } from '../key-facts/key-facts.component';
 import { NavHubArticleHeaderComponent } from './nav-hub-article-header.component';
@@ -19,7 +19,6 @@ import { NavHubItem } from './nav-hub.schema';
   selector: 'app-nav-hub',
   standalone: true,
   imports: [
-    CommonModule,
     AppIconComponent,
     KeyFactsComponent,
     NavHubArticleHeaderComponent,
@@ -33,11 +32,7 @@ import { NavHubItem } from './nav-hub.schema';
 export class NavHubComponent<T extends string = string> {
   private readonly location = inject(Location);
 
-  title = input.required<string>();
-  subtitle = input('');
   navLabel = input('Sections');
-  /** `h1` makes the selected article title the page heading; the hub title then is plain text. */
-  articleHeading = input<'h1' | 'h2'>('h2');
   items = input.required<NavHubItem<T>[]>();
   activeId = model.required<T>();
   /** URL of each item. The sidebar is made of real links, so crawlers can find every page. */

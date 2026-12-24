@@ -1,34 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles: base elements and the few classes every page shares. */
 @use 'variables' as *;
+@use 'mixins' as *;
 @use 'effects';
 
-// Cinzel is loaded via <link> in index.html for non-render-blocking delivery.
+// Lora (headings) and Mulish (text) are loaded via <link> in index.html.
 
-:root {
-  // Tavern wood background shared by every wood panel (see tavern-panel in _mixins.scss).
-  // Defined once here so the texture data is not repeated in each component stylesheet.
-  --tavern-wood:
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) left 8px top 8px / 8px 8px no-repeat,
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) right 8px top 8px / 8px 8px no-repeat,
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) left 8px bottom 8px / 8px 8px no-repeat,
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) right 8px bottom 8px / 8px 8px no-repeat,
-    linear-gradient(180deg, rgba(255, 190, 100, 0.12), transparent 45%),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5)),
-    linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32)),
-    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='480'%20height='280'%3E%3Cfilter%20id='w'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.004%200.18'%20numOctaves='5'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0.70%200%200%200%200.02%20%200.40%200%200%200%200.01%20%200.17%200%200%200%200.00%20%200%200%200%200%201'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23w%29'/%3E%3C/svg%3E") center / 480px 280px,
-    #3f2711;
-  // Darker cut of the same wood for panels that hold long reading text, so the
-  // body copy keeps strong contrast while matching the lighter wood panels.
-  --tavern-wood-dark:
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) left 8px top 8px / 8px 8px no-repeat,
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) right 8px top 8px / 8px 8px no-repeat,
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) left 8px bottom 8px / 8px 8px no-repeat,
-    radial-gradient(circle, #e8e2c8 0, #e8e2c8 1.4px, #4a4a42 1.5px, #4a4a42 3px, transparent 3.5px) right 8px bottom 8px / 8px 8px no-repeat,
-    linear-gradient(180deg, rgba(255, 190, 100, 0.07), transparent 30%),
-    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.45)),
-    linear-gradient(rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.66)),
-    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='480'%20height='280'%3E%3Cfilter%20id='w'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.004%200.18'%20numOctaves='5'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0.70%200%200%200%200.02%20%200.40%200%200%200%200.01%20%200.17%200%200%200%200.00%20%200%200%200%200%201'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23w%29'/%3E%3C/svg%3E") center / 480px 280px,
-    #3f2711;
+/* Reset margin and padding for the whole app */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  background: $page;
+  color: $text;
+  font-family: $font-body;
+  color-scheme: dark; // native pickers, selects and scrollbars
+}
+
+// Only the body clips sideways overflow, and with `clip` instead of `hidden`:
+// clipping both html and body (with a fixed height) made the body its own
+// scroll container, so phones scrolled it instead of the page, which stutters.
+body {
+  min-height: 100%;
+  overflow-x: hidden; // fallback for browsers without `clip`
+  overflow-x: clip;
+}
+
+// The page behind an open modal sheet or search box should not scroll.
+body:has(dialog[open].lock-scroll) {
+  overflow: hidden;
+}
+
+// Room for the bottom navigation on phones and tablets.
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 68px;
+  }
+}
+
+// Images can be clicked (map tool), so they must not get the blue selection
+// highlight or be dragged as a ghost image.
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 // ========== TYPOGRAPHY ==========
@@ -39,6 +58,7 @@ h2,
 h3,
 h4,
 h5 {
+  font-family: $font-heading;
   text-wrap: balance;
 }
 
@@ -57,145 +77,59 @@ li {
   white-space: nowrap;
 }
 
-// Linked sections (#id) land a little below the top edge; on phones they also
-// clear the sticky section picker.
+// Linked sections (#id) land a little below the top edge.
 [data-toc][id] {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 1rem;
 }
 
-@media (max-width: 968px) {
-  [data-toc][id] {
-    scroll-margin-top: 5.5rem;
-  }
-}
-
-// The page behind an open modal sheet or search box should not scroll.
-body:has(dialog[open].lock-scroll) {
-  overflow: hidden;
-}
-
-// ========== BASE STYLES ==========
-// Images can be clicked (map tool, intro scenes), so they must not get the blue
-// selection highlight or be dragged as a ghost image.
-img {
-  -webkit-user-drag: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Reset margin and padding for the whole app */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html,
-body {
+// ========== PAGE LAYOUT ==========
+// Every page without its own artwork: a centred column with a title and a one-line intro,
+// followed by cards.
+.page {
   width: 100%;
-  background: $black-primary;
-  color: $parchment;
-  font-family: $font-lore;
-}
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
 
-// Only the body clips sideways overflow, and with `clip` instead of `hidden`:
-// clipping both html and body (with a fixed height) made the body its own
-// scroll container, so phones scrolled it instead of the page, which stutters.
-body {
-  min-height: 100%;
-  overflow-x: hidden; // fallback for browsers without `clip`
-  overflow-x: clip;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  margin-left: -12px;
-  margin-right: -12px;
-  padding: 0 0 24px 0;
-  min-width: 0;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Alternatively, for all descendants in one rule: */
-.row :is(.row) {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  width: 100%;
-}
-
-.row-content {
-  width: 100%;
-  padding: 24px 0;
-}
-
-@for $i from 1 through 24 {
-  $percent: calc($i / 24) * 100%;
-  .col-#{$i} {
-    flex: 0 0 #{$percent};
-    max-width: #{$percent};
-    padding-left: 12px;
-    padding-right: 12px;
-    box-sizing: border-box;
-    min-width: 0; // Prevent column overflow for nested rows
+  @media (max-width: 768px) {
+    padding: 1.6rem 14px 1.75rem;
   }
 }
 
-// Remove left padding for the first column and right padding for the last column in a row
-.row > [class^='col-']:first-child {
-  padding-left: 0;
-}
-.row > [class^='col-']:last-child {
-  padding-right: 0;
-}
+.page-header {
+  margin-bottom: 1.25rem;
 
-// Bottom navigation padding for small screens and tablets
-@media (max-width: 768px) {
-  body {
-    padding-bottom: 70px;
+  h1 {
+    @include page-title;
+  }
+
+  p {
+    max-width: 640px;
+    margin-top: 0.4rem;
+    color: $muted;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    padding: 0 6px;
   }
 }
 
-// ========== SHARED CTA BUTTON ==========
-// Used across home hero, events highlight and CTA sections.
-.cta-button {
-  display: inline-block;
-  padding: 14px 32px;
-  font-family: 'Cinzel', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  cursor: pointer;
-  border: 2px solid transparent;
+// One card per section.
+.card {
+  @include card;
+  padding: 1.25rem 1.35rem 1.4rem;
 
-  &.primary,
-  &.explore {
-    background: linear-gradient(135deg, $gold-primary, $gold-light);
-    color: $black-primary;
-    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4);
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.6);
-      background: linear-gradient(135deg, $gold-light, $gold-primary);
-    }
+  @media (max-width: 480px) {
+    padding: 1.1rem 1.1rem 1.25rem;
   }
+}
 
-  &.secondary {
-    background: transparent;
-    color: $gold-light;
-    border: 2px solid $gold-primary;
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+.button-primary {
+  @include button-primary;
+}
 
-    &:hover {
-      background: rgba(212, 175, 55, 0.1);
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-      transform: translateY(-2px);
-    }
-  }
+.button-secondary {
+  @include button-secondary;
 }
