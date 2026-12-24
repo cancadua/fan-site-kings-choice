@@ -55,6 +55,10 @@ export const allianceChessboardGuide = defineGuide('Alliance Chessboard', {
       text: 'One hour of holding means 4 payouts. A village kept since morning can bring more than a better place taken for a moment in the evening.',
     },
     {
+      heading: 'Take the ruins, or deny them',
+      text: 'On the second day of fighting two ruins open, one in the north and one in the south. They strengthen every knight who guards a place for the alliance that holds them. Even one you cannot keep is worth taking away from an enemy.',
+    },
+    {
       heading: 'Play for the cut',
       text: 'You need the top half, not first place. Once the alliance is safely inside, stop risky attacks and protect the places that pay.',
     },
