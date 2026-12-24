@@ -1,21 +1,48 @@
-import { defineShortGuide } from '../event-guide.schema';
+import { defineGuide } from '../event-guide.schema';
 
-export const emperorsJourneyGuide = defineShortGuide("Emperor's Journey", {
+export const emperorsJourneyGuide = defineGuide("Emperor's Journey", {
   intro:
-    'A season made of several events. You collect Journey Points, and only part of the field moves on to the next stage.',
+    'A four-week season made of other events. You collect Journey Points in them, pass each phase and play for the Emperor or Commander title.',
   rules: [
+    {
+      heading: 'How the season works',
+      points: [
+        'There are 4 phases of one week each, every phase with its own rewards.',
+        'The events inside a phase are not fixed, they change between seasons.',
+      ],
+    },
+    {
+      heading: 'Moving on to the next phase',
+      points: [
+        'You need at least 9,000 Journey Points in the current phase.',
+        'It is a fixed bar, not a ranking: everyone who reaches it moves on.',
+      ],
+    },
     {
       heading: 'What Journey Mode does',
       points: [
-        'It raises the Journey Points you earn.',
-        'In return, the event you are playing stops giving you its own points.',
+        'You earn 10% more Journey Points.',
+        'The event you are playing stops giving you its own points.',
+        'You cannot turn it off again.',
       ],
     },
   ],
   tips: [
     {
-      heading: 'Turn it on late',
-      text: 'Reach the event reward or rank you want first. After that, [[journey-mode|Journey Mode]] costs you little and speeds up the season.',
+      heading: 'Pass 9,000 before anything else',
+      text: 'That is about 1,300 Journey Points a day. Stronger players cannot push you out, so a steady week is safer than one big day at the end.',
+    },
+    {
+      heading: 'Pick one event for rank',
+      text: 'The list of events is different every time. Check it when a phase opens, save your items for the event you play best and treat the rest as a source of Journey Points.',
+    },
+    {
+      heading: 'Skipping the rank? Switch at once',
+      text: 'If you want nothing from the event itself, turn on [[journey-mode|Journey Mode]] right away. With the bonus on all week, about 8,200 points already count as 9,000.',
+    },
+    {
+      heading: 'Playing for rank? Switch last',
+      text: 'The bonus covers only what you earn later: another 2,000 Journey Points bring just 200 extra. Reach the reward or rank you want first, because there is no way back.',
     },
     {
       heading: "Don't count on a frozen rank",
@@ -31,5 +58,5 @@ export const emperorsJourneyGuide = defineShortGuide("Emperor's Journey", {
     },
   ],
   source:
-    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so limits and point values are missing until we see them in the game.",
+    "Phases, the 9,000 bar and Journey Mode are confirmed by an active player (December 2026). The 72-hour choice comes from the game's update notes.",
 });

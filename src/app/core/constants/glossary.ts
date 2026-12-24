@@ -165,7 +165,7 @@ export const GLOSSARY = {
   'journey-mode': {
     term: 'Journey Mode',
     definition:
-      "A switch in Emperor's Journey: more Journey Points, but the event you are playing stops giving its own points.",
+      "A one-way switch in Emperor's Journey: 10% more Journey Points, but the event you are playing stops giving its own points.",
     event: Event.EmperorsJourney,
   },
 } as const satisfies Record<string, GlossaryEntry>;

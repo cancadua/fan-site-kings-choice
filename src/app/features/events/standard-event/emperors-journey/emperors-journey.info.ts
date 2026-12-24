@@ -7,16 +7,17 @@ export const emperorsJourneyInfo: EventInfo = {
     title: "Emperor's Journey",
     subtitle: 'Season for the highest titles',
     icon: 'trophy',
-    tags: ['Cross-Server', 'Short guide'],
+    tags: ['Cross-Server'],
     facts: [
-      { icon: 'crown', label: 'Titles', value: 'Emperor, Commander' },
+      { icon: 'calendar', label: 'Season', value: '4 phases · 7 days each' },
+      { icon: 'trophy', label: 'To move on', value: '9,000 points' },
+      { icon: 'zap', label: 'Journey Mode', value: '+10% points' },
       { icon: 'hourglass', label: 'Decoration', value: 'Choose in 72 hours' },
     ],
   },
   seo: {
     title: "Emperor's Journey Event Guide",
     description:
-      "King's Choice Emperor's Journey: how Journey Mode really works and when to turn it on.",
+      "King's Choice Emperor's Journey guide: how to pass the 9,000 point bar in each phase and when Journey Mode is worth its price.",
   },
-  short: true,
 };
