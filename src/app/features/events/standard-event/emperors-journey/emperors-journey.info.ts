@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const emperorsJourneyInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const emperorsJourneyInfo: EventInfo = {
     subtitle: 'Season for the highest titles',
     icon: 'trophy',
     tags: ['Cross-Server'],
+    banner: eventArtwork(Event.EmperorsJourney),
     facts: [
       { icon: 'calendar', label: 'Season', value: '4 phases · 7 days each' },
       { icon: 'trophy', label: 'To move on', value: '9,000 points' },
