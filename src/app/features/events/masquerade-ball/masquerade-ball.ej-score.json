@@ -1,0 +1,243 @@
+{
+  "event": "masquerade-ball",
+  "resource": "Dance battles",
+  "checked": "2026-12-24",
+  "complete": false,
+  "nextAfter": 220,
+  "days": 2,
+  "journeyModeBonus": 0.1,
+  "energyPerDay": {
+    "free": {
+      "start": 12,
+      "refills": 23,
+      "perRefill": 2
+    },
+    "gold": {
+      "uses": 5,
+      "energy": 2
+    },
+    "pet": {
+      "uses": 3,
+      "energy": 2
+    }
+  },
+  "itemEnergy": 2,
+  "quests": [
+    {
+      "energy": 4,
+      "points": 2000
+    },
+    {
+      "energy": 8,
+      "points": 2000
+    },
+    {
+      "energy": 12,
+      "points": 1800
+    },
+    {
+      "energy": 16,
+      "points": 2600
+    },
+    {
+      "energy": 20,
+      "points": 2000
+    },
+    {
+      "energy": 24,
+      "points": 2000
+    },
+    {
+      "energy": 28,
+      "points": 2000
+    },
+    {
+      "energy": 32,
+      "points": 1800
+    },
+    {
+      "energy": 36,
+      "points": 2700
+    },
+    {
+      "energy": 40,
+      "points": 2000
+    },
+    {
+      "energy": 44,
+      "points": 2000
+    },
+    {
+      "energy": 48,
+      "points": 2000
+    },
+    {
+      "energy": 52,
+      "points": 1800
+    },
+    {
+      "energy": 56,
+      "points": 2700
+    },
+    {
+      "energy": 60,
+      "points": 2000
+    },
+    {
+      "energy": 64,
+      "points": 2000
+    },
+    {
+      "energy": 68,
+      "points": 2000
+    },
+    {
+      "energy": 72,
+      "points": 1800
+    },
+    {
+      "energy": 76,
+      "points": 2700
+    },
+    {
+      "energy": 80,
+      "points": 2000
+    },
+    {
+      "energy": 84,
+      "points": 2000
+    },
+    {
+      "energy": 88,
+      "points": 2000
+    },
+    {
+      "energy": 92,
+      "points": 1800
+    },
+    {
+      "energy": 96,
+      "points": 2700
+    },
+    {
+      "energy": 100,
+      "points": 2000
+    },
+    {
+      "energy": 104,
+      "points": 2000
+    },
+    {
+      "energy": 108,
+      "points": 2000
+    },
+    {
+      "energy": 112,
+      "points": 1800
+    },
+    {
+      "energy": 116,
+      "points": 2700
+    },
+    {
+      "energy": 120,
+      "points": 2200
+    },
+    {
+      "energy": 124,
+      "points": 2200
+    },
+    {
+      "energy": 128,
+      "points": 2200
+    },
+    {
+      "energy": 132,
+      "points": 1900
+    },
+    {
+      "energy": 136,
+      "points": 3000
+    },
+    {
+      "energy": 140,
+      "points": 2500
+    },
+    {
+      "energy": 144,
+      "points": 2200
+    },
+    {
+      "energy": 148,
+      "points": 3600
+    },
+    {
+      "energy": 152,
+      "points": 2800
+    },
+    {
+      "energy": 156,
+      "points": 2800
+    },
+    {
+      "energy": 160,
+      "points": 2800
+    },
+    {
+      "energy": 164,
+      "points": 2800
+    },
+    {
+      "energy": 168,
+      "points": 2500
+    },
+    {
+      "energy": 172,
+      "points": 3900
+    },
+    {
+      "energy": 176,
+      "points": 3100
+    },
+    {
+      "energy": 180,
+      "points": 3100
+    },
+    {
+      "energy": 184,
+      "points": 3100
+    },
+    {
+      "energy": 188,
+      "points": 2800
+    },
+    {
+      "energy": 192,
+      "points": 4200
+    },
+    {
+      "energy": 196,
+      "points": 3100
+    },
+    {
+      "energy": 200,
+      "points": 3100
+    },
+    {
+      "energy": 204,
+      "points": 3100
+    },
+    {
+      "energy": 208,
+      "points": 2800
+    },
+    {
+      "energy": 212,
+      "points": 4200
+    },
+    {
+      "energy": 220,
+      "points": 6600
+    }
+  ]
+}

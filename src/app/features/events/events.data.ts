@@ -217,7 +217,7 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
       },
     },
     facts: [
-      { icon: 'calendar', label: 'Duration', value: '3 days · 09:00–21:00' },
+      { icon: 'calendar', label: 'Duration', value: '2 days · 12 hours each' },
       { icon: 'zap', label: 'Chances', value: 'Max 16 · +2 / 30 min' },
       { icon: 'mask', label: 'New mask', value: 'Every 2 battles' },
       { icon: 'trophy', label: 'Win', value: '100 + up to 27 bonus' },
