@@ -24,6 +24,7 @@ import { NavHubItem } from './nav-hub.schema';
           [src]="banner.src"
           [width]="banner.width"
           [height]="banner.height"
+          [style.object-position]="banner.focus"
           alt=""
           decoding="async"
         />

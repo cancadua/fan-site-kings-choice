@@ -16,6 +16,8 @@ export interface NavHubBanner {
   og?: { src: string; width: number; height: number };
   /** Small copy (640 px wide) for cards, so lists don't load full-size art. */
   card?: string;
+  /** Part of the art the wide page header keeps, as a CSS `object-position`. */
+  focus?: string;
 }
 
 export interface NavHubItem<T extends string = string> {

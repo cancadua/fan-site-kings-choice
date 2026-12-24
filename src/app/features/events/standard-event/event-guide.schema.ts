@@ -19,13 +19,17 @@ export interface EventInfo {
   extraTabs?: ContentTab[];
 }
 
-/** Artwork in `assets/img/events/<event-id>/`: banner.webp, card.webp and og.jpg. */
-export function eventArtwork(event: Event): NavHubBanner {
+/**
+ * Artwork in `assets/img/events/<event-id>/`: banner.webp, card.webp and og.jpg.
+ * The page header is far wider than the art; `focus` keeps faces near the top in view.
+ */
+export function eventArtwork(event: Event, focus = '60% 5%'): NavHubBanner {
   const folder = `assets/img/events/${event}`;
   return {
     src: `${folder}/banner.webp`,
     width: 1672,
     height: 941,
+    focus,
     card: `${folder}/card.webp`,
     og: { src: `${folder}/og.jpg`, width: 1200, height: 630 },
   };
