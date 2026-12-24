@@ -2,7 +2,7 @@ import { ContentTab } from '../../../shared/app-tabs/app-tabs.schema';
 
 export const SiegeOfTheUndeadTabs: ContentTab[] = [
   {
-    label: 'Basic Information',
+    label: 'Basic information',
     value: 'basic-information',
   },
   {

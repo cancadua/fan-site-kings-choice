@@ -35,6 +35,7 @@ import { SchoolOfAthensComponent } from './school-of-athens/school-of-athens.com
 import { SiegeOfTheUndeadComponent } from './siege-of-the-undead/siege-of-the-undead.component';
 import { RealmRevivalComponent } from './realm-revival/realm-revival.component';
 import { SpiceRoadComponent } from './spice-road/spice-road.component';
+import { MasqueradeBallComponent } from './masquerade-ball/masquerade-ball.component';
 
 @Component({
   selector: 'app-events',
@@ -51,6 +52,7 @@ import { SpiceRoadComponent } from './spice-road/spice-road.component';
     SiegeOfTheUndeadComponent,
     RealmRevivalComponent,
     SpiceRoadComponent,
+    MasqueradeBallComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

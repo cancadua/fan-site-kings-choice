@@ -90,6 +90,24 @@ export const GLOSSARY = {
       'A knight attribute that raises HP and battle stats in Realm Revival.',
     event: Event.RealmRevival,
   },
+  technique: {
+    term: 'Technique',
+    definition:
+      'The fan icon on a mask in the Masquerade Ball: how much Popularity the wearer takes from an opponent with each hit.',
+    event: Event.MasqueradeBall,
+  },
+  popularity: {
+    term: 'Popularity',
+    definition:
+      'The flame icon on a mask in the Masquerade Ball: how much the wearer can lose before leaving the dance floor.',
+    event: Event.MasqueradeBall,
+  },
+  anxiety: {
+    term: 'Anxiety',
+    definition:
+      'A Masquerade Ball debuff: the dancer loses extra Popularity with every hit taken, up to a stack limit.',
+    event: Event.MasqueradeBall,
+  },
 } as const satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

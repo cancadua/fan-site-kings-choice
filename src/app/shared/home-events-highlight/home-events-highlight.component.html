@@ -1,15 +1,14 @@
 <section class="events">
   <app-section-heading
-    eyebrow="Event guides"
-    heading="Featured Events"
-    subtitle="Rules, key numbers and step-by-step strategy for every event"
+    heading="Event guides"
+    subtitle="Rules, numbers and strategy for every event."
   />
 
-  <ul class="events__grid">
+  <ul class="events__list">
     @for (event of events; track event.id) {
-      <li class="reveal-on-scroll">
-        <a class="card" [routerLink]="['/events', event.id]">
-          <span class="card__art" aria-hidden="true">
+      <li>
+        <a class="row" [routerLink]="['/events', event.id]">
+          <span class="row__art" aria-hidden="true">
             @if (event.banner; as banner) {
               <img
                 [src]="banner.card ?? banner.src"
@@ -20,37 +19,17 @@
                 decoding="async"
               />
             } @else {
-              <app-icon
-                class="card__watermark"
-                [name]="event.icon ?? 'scroll'"
-              />
+              <app-icon [name]="event.icon ?? 'scroll'" />
             }
           </span>
-          @if (event.tags?.length) {
-            <ul class="card__tags" aria-label="Variants">
-              @for (tag of event.tags; track tag) {
-                <li>{{ tag }}</li>
-              }
-            </ul>
-          }
-          @if ('/events/' + event.id === newRoute) {
-            <span class="card__new">New</span>
-          }
-          <span class="card__emblem" aria-hidden="true">
-            <app-icon [name]="event.icon ?? 'scroll'" />
+          <span class="row__text">
+            @if ('/events/' + event.id === newRoute) {
+              <span class="row__new">New</span>
+            }
+            <span class="row__title">{{ event.title }}</span>
+            <span class="row__subtitle">{{ event.subtitle }}</span>
           </span>
-          <h3 class="card__title">{{ event.title }}</h3>
-          <p class="card__subtitle">{{ event.subtitle }}</p>
-          @if (event.facts; as facts) {
-            <ul class="card__facts">
-              @for (fact of facts.slice(0, 2); track fact.label) {
-                <li>{{ fact.value }}</li>
-              }
-            </ul>
-          }
-          <span class="card__cta"
-            >Read guide <app-icon name="chevronRight"
-          /></span>
+          <app-icon class="row__go" name="chevronRight" />
         </a>
       </li>
     }

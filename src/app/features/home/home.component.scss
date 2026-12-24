@@ -1,12 +1,13 @@
 @use 'variables' as *;
-@use 'mixins' as *;
 
-// Same warm tavern room as the guide pages, so the site feels like one place.
+// Sections alternate between two calm browns so each one is easy to tell apart.
 .home {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  @include tavern-room;
-  font-family: $font-lore;
-  color: $parchment;
+  display: block;
+  background: $page;
+}
+
+app-home-features,
+app-home-cta-section {
+  display: block;
+  background: $band;
 }

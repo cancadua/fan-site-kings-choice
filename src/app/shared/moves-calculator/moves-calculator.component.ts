@@ -9,7 +9,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { AppIconComponent } from '../app-icon/app-icon.component';
 import {
   MovesRules,
   minutesUntilFull,
@@ -38,7 +37,6 @@ const formatDuration = (minutes: number): string => {
 @Component({
   selector: 'app-moves-calculator',
   standalone: true,
-  imports: [AppIconComponent],
   templateUrl: './moves-calculator.component.html',
   styleUrl: './moves-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

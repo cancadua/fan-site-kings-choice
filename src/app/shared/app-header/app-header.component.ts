@@ -1,10 +1,10 @@
-import { Component, afterNextRender, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, afterNextRender, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { KOFI_URL } from '../../core/constants/links';
 import { SiteSearch } from '../../core/search/site-search.service';
 import { AppIconComponent } from '../app-icon/app-icon.component';
+import { IconName } from '../app-icon/icons';
 import { CommandPaletteComponent } from '../command-palette/command-palette.component';
 
 @Component({
@@ -12,7 +12,6 @@ import { CommandPaletteComponent } from '../command-palette/command-palette.comp
   templateUrl: './app-header.component.html',
   styleUrls: ['./app-header.component.scss'],
   imports: [
-    CommonModule,
     RouterLink,
     RouterLinkActive,
     AppIconComponent,
@@ -21,19 +20,19 @@ import { CommandPaletteComponent } from '../command-palette/command-palette.comp
   host: { '(document:keydown)': 'onGlobalKeydown($event)' },
 })
 export class AppHeaderComponent {
-  title = "KC Lord's Tavern";
-  subtitle = 'A Journey Through the Medieval Era';
-  navLinks = [
-    { label: 'Home', route: '/' },
-    { label: 'Knights', route: '/knight-development' },
-    { label: 'Events', route: '/events' },
-    { label: 'Alliance', route: '/alliance' },
+  protected readonly navLinks: {
+    label: string;
+    route: string;
+    icon: IconName;
+  }[] = [
+    { label: 'Home', route: '/', icon: 'home' },
+    { label: 'Knights', route: '/knight-development', icon: 'swords' },
+    { label: 'Events', route: '/events', icon: 'calendar' },
+    { label: 'Alliance', route: '/alliance', icon: 'shield' },
   ];
 
   kofiUrl = KOFI_URL;
   private readonly analytics = inject(AnalyticsService);
-
-  menuOpen = signal(false);
 
   protected readonly search = inject(SiteSearch);
 
@@ -42,7 +41,6 @@ export class AppHeaderComponent {
   }
 
   protected openSearch(): void {
-    this.closeMenu();
     this.search.open();
   }
 
@@ -64,25 +62,7 @@ export class AppHeaderComponent {
     );
   }
 
-  toggleMenu(): void {
-    this.menuOpen.update((open) => !open);
-  }
-
   onKofiClick(): void {
     this.analytics.track('kofi-click', { place: 'header' });
-  }
-
-  closeMenu(): void {
-    this.menuOpen.set(false);
-  }
-
-  getIcon(label: string): string {
-    const iconMap: Record<string, string> = {
-      Home: '🏠',
-      Knights: '⚔️',
-      Events: '📅',
-      Alliance: '🛡️',
-    };
-    return iconMap[label] || '→';
   }
 }

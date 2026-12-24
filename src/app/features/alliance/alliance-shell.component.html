@@ -14,14 +14,18 @@
         </label>
         <span class="role">{{ current.myRole }}</span>
       } @else {
-        <strong>Alliance Management</strong>
+        <strong>Alliance hub</strong>
       }
     </div>
 
-    <nav class="alliance-nav">
+    <button type="button" class="sign-out" (click)="signOut()">Sign out</button>
+
+    <nav class="alliance-nav" aria-label="Alliance">
       @for (link of navLinks(); track link.route) {
         <a
+          #tab
           [routerLink]="link.route"
+          (isActiveChange)="$event && showTab(tab)"
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }"
         >
@@ -49,8 +53,6 @@
         </a>
       }
     </nav>
-
-    <button type="button" class="sign-out" (click)="signOut()">Sign out</button>
   </header>
 
   <main class="alliance-body">
@@ -61,7 +63,9 @@
     } @else if (state.error(); as message) {
       <div class="notice notice--error" role="alert">
         <p>{{ message }}</p>
-        <button type="button" (click)="state.load()">Retry</button>
+        <button type="button" class="button-secondary" (click)="state.load()">
+          Retry
+        </button>
       </div>
     } @else if (state.selected()) {
       <router-outlet />
@@ -69,7 +73,7 @@
       <!-- No alliance yet: linking to a player is the usual way in. -->
       <app-alliance-link-account />
 
-      <section class="create">
+      <section class="card create">
         <h2>Or create your own alliance</h2>
         <p>
           Leading an alliance? Create it here to keep your own notes on its
@@ -88,6 +92,7 @@
           />
           <button
             type="submit"
+            class="button-primary"
             [disabled]="creating() || newName().trim().length < 2"
           >
             Create

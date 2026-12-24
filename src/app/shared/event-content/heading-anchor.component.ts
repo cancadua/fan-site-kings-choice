@@ -47,7 +47,7 @@ import { AppIconComponent } from '../app-icon/app-icon.component';
       border: 1px solid transparent;
       border-radius: 6px;
       background: none;
-      color: #d4af37;
+      color: #e9bd58;
       cursor: pointer;
       opacity: var(--anchor-opacity, 0);
       transition: opacity 0.2s ease;
@@ -60,23 +60,22 @@ import { AppIconComponent } from '../app-icon/app-icon.component';
     .anchor:focus-visible,
     .anchor--copied {
       opacity: 1;
-      border-color: rgba(212, 175, 55, 0.4);
+      border-color: #947a5a;
     }
     .anchor:focus-visible {
-      outline: 2px solid #ffc107;
+      outline: 2px solid #e9bd58;
       outline-offset: 1px;
     }
     .anchor__status {
-      font-family: 'Lora', serif;
-      font-size: 0.75rem;
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.85rem;
       font-weight: 400;
-      letter-spacing: 0;
-      color: #d2cbb6;
+      color: #d9c9b2;
       margin-left: 0.35rem;
     }
     @media (hover: none) {
       .anchor {
-        opacity: 0.55;
+        opacity: 0.7;
       }
     }
   `,

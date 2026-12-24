@@ -5,8 +5,8 @@
   (activeTabChange)="onTabChange($event)"
 >
   @if (activeTab().value === 'basic-information') {
-    <app-content-section heading="Event Overview">
-      <app-content-text lead>
+    <app-content-section heading="Event overview">
+      <app-content-text>
         Realm Revival is a large alliance ranking event. Your alliance develops
         its own realm, plays cards, upgrades buildings and villages, and
         competes with other alliances by raiding them.
@@ -27,7 +27,7 @@
         <app-term key="funds">Funds</app-term> unless it says Gold.
       </app-content-note>
     </app-content-section>
-    <app-content-section heading="The Basics">
+    <app-content-section heading="The basics">
       <app-content-list
         [items]="[
           'Upgrading villages increases how many Funds they produce.',
@@ -41,7 +41,7 @@
         ]"
       />
     </app-content-section>
-    <app-content-section heading="Funds and Points">
+    <app-content-section heading="Funds and points">
       <app-content-text>
         Funds are not points. Your alliance scores points by investing Funds in
         buildings, so a big pile of Funds alone does not raise your score.
@@ -147,7 +147,7 @@
         ]"
       />
     </app-content-section>
-    <app-content-section heading="Paid Extras">
+    <app-content-section heading="Paid extras">
       <app-content-text>
         The Allie avatar is an instant Funds income boost: +15% Funds.
       </app-content-text>

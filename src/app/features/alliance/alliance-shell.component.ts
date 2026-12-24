@@ -80,6 +80,11 @@ export class AllianceShellComponent {
     });
   }
 
+  /** Phones: scrolls the tab row so the open section's tab is visible. */
+  protected showTab(tab: HTMLElement): void {
+    tab.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
   onSelect(event: Event): void {
     this.state.select((event.target as HTMLSelectElement).value);
   }

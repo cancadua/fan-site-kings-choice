@@ -1,0 +1,148 @@
+<app-tabs
+  [tabs]="tabs"
+  [tabHref]="tabHref"
+  [activeTab]="activeTab()"
+  (activeTabChange)="onTabChange($event)"
+>
+  @if (activeTab().value === 'basic-information') {
+    <app-content-section heading="Event overview">
+      <app-content-text>
+        Masquerade Ball is a 3-day individual ranking event. Five Lovers in
+        masks fight automatic dance battles, so the masks you pick and their
+        order decide the result.
+      </app-content-text>
+      <app-content-note>
+        The cross-server ball needs a participation certificate. It is used up
+        automatically when the event starts.
+      </app-content-note>
+    </app-content-section>
+    <app-content-section heading="Points per battle">
+      <app-content-list
+        [items]="[
+          'Result: 100 for a win, 75 for a draw, 50 for a loss.',
+          'Charm contest: +15 when your five Lovers have more total Charm than the opponent\'s.',
+          'Lead dancer: +12 while the lead dancer is from your alliance, or from your server in the cross-server ball.',
+        ]"
+      />
+    </app-content-section>
+    <app-content-section heading="Lovers and masks do separate jobs">
+      <app-content-text>
+        A mask alone sets the
+        <app-term key="technique">Technique</app-term> and
+        <app-term key="popularity">Popularity</app-term> of its wearer. A
+        Lover's Charm does not add to them: it only counts for the Charm contest
+        and the lead dancer challenge.
+      </app-content-text>
+    </app-content-section>
+    <app-content-section heading="What a mask level is worth">
+      <app-content-text>
+        Technique + Popularity of a typical mask, without its skill:
+      </app-content-text>
+      <app-content-list
+        [items]="[
+          'Blue: 9 at level 1, 13 at level 2, 21 at MAX.',
+          'Purple: 12 at level 1, 18 at levels 2 and 3, about 24 at level 4.',
+          'Golden: 19 at level 1.',
+        ]"
+      />
+      <app-content-note>
+        A MAX blue mask has more raw stats than a new golden one. Purple level 3
+        improves the skill, not the stats.
+      </app-content-note>
+    </app-content-section>
+    <app-content-section heading="Same-type masks">
+      <app-content-text>
+        Masks of the same type can't be worn together, for example Kraken and
+        Merman. Mask Details lists the conflicts and the combos the game
+        suggests, so check it before you invest: some lineups shared online
+        break this rule.
+      </app-content-text>
+      <app-content-note>
+        This page is based on in-game screens from December 2026, the game's
+        update notes and community guides. Skill values can change between
+        updates.
+      </app-content-note>
+    </app-content-section>
+  } @else if (activeTab().value === 'smart-play') {
+    <app-content-steps checklist="masquerade-ball">
+      <app-content-step heading="Invite Charm, not favorites">
+        <app-content-text>
+          Bring your five highest-Charm Lovers. It costs nothing in battle and
+          can add 15 points to each one.
+        </app-content-text>
+      </app-content-step>
+      <app-content-step heading="Never sit at 16 chances">
+        <app-content-text>
+          Chances refill by about 2 every 30 minutes, so an empty bar is full
+          again after 4 hours. Even a loss scores, so an unused chance is always
+          the worst result.
+        </app-content-text>
+      </app-content-step>
+      <app-content-step heading="Upgrade a few masks, ignore the rest">
+        <app-content-list
+          [items]="[
+            'There are 62 masks, so take UP! on a mask you wear before a NEW one.',
+            'Build a core of maxed blue masks first. Purple masks beat them on stats only from level 4, before that pick them for the skill.',
+            'Swap in a level 1 golden mask for its skill, not for its stats.',
+          ]"
+        />
+      </app-content-step>
+      <app-content-step heading="Time your refresh items">
+        <app-content-list
+          [items]="[
+            'The draw screen counts down to a guaranteed Violet (purple) Mask. Don\'t spend refreshes just before it.',
+            'After enough masks made, a refresh guarantees a Golden Mask. Save items for that moment.',
+          ]"
+        />
+      </app-content-step>
+      <app-content-step heading="Order masks by when the skill fires">
+        <app-content-list
+          [items]="[
+            'Slots 1–2: skills that fire at battle start (Elephant, Buffalo, Whale) or when the wearer leaves (Gargoyle, Anubis, Owl, Hippogriff).',
+            'Slots 3–4: masks that support the dancer next to them. Check whether the skill says left or right.',
+            'Slots 4–5: masks that grow or hit while others leave (Kraken, Racoon, Cerberus, Shark).',
+          ]"
+        />
+      </app-content-step>
+      <app-content-step heading="Build around one chain">
+        <app-content-list
+          [items]="[
+            'Knockout chain: Elephant + Buffalo + Kraken. Early hits force the first exit, and each exit lets Kraken hit the weakest opponent, up to 5 times.',
+            'Kraken + Unicorn: put Unicorn directly to the right, it repeats the skill of the mask on its left.',
+            'Exit chain: Anubis or Gargoyle first, Hippogriff or Owl next, Cerberus or Shark last. Every exit makes the next dancers stronger.',
+            'Shield: Turtle directly to the left of your key mask. When Turtle leaves, that mask ignores one Popularity loss.',
+          ]"
+        />
+        <app-content-note>
+          Racoon fits any knockout lineup: each opponent who leaves puts
+          <app-term key="anxiety">Anxiety</app-term> on the rest.
+        </app-content-note>
+      </app-content-step>
+      <app-content-step heading="Don't leave an easy target">
+        <app-content-list
+          [items]="[
+            'Elephant and Kraken hit the lowest Popularity, so keep your key mask above that line.',
+            'Buffalo hits the rightmost dancer and Tiger the leftmost. Keep fragile masks off the edges when you keep losing to them.',
+          ]"
+        />
+      </app-content-step>
+      <app-content-step heading="Replay your losses">
+        <app-content-text>
+          Find who left first and why. Moving one mask often fixes a matchup
+          that another upgrade would not.
+        </app-content-text>
+      </app-content-step>
+      <app-content-step heading="Take the lead dancer spot early">
+        <app-content-text>
+          The challenge compares Charm, so masks don't help. Send the
+          highest-Charm player in your alliance (or server) first: the +12
+          counts in every later battle of the whole group.
+        </app-content-text>
+        <app-content-note>
+          You get one free challenge a day. Don't spend it on a lead dancer who
+          already gives you the bonus.
+        </app-content-note>
+      </app-content-step>
+    </app-content-steps>
+  }
+</app-tabs>

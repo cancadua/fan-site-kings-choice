@@ -9,7 +9,7 @@ export interface SiteUpdate {
 }
 
 export const LATEST_UPDATE: SiteUpdate = {
-  id: 'spice-road',
-  text: 'New event guide: Spice Road',
-  route: `/events/${Event.SpiceRoad}`,
+  id: 'masquerade-ball',
+  text: 'New guide: Masquerade Ball',
+  route: `/events/${Event.MasqueradeBall}`,
 };

@@ -2,231 +2,88 @@
 @use 'mixins' as *;
 
 .events {
-  width: 100%;
-  max-width: 1260px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: clamp(2.5rem, 2rem + 3vw, 4rem) clamp(1rem, 3vw, 2rem);
+  padding: 2.25rem 1.5rem 2.75rem;
+
+  @media (max-width: 768px) {
+    padding: 1.75rem 20px 2.25rem;
+  }
 }
 
-.events__grid {
+.events__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 1.1rem;
-  margin: 0;
-  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 0.75rem;
   list-style: none;
 }
 
-.card {
-  position: relative;
+.row {
+  @include card-link;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  height: 100%;
-  padding: 0 1rem 1.1rem;
+  gap: 0.9rem;
+  min-height: 82px;
+  padding-right: 0.9rem;
   overflow: hidden;
-  @include tavern-panel;
-  border: 2px solid rgba($gold-primary, 0.55);
-  border-radius: 10px;
-  color: $parchment;
-  text-align: center;
-  text-decoration: none;
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-
-  &:hover {
-    border-color: $gold-light;
-    box-shadow:
-      0 14px 30px rgba(0, 0, 0, 0.5),
-      0 0 22px rgba($gold-primary, 0.25);
-
-    .card__art img {
-      transform: scale(1.06);
-    }
-
-    .card__cta {
-      gap: 0.5rem;
-      color: $gold-light;
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid $knight-amber;
-    outline-offset: 3px;
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    &:hover {
-      transform: translateY(-5px);
-    }
-  }
 }
 
-// Artwork strip (banner, or a glowing watermark until the banner exists).
-.card__art {
-  position: relative;
+.row__art {
+  flex: none;
   display: grid;
   place-items: center;
-  width: calc(100% + 2rem);
-  height: 92px;
-  margin: 0 -1rem;
-  overflow: hidden;
-  background: radial-gradient(
-    ellipse 80% 120% at 50% 0%,
-    rgba($gold-primary, 0.28),
-    rgba(0, 0, 0, 0.45) 75%
-  );
-  border-bottom: 1px solid rgba($gold-primary, 0.4);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 40%, rgba(15, 9, 4, 0.75));
-  }
+  align-self: stretch;
+  width: 110px;
+  background: $page;
+  color: $gold;
 
   img {
-    width: 100%;
+    width: 110px;
     height: 100%;
+    min-height: 82px;
     object-fit: cover;
-    transition: transform 0.4s ease;
+  }
+
+  app-icon {
+    width: 38px;
+    height: 38px;
   }
 }
 
-.card__watermark {
-  width: 120px;
-  height: 120px;
-  color: $gold-primary;
-  opacity: 0.14;
-  transform: rotate(-10deg);
+.row__text {
+  padding-block: 0.6rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.card__new {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  padding: 2px 9px;
+.row__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.row__subtitle {
+  color: $muted;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.row__new {
+  align-self: flex-start;
+  margin-bottom: 1px;
+  padding: 1px 9px;
   border-radius: 999px;
-  background: $gold-primary;
-  color: $black-primary;
-  font-size: 0.68rem;
+  background: $gold;
+  color: $ink;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-// Variant pills over the artwork, top-left (the "New" badge sits top-right).
-.card__tags {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 2px 8px;
-    border: 1px solid rgba($gold-primary, 0.6);
-    border-radius: 999px;
-    background: rgba(10, 6, 3, 0.8);
-    color: $gold-light;
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-}
-
-.card__emblem {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: -29px 0 0.6rem;
-  border: 2px solid $gold-primary;
-  border-radius: 50%;
-  outline: 1px solid rgba($gold-primary, 0.35);
-  outline-offset: 3px;
-  background: radial-gradient(circle at 35% 30%, #4a3214, #140c05 75%);
-  color: $gold-light;
-  box-shadow: 0 0 16px rgba($gold-primary, 0.35);
-
-  app-icon {
-    width: 28px;
-    height: 28px;
-  }
-}
-
-.card__title {
-  margin: 0 0 0.25rem;
-  font-size: 1.05rem;
-  line-height: 1.25;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: $gold-light;
-}
-
-.card__subtitle {
-  margin: 0 0 0.75rem;
-  font-size: 0.85rem;
-  font-style: italic;
-  color: $stone-light;
-}
-
-.card__facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem;
-  margin: 0 0 0.9rem;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 0.15rem 0.55rem;
-    border: 1px solid rgba($gold-primary, 0.3);
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.35);
-    font-size: 0.74rem;
-    color: $knight-text-muted;
-  }
-}
-
-.card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-top: auto;
-  font-family: $font-heading;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: $gold-primary;
-  transition:
-    gap 0.2s ease,
-    color 0.2s ease;
-
-  app-icon {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .card__art img,
-  .card__cta {
-    transition: none;
-  }
+.row__go {
+  width: 20px;
+  height: 20px;
+  color: $gold;
 }

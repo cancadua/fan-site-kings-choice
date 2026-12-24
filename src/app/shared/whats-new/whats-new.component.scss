@@ -1,91 +1,61 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+:host {
+  display: block;
+}
+
 .whats-new {
   display: flex;
+  min-height: 52px;
+  border-radius: $radius-small;
+  background: $gold;
+  color: $ink;
+}
+
+.whats-new__link {
+  display: flex;
+  flex: 1;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 10px 16px;
-  background: linear-gradient(
-    90deg,
-    rgba($gold-primary, 0.05),
-    rgba($gold-primary, 0.18),
-    rgba($gold-primary, 0.05)
-  );
-  border-bottom: 1px solid rgba($gold-primary, 0.5);
-  font-family: $font-lore;
-  animation: banner-drop 0.5s ease-out both;
-}
-
-.badge {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: $gold-primary;
-  color: $black-primary;
-  font-size: 0.7rem;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0 1rem;
+  border-radius: $radius-small 0 0 $radius-small;
+  color: inherit;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.text {
-  color: $gold-light;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
   text-decoration: none;
 
   &:hover {
-    color: $gold-primary;
-    text-decoration: underline;
+    background: $gold-hover;
   }
 
-  @include focus-ring;
+  app-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  @include focus-ring(3px);
 }
 
-.close {
-  margin-left: 8px;
-  padding: 0 6px;
+.whats-new__close {
+  display: grid;
+  place-items: center;
+  width: 48px;
   border: none;
+  border-left: 1px solid rgba($ink, 0.25);
+  border-radius: 0 $radius-small $radius-small 0;
   background: none;
-  color: $stone-light;
-  font-size: 1.4rem;
-  line-height: 1;
+  color: inherit;
   cursor: pointer;
-  transition: color 0.3s ease;
 
   &:hover {
-    color: $gold-primary;
+    background: $gold-hover;
   }
 
-  @include focus-ring;
-}
-
-@keyframes banner-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .whats-new {
-    animation: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .whats-new {
-    gap: 8px;
-    padding: 8px 12px;
+  app-icon {
+    width: 18px;
+    height: 18px;
   }
 
-  .text {
-    font-size: 0.8rem;
-  }
+  @include focus-ring(3px);
 }

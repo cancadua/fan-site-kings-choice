@@ -23,26 +23,26 @@ interface Tool {
 export class HomeToolsSectionComponent {
   protected readonly tools: Tool[] = [
     {
-      title: 'Uncharted Waters Planner',
-      text: 'Sort cities by hand on the interactive map and share the plan with a short link. Not connected to the game.',
+      title: 'Uncharted Waters planner',
+      text: 'Sort cities by hand on a map and share the plan with a link.',
       icon: 'map',
       route: `/events/${Event.UnchartedWaters}/cities-tool`,
     },
     {
-      title: 'Moves Calculators',
-      text: 'See when your moves refill to the cap in Uncharted Waters, Reap What You Sow and School of Athens, so none go to waste.',
+      title: 'Moves calculators',
+      text: 'See when your moves refill to the cap, so none go to waste.',
       icon: 'calculator',
       route: `/events/${Event.ReapWhatYouSow}/moves-calculator`,
     },
     {
-      title: 'Knight Development',
-      text: 'Advanced guides on how the mechanics work, optimization and competitive strategies.',
+      title: 'Knight development',
+      text: 'How growth works and where to spend books and talents.',
       icon: 'swords',
       route: '/knight-development/overview',
     },
     {
-      title: 'Alliance Hub',
-      text: 'A private notebook for alliance leaders: members, events and MVP awards you record by hand. Not connected to the game.',
+      title: 'Alliance hub',
+      text: 'A private notebook for leaders: members, events and MVP awards.',
       icon: 'shield',
       route: '/alliance',
     },

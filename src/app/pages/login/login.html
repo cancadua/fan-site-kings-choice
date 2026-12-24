@@ -1,16 +1,13 @@
-<main class="login torchlit">
-  <div class="login-shell">
-    <!-- What the hub is, and what it is not -->
-    <app-login-intro />
+<main class="page">
+  <header class="page-header">
+    <h1>Alliance hub</h1>
+    <p>A private planning notebook for alliance leaders.</p>
+  </header>
 
+  <div class="login-grid">
     <!-- Sign in / register -->
-    <form class="login-card" (ngSubmit)="submit()">
+    <form class="card login-card" (ngSubmit)="submit()">
       <div class="login-switch" role="group" aria-label="Account">
-        <span
-          class="login-switch__thumb"
-          [class.login-switch__thumb--right]="mode() === 'register'"
-          aria-hidden="true"
-        ></span>
         <button
           type="button"
           [class.active]="mode() === 'login'"
@@ -29,21 +26,14 @@
         </button>
       </div>
 
-      <div class="login-card__heading">
-        <h2>
-          {{ mode() === 'login' ? 'Welcome back, leader' : 'Create an account'
-          }}
-        </h2>
-        <p>
-          {{ mode() === 'login' ? 'Sign in to open your alliance notebook.' :
-          'You can create or join an alliance after signing up.' }}
-        </p>
-      </div>
+      <p class="login-card__lead">
+        {{ mode() === 'login' ? 'Sign in to open your alliance notebook.' : 'You
+        can create or join an alliance after signing up.' }}
+      </p>
 
       <div class="field">
         <label class="field__label" for="login-email">Email</label>
         <div class="field__control">
-          <app-icon class="field__icon" name="mail" />
           <input
             id="login-email"
             class="field__input"
@@ -61,7 +51,6 @@
       <div class="field">
         <label class="field__label" for="login-username">Username</label>
         <div class="field__control">
-          <app-icon class="field__icon" name="user" />
           <input
             id="login-username"
             class="field__input"
@@ -81,7 +70,6 @@
       <div class="field">
         <label class="field__label" for="login-password">Password</label>
         <div class="field__control">
-          <app-icon class="field__icon" name="lock" />
           <input
             id="login-password"
             class="field__input field__input--with-action"
@@ -119,7 +107,7 @@
       </p>
       }
 
-      <button type="submit" class="login-submit" [disabled]="busy()">
+      <button type="submit" class="button-primary" [disabled]="busy()">
         @if (busy()) {
         <span class="login-spinner" aria-hidden="true"></span>
         Please wait… } @else { {{ mode() === 'login' ? 'Sign in' : 'Create
@@ -142,5 +130,8 @@
         }
       </p>
     </form>
+
+    <!-- What the hub is, and what it is not -->
+    <app-login-intro />
   </div>
 </main>

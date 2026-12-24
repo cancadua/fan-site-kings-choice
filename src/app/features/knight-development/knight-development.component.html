@@ -1,58 +1,49 @@
 <app-nav-hub
-  title="Knight Development Guide"
-  subtitle="Advanced Optimization for Serious Players"
-  navLabel="Sections"
+  navLabel="All sections"
   [items]="sections"
-  articleHeading="h1"
   [activeId]="activeSection()"
   [itemHref]="sectionHref"
   (activeIdChange)="onSectionChange($event)"
 >
   @let active = activeData();
   @if (active) {
-    <div class="kd-article-body">
-      @for (paragraph of active.content; track $index) {
-        <div class="kd-paragraph-block">
+    @if (active.content.length) {
+      <section class="card kd-card">
+        @for (paragraph of active.content; track $index) {
           @for (line of paragraph.text; track $index) {
-            <p class="kd-paragraph">{{ line }}</p>
+            <p>{{ line }}</p>
           }
           @if (paragraph.items) {
-            <ul class="kd-items">
+            <ul>
               @for (item of paragraph.items; track $index) {
                 <li>{{ item }}</li>
               }
             </ul>
           }
-        </div>
-      }
+        }
+      </section>
+    }
 
-      @if (active.subsections) {
-        <div class="kd-subsections">
-          @for (subsection of active.subsections; track subsection.title) {
-            <section
-              class="kd-subsection"
-              [id]="slug(subsection.title)"
-              [attr.data-toc]="subsection.title"
-            >
-              <h3>{{ subsection.title }}</h3>
-              @for (paragraph of subsection.content; track $index) {
-                <div class="kd-paragraph-block">
-                  @for (line of paragraph.text; track $index) {
-                    <p class="kd-subsection-content">{{ line }}</p>
-                  }
-                  @if (paragraph.items) {
-                    <ul class="kd-items kd-items--subsection">
-                      @for (item of paragraph.items; track $index) {
-                        <li>{{ item }}</li>
-                      }
-                    </ul>
-                  }
-                </div>
-              }
-            </section>
+    @for (subsection of active.subsections; track subsection.title) {
+      <section
+        class="card kd-card"
+        [id]="slug(subsection.title)"
+        [attr.data-toc]="subsection.title"
+      >
+        <h2>{{ subsection.title }}</h2>
+        @for (paragraph of subsection.content; track $index) {
+          @for (line of paragraph.text; track $index) {
+            <p>{{ line }}</p>
           }
-        </div>
-      }
-    </div>
+          @if (paragraph.items) {
+            <ul>
+              @for (item of paragraph.items; track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+        }
+      </section>
+    }
   }
 </app-nav-hub>

@@ -1,3 +1,8 @@
-<button class="city-btn" [class.space-a]="nonEmpty" (click)="move.emit()">
+<button
+  type="button"
+  class="city-btn"
+  [class.space-a]="nonEmpty"
+  (click)="move.emit()"
+>
   <span class="city-name">{{ city.name }}</span>
 </button>

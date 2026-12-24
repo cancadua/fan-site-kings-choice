@@ -45,6 +45,7 @@ export class AppTabsComponent {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
+      this.scrollToActiveTab('auto');
       const panel = this.panel()?.nativeElement;
       if (!panel) return;
       const stop = this.listenForSwipes(panel);
@@ -213,7 +214,7 @@ export class AppTabsComponent {
     return false;
   }
 
-  private scrollToActiveTab(): void {
+  private scrollToActiveTab(behavior: ScrollBehavior = 'smooth'): void {
     if (!this.isBrowser) return;
     const container = this.tabsContainer()?.nativeElement;
     if (!container) return;
@@ -231,6 +232,6 @@ export class AppTabsComponent {
       containerRect.width / 2 +
       buttonRect.width / 2;
 
-    container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    container.scrollBy({ left: scrollAmount, behavior });
   }
 }

@@ -1,19 +1,18 @@
 @if (!dismissed()) {
   <div class="whats-new" role="status">
-    <span class="badge">New</span>
     <a
-      class="text"
+      class="whats-new__link"
       [routerLink]="update.route"
       [queryParams]="update.queryParams"
-      >{{ update.text }} &rarr;</a
-    >
+      ><span>{{ update.text }}</span> <app-icon name="chevronRight"
+    /></a>
     <button
       type="button"
-      class="close"
+      class="whats-new__close"
       aria-label="Dismiss announcement"
       (click)="dismiss()"
     >
-      &times;
+      <app-icon name="close" />
     </button>
   </div>
 }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/** A bulleted list with the shared sword marker. */
+/** A bulleted list with the shared gold dots. */
 @Component({
   selector: 'app-content-list',
   standalone: true,

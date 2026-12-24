@@ -39,7 +39,7 @@ export const PAGE_SEO = {
   events: {
     title: "King's Choice Event Guides",
     description:
-      "Guides for King's Choice events: Uncharted Waters, Reap What You Sow, Struggle for Supremacy, School of Athens, Siege of the Undead, Realm Revival and Spice Road.",
+      "Guides for King's Choice events: Uncharted Waters, Reap What You Sow, Struggle for Supremacy, School of Athens, Siege of the Undead, Realm Revival, Spice Road and Masquerade Ball.",
     path: '/events',
   },
   knights: {
@@ -124,5 +124,10 @@ export const EVENT_SEO: Record<Event, { title: string; description: string }> =
       title: 'Spice Road Event Guide',
       description:
         "King's Choice Spice Road ranking event: where points come from, EXP and orders, carriages, raids, Retail Orders and Giant Carriage, plus a smart play checklist.",
+    },
+    [Event.MasqueradeBall]: {
+      title: 'Masquerade Ball Event Guide & Mask Combos',
+      description:
+        "King's Choice Masquerade Ball guide: mask values by level, slot order, combos that work together, the Charm bonus and how to take the lead dancer position.",
     },
   };

@@ -1,175 +1,49 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-.tools-section {
-  width: 100%;
-  max-width: 1260px;
+.tools {
+  max-width: 1040px;
   margin: 0 auto;
-  padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1rem, 3vw, 2rem)
-    clamp(2.5rem, 2rem + 3vw, 4rem);
-  border-top: 1px solid rgba($gold-primary, 0.15);
-  text-align: center;
+  padding: 2.25rem 1.5rem 2.75rem;
+
+  @media (max-width: 768px) {
+    padding: 1.75rem 20px 2.25rem;
+  }
 }
 
-.tools-grid {
+.tools__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @media (max-width: 968px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.tool-card {
+.tool {
+  @include card-link;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 28px 20px;
-  border: 2px solid rgba($gold-primary, 0.5);
-  border-radius: 8px;
-  @include tavern-panel;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  position: relative;
-  margin-top: 30px;
-  transform-origin: 50% -30px;
-  animation:
-    tool-rise 0.6s ease-out backwards,
-    tool-sway 7s ease-in-out infinite;
-  animation-delay: calc(var(--i, 0) * 120ms), calc(var(--i, 0) * -2s);
+  gap: 0.35rem;
+  padding: 1rem 0.95rem 1.1rem;
 
-  // Iron chains the card hangs from, like a tavern signboard.
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -30px;
-    width: 4px;
-    height: 30px;
-    border-radius: 2px;
-    background: repeating-linear-gradient(
-      180deg,
-      #b8b8ac 0,
-      #b8b8ac 5px,
-      #5d5d55 5px,
-      #5d5d55 8px
-    );
-  }
-
-  &::before {
-    left: 22%;
-  }
-
-  &::after {
-    right: 22%;
-  }
-
-  &:hover {
-    transform: translateY(-6px);
-    border-color: $gold-light;
-    box-shadow:
-      0 10px 24px rgba($gold-primary, 0.35),
-      inset 0 0 18px rgba($gold-primary, 0.12);
-
-    .tool-emblem {
-      transform: scale(1.1) rotate(-6deg);
-      box-shadow: 0 0 22px rgba($gold-primary, 0.6);
-    }
-
-    .tool-link {
-      color: $gold-primary;
-      letter-spacing: 2px;
-    }
-  }
-
-  .tool-emblem {
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    border: 2px solid $gold-primary;
-    border-radius: 50%;
-    outline: 1px solid rgba($gold-primary, 0.35);
-    outline-offset: 3px;
-    background: radial-gradient(circle at 35% 30%, #4a3214, #140c05 75%);
-    color: $gold-light;
-    box-shadow: 0 0 16px rgba($gold-primary, 0.3);
-    transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
-
-    app-icon {
-      width: 28px;
-      height: 28px;
-    }
+  app-icon {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 0.2rem;
+    color: $gold;
   }
 
   h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    color: $gold-light;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-family: $font-body;
+    font-size: 1.05rem;
+    line-height: 1.25;
   }
 
   p {
-    margin: 0;
-    font-family: $font-body;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: $parchment;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-  }
-
-  .tool-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin-top: auto;
-    padding-top: 6px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: $gold-light;
-    transition: all 0.3s ease;
-
-    app-icon {
-      width: 14px;
-      height: 14px;
-    }
-  }
-}
-
-// `rotate` is separate from `transform`, so the sway composes with the hover lift.
-@keyframes tool-sway {
-  0%,
-  100% {
-    rotate: -0.7deg;
-  }
-  50% {
-    rotate: 0.7deg;
-  }
-}
-
-@keyframes tool-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tool-card {
-    animation: none;
-    transition: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .tool-card {
-    padding: 20px 16px;
+    color: $muted;
+    font-size: 0.92rem;
+    line-height: 1.4;
   }
 }

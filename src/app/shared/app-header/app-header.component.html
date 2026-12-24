@@ -1,62 +1,48 @@
-<header>
-  <div class="navbar">
-    <div class="nav-left">
-      <a [routerLink]="navLinks[0].route" (click)="closeMenu()">{{
-        navLinks[0].label
+<header class="topbar">
+  <a class="topbar__brand" routerLink="/">KC Lord's Tavern</a>
+  <nav class="topbar__nav" aria-label="Main">
+    @for (link of navLinks.slice(1); track link.route) {
+      <a [routerLink]="link.route" routerLinkActive="active">{{
+        link.label
       }}</a>
-    </div>
-
-    <button
-      class="hamburger"
-      (click)="toggleMenu()"
-      [class.active]="menuOpen()"
-    >
-      <span class="line line1"></span>
-      <span class="line line2"></span>
-      <span class="line line3"></span>
-    </button>
-
-    <nav class="nav-right" [class.open]="menuOpen()">
-      @for (link of navLinks.slice(1); track $index) {
-        <a [routerLink]="link.route" (click)="closeMenu()">{{ link.label }}</a>
-      }
-      <button
-        type="button"
-        class="search-trigger"
-        aria-keyshortcuts="Control+K Meta+K /"
-        (click)="openSearch()"
-      >
-        <app-icon name="search" />
-        <span>Search</span>
-        <kbd>{{ search.shortcutLabel() }}</kbd>
-      </button>
-      <a
-        class="kofi-link"
-        (click)="onKofiClick()"
-        [href]="kofiUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        >☕ Ko-fi</a
-      >
-    </nav>
-  </div>
+    }
+  </nav>
+  <button
+    type="button"
+    class="topbar__search"
+    aria-keyshortcuts="Control+K Meta+K /"
+    (click)="openSearch()"
+  >
+    <app-icon name="search" />
+    <span>Search</span>
+    <kbd>{{ search.shortcutLabel() }}</kbd>
+  </button>
+  <a
+    class="topbar__kofi"
+    (click)="onKofiClick()"
+    [href]="kofiUrl"
+    target="_blank"
+    rel="noopener noreferrer"
+    >Support on Ko-fi</a
+  >
 </header>
 
-<nav class="bottom-nav">
-  @for (link of navLinks; track $index) {
+<!-- Phones and tablets -->
+<nav class="bottom-nav" aria-label="Main">
+  @for (link of navLinks; track link.route) {
     <a
       [routerLink]="link.route"
-      class="bottom-nav-link"
+      class="bottom-nav__link"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: link.route === '/' }"
     >
-      <span class="icon">{{ getIcon(link.label) }}</span>
-      <span class="label">{{ link.label }}</span>
+      <app-icon [name]="link.icon" />
+      <span>{{ link.label }}</span>
     </a>
   }
-  <button type="button" class="bottom-nav-link" (click)="openSearch()">
-    <span class="icon">🔍</span>
-    <span class="label">Search</span>
+  <button type="button" class="bottom-nav__link" (click)="openSearch()">
+    <app-icon name="search" />
+    <span>Search</span>
   </button>
 </nav>
 

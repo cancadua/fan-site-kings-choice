@@ -1,38 +1,46 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 dialog {
-  width: min(32rem, calc(100vw - 2rem));
-  padding: 1.25rem;
-  background: $knight-bg-end;
-  color: $knight-text;
-  border: 1px solid rgba($knight-amber, 0.4);
-  border-radius: 12px;
+  @include card;
+  width: min(32rem, calc(100vw - 28px));
+  margin: auto;
+  padding: 1.2rem 1.3rem 1.35rem;
+  color: $text;
+  line-height: 1.55;
 
   &::backdrop {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.65);
   }
 }
 
 header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 h2 {
-  margin: 0;
-  color: $knight-amber;
-  font-size: 1.2rem;
+  @include heading;
 }
 
 .close {
-  padding: 0 0.4rem;
-  background: none;
-  color: $knight-text-muted;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
   border: none;
-  font-size: 1.5rem;
+  border-radius: 50%;
+  background: none;
+  color: $muted;
+  font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
+
+  &:hover {
+    color: $text;
+  }
+
+  @include focus-ring;
 }
