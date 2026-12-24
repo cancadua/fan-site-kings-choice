@@ -1,0 +1,271 @@
+{
+  "event": "dragon-master",
+  "resource": "Exploration Energy",
+  "checked": "2026-12-24",
+  "complete": false,
+  "nextMissing": 1320,
+  "days": 2,
+  "journeyModeBonus": 0.1,
+  "energyPerDay": {
+    "free": {
+      "start": 60,
+      "refills": 23,
+      "perRefill": 10
+    },
+    "gold": {
+      "uses": 5,
+      "energy": 10
+    },
+    "pet": {
+      "uses": 3,
+      "energy": 10
+    }
+  },
+  "itemEnergy": 10,
+  "quests": [
+    {
+      "energy": 20,
+      "points": 2000
+    },
+    {
+      "energy": 40,
+      "points": 2000
+    },
+    {
+      "energy": 60,
+      "points": 1800
+    },
+    {
+      "energy": 80,
+      "points": 2600
+    },
+    {
+      "energy": 100,
+      "points": 2000
+    },
+    {
+      "energy": 120,
+      "points": 2000
+    },
+    {
+      "energy": 140,
+      "points": 2000
+    },
+    {
+      "energy": 160,
+      "points": 1800
+    },
+    {
+      "energy": 180,
+      "points": 2700
+    },
+    {
+      "energy": 200,
+      "points": 2000
+    },
+    {
+      "energy": 220,
+      "points": 2000
+    },
+    {
+      "energy": 240,
+      "points": 2000
+    },
+    {
+      "energy": 260,
+      "points": 1800
+    },
+    {
+      "energy": 280,
+      "points": 2700
+    },
+    {
+      "energy": 300,
+      "points": 2000
+    },
+    {
+      "energy": 320,
+      "points": 2000
+    },
+    {
+      "energy": 340,
+      "points": 2000
+    },
+    {
+      "energy": 360,
+      "points": 1800
+    },
+    {
+      "energy": 380,
+      "points": 2700
+    },
+    {
+      "energy": 400,
+      "points": 2000
+    },
+    {
+      "energy": 420,
+      "points": 2000
+    },
+    {
+      "energy": 440,
+      "points": 2000
+    },
+    {
+      "energy": 460,
+      "points": 1800
+    },
+    {
+      "energy": 480,
+      "points": 2700
+    },
+    {
+      "energy": 500,
+      "points": 2000
+    },
+    {
+      "energy": 520,
+      "points": 2000
+    },
+    {
+      "energy": 540,
+      "points": 2000
+    },
+    {
+      "energy": 560,
+      "points": 1800
+    },
+    {
+      "energy": 580,
+      "points": 2700
+    },
+    {
+      "energy": 600,
+      "points": 2200
+    },
+    {
+      "energy": 620,
+      "points": 2200
+    },
+    {
+      "energy": 640,
+      "points": 2200
+    },
+    {
+      "energy": 660,
+      "points": 1900
+    },
+    {
+      "energy": 680,
+      "points": 3000
+    },
+    {
+      "energy": 700,
+      "points": 3000
+    },
+    {
+      "energy": 720,
+      "points": 2600
+    },
+    {
+      "energy": 740,
+      "points": 3700
+    },
+    {
+      "energy": 760,
+      "points": 3300
+    },
+    {
+      "energy": 780,
+      "points": 3300
+    },
+    {
+      "energy": 800,
+      "points": 3300
+    },
+    {
+      "energy": 820,
+      "points": 3300
+    },
+    {
+      "energy": 840,
+      "points": 3100
+    },
+    {
+      "energy": 860,
+      "points": 4500
+    },
+    {
+      "energy": 880,
+      "points": 3700
+    },
+    {
+      "energy": 900,
+      "points": 3700
+    },
+    {
+      "energy": 920,
+      "points": 3700
+    },
+    {
+      "energy": 940,
+      "points": 3300
+    },
+    {
+      "energy": 960,
+      "points": 5100
+    },
+    {
+      "energy": 980,
+      "points": 3700
+    },
+    {
+      "energy": 1000,
+      "points": 3700
+    },
+    {
+      "energy": 1020,
+      "points": 3700
+    },
+    {
+      "energy": 1040,
+      "points": 3300
+    },
+    {
+      "energy": 1060,
+      "points": 5100
+    },
+    {
+      "energy": 1080,
+      "points": 4100
+    },
+    {
+      "energy": 1100,
+      "points": 3700
+    },
+    {
+      "energy": 1120,
+      "points": 5200
+    },
+    {
+      "energy": 1140,
+      "points": 4100
+    },
+    {
+      "energy": 1160,
+      "points": 4100
+    },
+    {
+      "energy": 1200,
+      "points": 7400
+    },
+    {
+      "energy": 1240,
+      "points": 10900
+    },
+    {
+      "energy": 1280,
+      "points": 9100
+    }
+  ]
+}
