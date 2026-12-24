@@ -16,12 +16,8 @@ import { shadowOfTheWarrenGuide } from './shadow-of-the-warren/shadow-of-the-war
 import { warForTheCrownGuide } from './war-for-the-crown/war-for-the-crown.guide';
 import { magicTowerGuide } from './magic-tower/magic-tower.guide';
 import { cityOfSerenadesGuide } from './city-of-serenades/city-of-serenades.guide';
-import { clashOfGloryGuide } from './clash-of-glory/clash-of-glory.guide';
 import { battleOfRuinsGuide } from './battle-of-ruins/battle-of-ruins.guide';
-import { royalWarGuide } from './royal-war/royal-war.guide';
-import { clashOfChariotsGuide } from './clash-of-chariots/clash-of-chariots.guide';
 import { royalMineGuide } from './royal-mine/royal-mine.guide';
-import { royalEncountersGuide } from './royal-encounters/royal-encounters.guide';
 
 /** Guide texts. Kept apart from the infos so they load only with the event pages. */
 export const STANDARD_GUIDES: Record<StandardEvent, EventGuide> = {
@@ -40,10 +36,6 @@ export const STANDARD_GUIDES: Record<StandardEvent, EventGuide> = {
   [Event.WarForTheCrown]: warForTheCrownGuide,
   [Event.MagicTower]: magicTowerGuide,
   [Event.CityOfSerenades]: cityOfSerenadesGuide,
-  [Event.ClashOfGlory]: clashOfGloryGuide,
   [Event.BattleOfRuins]: battleOfRuinsGuide,
-  [Event.RoyalWar]: royalWarGuide,
-  [Event.ClashOfChariots]: clashOfChariotsGuide,
   [Event.RoyalMine]: royalMineGuide,
-  [Event.RoyalEncounters]: royalEncountersGuide,
 };

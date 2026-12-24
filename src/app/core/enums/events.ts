@@ -22,10 +22,6 @@ export enum Event {
   WarForTheCrown = 'war-for-the-crown',
   MagicTower = 'magic-tower',
   CityOfSerenades = 'city-of-serenades',
-  ClashOfGlory = 'clash-of-glory',
   BattleOfRuins = 'battle-of-ruins',
-  RoyalWar = 'royal-war',
-  ClashOfChariots = 'clash-of-chariots',
   RoyalMine = 'royal-mine',
-  RoyalEncounters = 'royal-encounters',
 }

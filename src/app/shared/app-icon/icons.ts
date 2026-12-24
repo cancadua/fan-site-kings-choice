@@ -198,19 +198,6 @@ export const ICONS = {
     'M12 10v4',
     'M12 2v3',
   ],
-  wheel: [
-    circle(12, 12, 10),
-    'M12 2v20',
-    'M2 12h20',
-    'M4.9 4.9l14.2 14.2',
-    'M19.1 4.9L4.9 19.1',
-  ],
-  dice: [
-    'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z',
-    'M8 8h.01',
-    'M16 16h.01',
-    'M12 12h.01',
-  ],
   chevronLeft: ['M15 18l-6-6 6-6'],
   chevronRight: ['M9 18l6-6-6-6'],
 } as const satisfies Record<string, readonly string[]>;
