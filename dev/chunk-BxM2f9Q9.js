@@ -1,0 +1,1 @@
+var e=[{label:`Advanced guide`,value:`guide`},{label:`Advanced tips`,value:`tips`}];export{e as t};
