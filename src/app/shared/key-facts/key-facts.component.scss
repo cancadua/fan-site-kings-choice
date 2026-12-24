@@ -40,4 +40,8 @@
 .key-fact__value {
   font-weight: 700;
   line-height: 1.3;
+
+  > span {
+    display: inline-block;
+  }
 }

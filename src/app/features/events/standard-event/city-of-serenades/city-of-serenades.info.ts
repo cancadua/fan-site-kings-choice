@@ -11,6 +11,7 @@ export const cityOfSerenadesInfo: EventInfo = {
     tags: ['Short guide'],
     banner: eventArtwork(Event.CityOfSerenades),
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '2' },
       type: 'Faction',
       key: [['Cities won by', 'Gaining fans']],
     }),

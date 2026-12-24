@@ -49,6 +49,6 @@ export const snowMountainExplorationGuide = defineGuide(
       },
     ],
     source:
-      "Based on the community wiki and the game's update notes up to December 2026. Stamina limits and point values are missing until we check them in the game.",
+      "Based on the community wiki and the game's update notes up to December 2026. Length and stamina are confirmed by an active player, point values are still missing.",
   }
 );

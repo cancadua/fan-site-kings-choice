@@ -11,11 +11,10 @@ export const shadowOfTheWarrenInfo: EventInfo = {
     tags: ['Short guide'],
     banner: eventArtwork(Event.ShadowOfTheWarren),
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '2', King: '2' },
       type: 'Alliance',
-      key: [
-        ['Stage 1', 'Save the village'],
-        ['Stage 2', 'Explore the warrens'],
-      ],
+      energy: ['Stamina', 'Max 80 · +10 / 30 min'],
+      key: [['Two parts', 'Village, then warrens']],
     }),
   },
   seo: {

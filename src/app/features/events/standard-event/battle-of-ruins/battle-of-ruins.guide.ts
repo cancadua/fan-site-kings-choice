@@ -27,5 +27,5 @@ export const battleOfRuinsGuide = defineShortGuide('Battle of Ruins', {
     },
   ],
   source:
-    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so limits and point values are missing until we see them in the game.",
+    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so point values are missing until we see them in the game. The length is confirmed by an active player.",
 });

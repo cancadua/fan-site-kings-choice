@@ -11,7 +11,9 @@ export const warForTheCrownInfo: EventInfo = {
     tags: ['Cross-Server', 'Short guide'],
     banner: eventArtwork(Event.WarForTheCrown),
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '2' },
       type: 'Alliance',
+      energy: ['Energy', 'Max 24 · +3 / 30 min'],
       key: [
         ['Score', 'Battle Merits'],
         ['Allies', 'Form a Union'],

@@ -11,6 +11,9 @@ export const magicTowerInfo: EventInfo = {
     tags: ['Short guide'],
     banner: eventArtwork(Event.MagicTower),
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '1–2' },
+      type: 'Individual',
+      energy: ['Energy', 'Max 40 · +5 / 30 min'],
       key: [
         ['Score', 'Magic Knowledge'],
         ['You upgrade', 'Runestones'],

@@ -10,6 +10,7 @@ export const knightEncounterInfo: EventInfo = {
     icon: 'martini',
     banner: eventArtwork(Event.KnightEncounter),
     facts: eventFacts({
+      duration: '5 days',
       type: 'Individual',
       energy: ['Free mixes', '8 a day'],
       key: [

@@ -23,6 +23,7 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
+      duration: { Duke: '3' },
       type: 'Alliance',
       energy: ['Moves', 'Max 10 · +1 / 30 min'],
       key: [['Entry', 'Alliance with vouchers']],
@@ -47,6 +48,7 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '1–2' },
       type: 'Alliance',
       energy: ['Stamina', 'Max 28 · +4 / 30 min'],
       key: [['Crop rarities', '8 tiers']],
@@ -95,6 +97,7 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '1–2' },
       type: 'Team of 3',
       energy: ['Stamina', 'Max 40 · +1 / 6 min'],
       key: [['Floors', '3 · PvP on the top']],
@@ -119,6 +122,7 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '2' },
       type: 'Alliance',
       energy: ['Energy', 'Max 1,680'],
       key: [
@@ -145,6 +149,7 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '2' },
       type: 'Alliance',
       energy: ['Dice', 'Max 32 · +4 / 30 min'],
       key: [['Titles', 'Alliance + voted MVP']],
@@ -169,6 +174,7 @@ const EVENTS: NavHubItem<Event>[] = [
     facts: eventFacts({
       duration: '3 days',
       type: 'Individual',
+      energy: ['Energy', 'Max 800 · +100 / 30 min'],
       key: [['Giant Carriage', '1 hour with your alliance']],
     }),
   },

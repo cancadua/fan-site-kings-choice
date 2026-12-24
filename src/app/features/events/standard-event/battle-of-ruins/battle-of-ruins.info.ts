@@ -11,6 +11,7 @@ export const battleOfRuinsInfo: EventInfo = {
     tags: ['Cross-Server', 'Short guide'],
     banner: eventArtwork(Event.BattleOfRuins),
     facts: eventFacts({
+      duration: '4 days · 1 + 3',
       type: 'Alliance',
       key: [
         ['Map', '6 or 12 alliances'],

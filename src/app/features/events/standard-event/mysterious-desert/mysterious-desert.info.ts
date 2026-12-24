@@ -11,7 +11,9 @@ export const mysteriousDesertInfo: EventInfo = {
     tags: ['Short guide'],
     banner: eventArtwork(Event.MysteriousDesert),
     facts: eventFacts({
+      duration: { Earl: '1–2', Duke: '1–2', King: '2' },
       type: 'Alliance',
+      energy: ['Stamina', 'Max 40 · +5 / 30 min'],
       key: [['Battle limit', '25 rounds']],
     }),
   },

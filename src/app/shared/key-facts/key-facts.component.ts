@@ -10,7 +10,12 @@ import { NavHubFact } from '../nav-hub/nav-hub.schema';
       @for (fact of facts(); track fact.label) {
         <li class="key-fact">
           <span class="key-fact__label">{{ fact.label }}</span>
-          <span class="key-fact__value">{{ fact.value }}</span>
+          <span class="key-fact__value">
+            @for (part of parts(fact.value); track $index) {
+              <span>{{ part }}</span
+              >{{ $last ? '' : ' ' }}
+            }
+          </span>
         </li>
       }
     </ul>
@@ -20,4 +25,10 @@ import { NavHubFact } from '../nav-hub/nav-hub.schema';
 })
 export class KeyFactsComponent {
   readonly facts = input.required<NavHubFact[]>();
+
+  /** "Max 40 · +5 / 30 min" breaks after the dot, never inside "+5 / 30 min". */
+  protected parts(value: string): string[] {
+    const parts = value.split(' · ');
+    return parts.map((part, i) => (i < parts.length - 1 ? `${part} ·` : part));
+  }
 }

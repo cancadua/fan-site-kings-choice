@@ -44,6 +44,6 @@ export const dragonIslandTreasureHuntGuide = defineGuide(
       },
     ],
     source:
-      "Based on the community wiki and the game's update notes up to December 2026. Crystal values and travel times are missing until we check them in the game.",
+      "Based on the community wiki and the game's update notes up to December 2026. Length and stamina are confirmed by an active player, crystal values and travel times are still missing.",
   }
 );
