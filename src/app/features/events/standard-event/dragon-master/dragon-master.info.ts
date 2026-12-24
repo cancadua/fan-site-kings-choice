@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EJ_SCORE_TAB, EventInfo } from '../event-guide.schema';
+import { EJ_SCORE_TAB, eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const dragonMasterInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const dragonMasterInfo: EventInfo = {
     subtitle: 'Dragon raising event',
     icon: 'flame',
     tags: ['Short guide'],
+    banner: eventArtwork(Event.DragonMaster),
     facts: [
       { icon: 'calendar', label: 'Duration', value: 'Usually 2 days' },
       { icon: 'zap', label: 'Free energy', value: '290 a day' },

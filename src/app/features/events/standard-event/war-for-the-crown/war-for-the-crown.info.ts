@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const warForTheCrownInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const warForTheCrownInfo: EventInfo = {
     subtitle: 'Troops and castle sieges',
     icon: 'flag',
     tags: ['Cross-Server', 'Short guide'],
+    banner: eventArtwork(Event.WarForTheCrown),
     facts: [
       { icon: 'swords', label: 'Score', value: 'Battle Merits' },
       { icon: 'users', label: 'Allies', value: 'Form a Union' },

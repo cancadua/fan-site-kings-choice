@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const dragonIslandTreasureHuntInfo: EventInfo = {
   nav: {
@@ -7,6 +7,7 @@ export const dragonIslandTreasureHuntInfo: EventInfo = {
     title: 'Dragon Island Treasure Hunt',
     subtitle: 'Sailing ranking event',
     icon: 'ship',
+    banner: eventArtwork(Event.DragonIslandTreasureHunt),
     facts: [
       { icon: 'zap', label: 'Stamina', value: 'Max 32' },
       { icon: 'gem', label: 'You collect', value: 'Dragon Crystals' },

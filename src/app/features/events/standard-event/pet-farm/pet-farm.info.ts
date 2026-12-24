@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const petFarmInfo: EventInfo = {
   nav: {
@@ -7,6 +7,7 @@ export const petFarmInfo: EventInfo = {
     title: 'Pet Farm',
     subtitle: 'Pet harvest ranking event',
     icon: 'paw',
+    banner: eventArtwork(Event.PetFarm),
     facts: [
       { icon: 'sprout', label: 'Manor', value: '5 crops at a time' },
       { icon: 'clock', label: 'Crops stay', value: '2 hours' },

@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const magicTowerInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const magicTowerInfo: EventInfo = {
     subtitle: 'Push your luck in a tower',
     icon: 'levelUp',
     tags: ['Short guide'],
+    banner: eventArtwork(Event.MagicTower),
     facts: [
       { icon: 'trophy', label: 'Score', value: 'Magic Knowledge' },
       { icon: 'gem', label: 'You upgrade', value: 'Runestones' },

@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const allianceChessboardInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const allianceChessboardInfo: EventInfo = {
     subtitle: 'Alliance territory war',
     icon: 'grid',
     tags: ['Cross-Server'],
+    banner: eventArtwork(Event.AllianceChessboard),
     facts: [
       { icon: 'calendar', label: 'Duration', value: '4 days · 1 + 3' },
       { icon: 'users', label: 'Alliances', value: '16, then 8, then 4' },

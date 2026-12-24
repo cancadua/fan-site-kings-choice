@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const cityOfSerenadesInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const cityOfSerenadesInfo: EventInfo = {
     subtitle: 'Music contest for cities',
     icon: 'music',
     tags: ['Short guide'],
+    banner: eventArtwork(Event.CityOfSerenades),
     facts: [
       { icon: 'users', label: 'Team', value: 'Factions' },
       { icon: 'calendar', label: 'New', value: 'December 2026' },

@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const mysteriousDesertInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const mysteriousDesertInfo: EventInfo = {
     subtitle: 'Jewels, bosses and ruins',
     icon: 'sun',
     tags: ['Alliance', 'Short guide'],
+    banner: eventArtwork(Event.MysteriousDesert),
     facts: [
       { icon: 'swords', label: 'Battle limit', value: '25 rounds' },
       { icon: 'gem', label: 'You collect', value: 'Jewels' },

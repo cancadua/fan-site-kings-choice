@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const throneOfTheWolvesInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const throneOfTheWolvesInfo: EventInfo = {
     subtitle: 'Hunt for the Lupine King',
     icon: 'moon',
     tags: ['Server', 'Cross-Server', 'Short guide'],
+    banner: eventArtwork(Event.ThroneOfTheWolves),
     facts: [
       { icon: 'zap', label: 'Stamina', value: 'Max 64' },
       { icon: 'crown', label: 'Prize', value: 'Become Lupine King' },

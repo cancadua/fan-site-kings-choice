@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const knightEncounterInfo: EventInfo = {
   nav: {
@@ -7,6 +7,7 @@ export const knightEncounterInfo: EventInfo = {
     title: 'Knight Encounter',
     subtitle: 'Cocktails for a rare knight',
     icon: 'martini',
+    banner: eventArtwork(Event.KnightEncounter),
     facts: [
       { icon: 'trophy', label: 'Goal', value: '100 Affection' },
       { icon: 'zap', label: 'Free mixes', value: '8 a day' },
