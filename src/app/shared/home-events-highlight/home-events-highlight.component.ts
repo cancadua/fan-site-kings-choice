@@ -6,8 +6,11 @@ import { isShortGuide } from '../../features/events/standard-event/standard-info
 import { AppIconComponent } from '../app-icon/app-icon.component';
 import { SectionHeadingComponent } from '../section-heading/section-heading.component';
 
+/** Enough to show what the guides are like; the rest is one tap away on the Events page. */
+const SHOWN = 6;
+
 /**
- * Event cards on the home page. They use the same data as the Events page
+ * The first event cards on the home page. They use the same data as the Events page
  * (icon, facts, banner), so a new event or banner shows up here automatically.
  */
 @Component({
@@ -22,7 +25,8 @@ export class HomeEventsHighlightComponent {
   /** Short guides are listed only on the Events page. */
   protected readonly events = EVENTS_NAV.filter(
     (event) => !isShortGuide(event.id)
-  );
+  ).slice(0, SHOWN);
+  protected readonly total = EVENTS_NAV.length;
   /** The event announced in the "What's new" banner gets a "New" ribbon. */
   protected readonly newRoute = LATEST_UPDATE.route;
 }

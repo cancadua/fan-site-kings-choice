@@ -2,18 +2,7 @@ import { Event } from '../../core/enums/events';
 import { NavHubItem } from '../../shared/nav-hub/nav-hub.schema';
 import { forStandardEvents } from './standard-event/standard-infos';
 
-/**
- * Sidebar, title and search data for every event. Standard events bring theirs from
- * `standard-event/<event-id>/`.
- *
- * - `facts` repeat figures from each event's Basic Information tab; keep them in sync.
- * - `tags` list the variants an event runs in (Server, Cross-Server).
- * - `reviewed` is the date the guide was last checked against the game.
- * - `banner`: artwork lives in `assets/img/events/<event-id>/`: `banner.webp`
- *   (full size, title plaque), `card.webp` (640 px, home page cards) and `og.jpg`
- *   (1200×630, link previews). Generator prompts: `docs/event-banner-prompts.md`.
- */
-export const EVENTS_NAV: NavHubItem<Event>[] = [
+const EVENTS: NavHubItem<Event>[] = [
   {
     id: Event.UnchartedWaters,
     reviewed: '2026-11-15',
@@ -225,3 +214,18 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
   },
   ...Object.values(forStandardEvents((info) => info.nav)),
 ];
+
+/**
+ * Sidebar, title and search data for every event, sorted by title. Standard
+ * events bring theirs from `standard-event/<event-id>/`.
+ *
+ * - `facts` repeat figures from each event's Basic Information tab; keep them in sync.
+ * - `tags` list the variants an event runs in (Server, Cross-Server).
+ * - `reviewed` is the date the guide was last checked against the game.
+ * - `banner`: artwork lives in `assets/img/events/<event-id>/`: `banner.webp`
+ *   (full size, title plaque), `card.webp` (640 px, home page cards) and `og.jpg`
+ *   (1200×630, link previews). Generator prompts: `docs/event-banner-prompts.md`.
+ */
+export const EVENTS_NAV = [...EVENTS].sort((a, b) =>
+  a.title.localeCompare(b.title, 'en')
+);

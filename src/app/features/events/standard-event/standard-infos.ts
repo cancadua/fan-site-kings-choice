@@ -18,7 +18,7 @@ import { cityOfSerenadesInfo } from './city-of-serenades/city-of-serenades.info'
 import { battleOfRuinsInfo } from './battle-of-ruins/battle-of-ruins.info';
 import { royalMineInfo } from './royal-mine/royal-mine.info';
 
-/** Events built from the shared template, in the order the site lists them. */
+/** Events built from the shared template. The site lists them by title. */
 export const STANDARD_INFOS = {
   [Event.WarOfTheLions]: warOfTheLionsInfo,
   [Event.SnowMountainExploration]: snowMountainExplorationInfo,
