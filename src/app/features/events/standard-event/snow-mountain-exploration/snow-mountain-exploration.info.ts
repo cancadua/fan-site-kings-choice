@@ -1,5 +1,5 @@
 import { Event } from '../../../../core/enums/events';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const snowMountainExplorationInfo: EventInfo = {
   nav: {
@@ -7,6 +7,7 @@ export const snowMountainExplorationInfo: EventInfo = {
     title: 'Snow Mountain Exploration',
     subtitle: 'Faction climbing event',
     icon: 'mountain',
+    banner: eventArtwork(Event.SnowMountainExploration),
     facts: [
       { icon: 'users', label: 'Factions', value: 'Moon, Sun or Star' },
       { icon: 'trophy', label: 'Faction score', value: 'Most summons' },
