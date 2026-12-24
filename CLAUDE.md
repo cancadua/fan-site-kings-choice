@@ -508,7 +508,7 @@ Monitor these metrics regularly using:
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/)
 - [RxJS Documentation](https://rxjs.dev/)
 - [Prettier Documentation](https://prettier.io/)
-- [Kings Choice Game](https://www.kingschoice.com/)
+- [Kings Choice Game](https://kc.funrealm.com/)
 
 ---
 

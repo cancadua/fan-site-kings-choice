@@ -118,7 +118,7 @@ When adding new features or components:
 - [Angular Documentation](https://angular.dev/)
 - [Angular CLI Guide](https://angular.dev/tools/cli)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [Kings Choice Game](https://www.kingschoice.com/)
+- [Kings Choice Game](https://kc.funrealm.com/)
 
 ---
 
