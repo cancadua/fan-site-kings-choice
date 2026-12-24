@@ -124,26 +124,46 @@
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  min-height: 64px;
-  padding: 0.6rem 0.9rem;
+  height: 100%;
+  min-height: 72px;
+  padding-right: 0.9rem;
+  overflow: hidden;
   border-radius: $radius-small;
+}
+
+.short__art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 104px;
+  background: $page;
+  color: $gold;
+
+  img {
+    width: 104px;
+    height: 100%;
+    min-height: 72px;
+    object-fit: cover;
+  }
 
   app-icon {
-    flex: none;
-    width: 26px;
-    height: 26px;
-    color: $gold;
+    width: 30px;
+    height: 30px;
   }
+}
 
-  > span {
-    flex: 1;
-    min-width: 0;
-  }
+.short__text {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.6rem;
+}
 
-  .short__go {
-    width: 18px;
-    height: 18px;
-  }
+.short__go {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: $gold;
 }
 
 .short__name {

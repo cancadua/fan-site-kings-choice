@@ -65,8 +65,21 @@
       @for (entry of shortEntries; track entry.event.id) {
         <li>
           <a class="short__link" [routerLink]="entry.path">
-            <app-icon [name]="entry.event.icon ?? 'scroll'" />
-            <span>
+            <span class="short__art" aria-hidden="true">
+              @if (entry.event.banner; as banner) {
+                <img
+                  [src]="banner.card ?? banner.src"
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              } @else {
+                <app-icon [name]="entry.event.icon ?? 'scroll'" />
+              }
+            </span>
+            <span class="short__text">
               <span class="short__name">{{ entry.event.title }}</span>
               <span class="short__subtitle">{{ entry.event.subtitle }}</span>
             </span>
