@@ -3,7 +3,7 @@
   "resource": "Exploration Energy",
   "checked": "2026-12-24",
   "complete": false,
-  "nextMissing": 1320,
+  "nextMissing": 3640,
   "days": 2,
   "journeyModeBonus": 0.1,
   "energyPerDay": {
@@ -266,6 +266,238 @@
     {
       "energy": 1280,
       "points": 9100
+    },
+    {
+      "energy": 1320,
+      "points": 9100
+    },
+    {
+      "energy": 1360,
+      "points": 8100
+    },
+    {
+      "energy": 1400,
+      "points": 11900
+    },
+    {
+      "energy": 1440,
+      "points": 9100
+    },
+    {
+      "energy": 1480,
+      "points": 9100
+    },
+    {
+      "energy": 1520,
+      "points": 8100
+    },
+    {
+      "energy": 1560,
+      "points": 11900
+    },
+    {
+      "energy": 1600,
+      "points": 13800
+    },
+    {
+      "energy": 1640,
+      "points": 13800
+    },
+    {
+      "energy": 1680,
+      "points": 12300
+    },
+    {
+      "energy": 1720,
+      "points": 18100
+    },
+    {
+      "energy": 1760,
+      "points": 13800
+    },
+    {
+      "energy": 1800,
+      "points": 13800
+    },
+    {
+      "energy": 1840,
+      "points": 12300
+    },
+    {
+      "energy": 1880,
+      "points": 18100
+    },
+    {
+      "energy": 1920,
+      "points": 13800
+    },
+    {
+      "energy": 1960,
+      "points": 13800
+    },
+    {
+      "energy": 2000,
+      "points": 13800
+    },
+    {
+      "energy": 2040,
+      "points": 12300
+    },
+    {
+      "energy": 2080,
+      "points": 18800
+    },
+    {
+      "energy": 2120,
+      "points": 16400
+    },
+    {
+      "energy": 2160,
+      "points": 16400
+    },
+    {
+      "energy": 2200,
+      "points": 14700
+    },
+    {
+      "energy": 2240,
+      "points": 21600
+    },
+    {
+      "energy": 2280,
+      "points": 16400
+    },
+    {
+      "energy": 2320,
+      "points": 16400
+    },
+    {
+      "energy": 2360,
+      "points": 14700
+    },
+    {
+      "energy": 2400,
+      "points": 21600
+    },
+    {
+      "energy": 2440,
+      "points": 16400
+    },
+    {
+      "energy": 2480,
+      "points": 16400
+    },
+    {
+      "energy": 2520,
+      "points": 16400
+    },
+    {
+      "energy": 2560,
+      "points": 14700
+    },
+    {
+      "energy": 2600,
+      "points": 22500
+    },
+    {
+      "energy": 2640,
+      "points": 19100
+    },
+    {
+      "energy": 2680,
+      "points": 19100
+    },
+    {
+      "energy": 2720,
+      "points": 17100
+    },
+    {
+      "energy": 2760,
+      "points": 25200
+    },
+    {
+      "energy": 2800,
+      "points": 19100
+    },
+    {
+      "energy": 2840,
+      "points": 19100
+    },
+    {
+      "energy": 2880,
+      "points": 17100
+    },
+    {
+      "energy": 2920,
+      "points": 25200
+    },
+    {
+      "energy": 2960,
+      "points": 19100
+    },
+    {
+      "energy": 3000,
+      "points": 19100
+    },
+    {
+      "energy": 3040,
+      "points": 17100
+    },
+    {
+      "energy": 3080,
+      "points": 25200
+    },
+    {
+      "energy": 3120,
+      "points": 21800
+    },
+    {
+      "energy": 3160,
+      "points": 21800
+    },
+    {
+      "energy": 3200,
+      "points": 19500
+    },
+    {
+      "energy": 3240,
+      "points": 28700
+    },
+    {
+      "energy": 3280,
+      "points": 21800
+    },
+    {
+      "energy": 3320,
+      "points": 21800
+    },
+    {
+      "energy": 3360,
+      "points": 19500
+    },
+    {
+      "energy": 3400,
+      "points": 28700
+    },
+    {
+      "energy": 3440,
+      "points": 21800
+    },
+    {
+      "energy": 3480,
+      "points": 21800
+    },
+    {
+      "energy": 3520,
+      "points": 21800
+    },
+    {
+      "energy": 3560,
+      "points": 19500
+    },
+    {
+      "energy": 3600,
+      "points": 29900
     }
   ]
 }
