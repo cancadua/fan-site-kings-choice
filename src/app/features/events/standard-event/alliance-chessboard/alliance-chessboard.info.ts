@@ -7,16 +7,17 @@ export const allianceChessboardInfo: EventInfo = {
     title: 'Alliance Chessboard',
     subtitle: 'Alliance territory war',
     icon: 'grid',
-    tags: ['Cross-Server', 'Short guide'],
+    tags: ['Cross-Server'],
     facts: [
-      { icon: 'users', label: 'Matched by', value: 'Alliance, not kingdom' },
-      { icon: 'shield', label: 'Marks', value: 'Leader and deputy' },
+      { icon: 'calendar', label: 'Duration', value: '4 days · 1 + 3' },
+      { icon: 'users', label: 'Alliances', value: '16, then 8, then 4' },
+      { icon: 'zap', label: 'Moves', value: 'Max 2 per knight' },
+      { icon: 'coins', label: 'Points', value: 'Every 15 minutes' },
     ],
   },
   seo: {
     title: 'Alliance Chessboard Event Guide',
     description:
-      "King's Choice Alliance Chessboard tips: scout during the truce, use marks well and spread your knights.",
+      "King's Choice Alliance Chessboard guide: how to keep knights from being cut off, never waste a move and hold the places that pay the most.",
   },
-  short: true,
 };

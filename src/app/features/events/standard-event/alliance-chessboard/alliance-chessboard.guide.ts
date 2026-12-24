@@ -1,36 +1,72 @@
-import { defineShortGuide } from '../event-guide.schema';
+import { defineGuide } from '../event-guide.schema';
 
-export const allianceChessboardGuide = defineShortGuide('Alliance Chessboard', {
+export const allianceChessboardGuide = defineGuide('Alliance Chessboard', {
   intro:
-    'Alliances take and hold tiles on one shared map. Coordination decides more than any single knight.',
+    'Sixteen alliances from two servers fight for places on one shared map. Half of them drop out after each of the first two days of fighting, so points for holding places decide.',
   rules: [
     {
-      heading: 'What the map tells you',
+      heading: 'Four days, two cuts',
       points: [
-        'You can look around the map during the truce.',
-        'Battle reports name the alliance that held the tile.',
-        'Your own tiles have a different color.',
+        'Day 1 is for sign-ups. Every player signs up alone, and the 16 best alliances of the two servers get in.',
+        'After the first day of fighting, the 8 alliances with the most points stay. After the next one, 4 play the last day.',
+        'Fights run from morning to evening and go on the next day.',
       ],
+    },
+    {
+      heading: 'Where points come from',
+      points: [
+        'Every 15 minutes you are paid for each place you hold.',
+        'You also get fixed points for every place you hold at the moment.',
+        'From lowest to highest value: village, town, castle, palace.',
+      ],
+    },
+    {
+      heading: 'Knights and moves',
+      points: [
+        'A knight stores up to 2 moves.',
+        'It gets 1 at the start of the day and 1 more at two later times.',
+        'Restoring a knight with items costs the same for a weak and a strong one.',
+      ],
+    },
+    {
+      heading: 'Keep the path open',
+      text: 'A knight without a direct path to your base is cut off. You cannot move it anywhere else until you open the path again, or call it back for one whole move.',
     },
   ],
   tips: [
     {
-      heading: 'Scout while nobody can attack',
-      text: 'Use the truce to choose your first tiles and to see who your neighbors are.',
+      heading: 'Use a move before the last refill',
+      text: 'A knight gets 3 moves a day but stores only 2. If it has not moved before the second refill, it loses one, a third of its day.',
     },
     {
-      heading: 'Mark what to leave alone',
-      text: 'There is a mark for "do not attack". Agree on it for allies before the first fight, and clear old marks: both the leader and the deputy can do it.',
+      heading: 'Guard the path, not only the front',
+      text: 'Before a strong knight goes far, put someone on the narrow places behind it. Losing one of them can lock your best knight for hours.',
     },
     {
-      heading: 'Find idle knights',
-      text: "When you send knights, filter them by remaining mobility and waiting for orders. Every unused move is a tile you didn't contest.",
+      heading: 'Cut off the knight you cannot beat',
+      text: 'Do the same to the enemy: take the place that links a strong knight to its base. It stays stuck, or its owner pays a whole move.',
     },
     {
-      heading: "Don't build only one star",
-      text: 'A community strategy site lists this among the events that reward several useful knights, not only your best one. Raise your second line before it starts.',
+      heading: 'Spend items on your strongest knight',
+      text: 'Total strength counts, but the item cost is the same for everyone. The same item gives you far more on one big knight than on a small one.',
+    },
+    {
+      heading: 'Capture early, hold long',
+      text: 'One hour of holding means 4 payouts. A village kept since morning can bring more than a better place taken for a moment in the evening.',
+    },
+    {
+      heading: 'Play for the cut',
+      text: 'You need the top half, not first place. Once the alliance is safely inside, stop risky attacks and protect the places that pay.',
+    },
+    {
+      heading: 'Plan during the truce',
+      points: [
+        'The map is open before the fighting starts, so choose your first places and the paths to them.',
+        'Agree on the "do not attack" marks. The leader and the deputy can clear old ones.',
+        'Filter knights by remaining mobility to find those who still have a move.',
+      ],
     },
   ],
   source:
-    "Based on the game's update notes up to December 2026 and a community strategy site. Tile points and timings are missing until we check them in the game.",
+    "Confirmed by an active player and the game's update notes (December 2026). The exact points for each place are still missing.",
 });
