@@ -204,6 +204,17 @@ export const EVENTS_NAV: NavHubItem<Event>[] = [
     subtitle: 'Mask duel ranking event',
     icon: 'mask',
     tags: ['Server', 'Cross-Server'],
+    banner: {
+      src: 'assets/img/events/masquerade-ball/banner.webp',
+      width: 1672,
+      height: 941,
+      card: 'assets/img/events/masquerade-ball/card.webp',
+      og: {
+        src: 'assets/img/events/masquerade-ball/og.jpg',
+        width: 1200,
+        height: 630,
+      },
+    },
     facts: [
       { icon: 'calendar', label: 'Duration', value: '3 days · 09:00–21:00' },
       { icon: 'zap', label: 'Chances', value: 'Max 16 · +2 / 30 min' },
