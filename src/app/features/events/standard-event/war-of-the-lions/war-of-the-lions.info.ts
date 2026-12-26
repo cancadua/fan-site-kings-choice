@@ -8,11 +8,11 @@ export const warOfTheLionsInfo: EventInfo = {
     title: 'War of the Lions',
     subtitle: 'Server fortress war',
     icon: 'castle',
-    tags: ['Cross-Server'],
     banner: eventArtwork(Event.WarOfTheLions),
     facts: eventFacts({
       duration: { Earl: 'Day 1', Duke: 'Days 2–4', King: 'Days 2–4' },
-      type: 'Server',
+      type: 'Whole server',
+      scope: ['Cross-Server'],
       energy: ['War Bugles', 'Max 20 · +1 / 12 min'],
       key: [
         ['Fortress War', 'Top 100 per server'],

@@ -24,4 +24,6 @@ export const knightEncounterInfo: EventInfo = {
     description:
       "King's Choice Knight Encounter guide: the best score to stop at, when Exquisite Cocktails are worth their Gold and how much Affection you get for free.",
   },
+  // Not a classic event like the others.
+  hidden: true,
 };

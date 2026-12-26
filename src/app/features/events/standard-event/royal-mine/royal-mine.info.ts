@@ -8,11 +8,12 @@ export const royalMineInfo: EventInfo = {
     title: 'Royal Mine',
     subtitle: 'Mining and raiding',
     icon: 'gem',
-    tags: ['Server', 'Cross-Server', 'Short guide'],
+    tags: ['Short guide'],
     banner: eventArtwork(Event.RoyalMine),
     facts: eventFacts({
       duration: { Duke: '1–2 days' },
       type: 'Individual',
+      scope: ['Server', 'Cross-Server'],
       energy: ['Energy', 'Max 40 · +1 / 6 min'],
       key: [
         ['Quick Mode', 'Off in the last hour'],

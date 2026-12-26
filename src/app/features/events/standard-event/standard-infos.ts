@@ -50,10 +50,15 @@ export function forStandardEvents<T>(
   ) as Record<StandardEvent, T>;
 }
 
-const SHORT_GUIDES: ReadonlySet<Event> = new Set(
-  Object.values<EventInfo>(STANDARD_INFOS)
-    .filter((info) => info.short)
-    .map((info) => info.nav.id)
-);
+const eventsWith = (flag: 'short' | 'hidden'): ReadonlySet<Event> =>
+  new Set(
+    Object.values<EventInfo>(STANDARD_INFOS)
+      .filter((info) => info[flag])
+      .map((info) => info.nav.id)
+  );
+const SHORT_GUIDES = eventsWith('short');
+const HIDDEN_EVENTS = eventsWith('hidden');
 
 export const isShortGuide = (event: Event): boolean => SHORT_GUIDES.has(event);
+export const isHiddenEvent = (event: Event): boolean =>
+  HIDDEN_EVENTS.has(event);

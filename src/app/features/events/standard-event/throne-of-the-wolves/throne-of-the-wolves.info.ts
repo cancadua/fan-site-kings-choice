@@ -8,11 +8,12 @@ export const throneOfTheWolvesInfo: EventInfo = {
     title: 'Throne of the Wolves',
     subtitle: 'Hunt for the Lupine King',
     icon: 'moon',
-    tags: ['Server', 'Cross-Server', 'Short guide'],
+    tags: ['Short guide'],
     banner: eventArtwork(Event.ThroneOfTheWolves),
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Individual',
+      scope: ['Server', 'Cross-Server'],
       energy: ['Stamina', 'Max 64 · +8 / 30 min'],
       key: [['Prize', 'Become Lupine King']],
     }),

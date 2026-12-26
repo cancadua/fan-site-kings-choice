@@ -1,7 +1,10 @@
 import { Event } from '../../core/enums/events';
 import { NavHubItem } from '../../shared/nav-hub/nav-hub.schema';
 import { eventFacts } from './event-facts';
-import { forStandardEvents } from './standard-event/standard-infos';
+import {
+  forStandardEvents,
+  isHiddenEvent,
+} from './standard-event/standard-infos';
 
 const EVENTS: NavHubItem<Event>[] = [
   {
@@ -10,7 +13,6 @@ const EVENTS: NavHubItem<Event>[] = [
     title: 'Uncharted Waters',
     subtitle: 'Trade & plunder event',
     icon: 'compass',
-    tags: ['Cross-Server'],
     banner: {
       src: 'assets/img/events/uncharted-waters/banner.webp',
       width: 1672,
@@ -25,6 +27,7 @@ const EVENTS: NavHubItem<Event>[] = [
     facts: eventFacts({
       duration: [['3 days', 'Duke', 'Viscounts']],
       type: 'Alliance',
+      scope: ['Cross-Server'],
       energy: ['Moves', 'Max 10 · +1 / 30 min'],
       key: [['Entry', 'Alliance with vouchers']],
     }),
@@ -35,7 +38,6 @@ const EVENTS: NavHubItem<Event>[] = [
     title: 'Reap What You Sow',
     subtitle: 'Flora & fauna event',
     icon: 'sprout',
-    tags: ['Server', 'Cross-Server'],
     banner: {
       src: 'assets/img/events/reap-what-you-sow/banner.webp',
       width: 1672,
@@ -53,6 +55,7 @@ const EVENTS: NavHubItem<Event>[] = [
         ['1–2 days', 'Duke', 'Viscounts'],
       ],
       type: 'Alliance',
+      scope: ['Server', 'Cross-Server'],
       energy: ['Stamina', 'Max 28 · +4 / 30 min'],
       key: [['Crop rarities', '8 tiers']],
     }),
@@ -63,7 +66,6 @@ const EVENTS: NavHubItem<Event>[] = [
     title: 'Struggle for Supremacy',
     subtitle: 'Alliance season event',
     icon: 'crown',
-    tags: ['Cross-Server'],
     banner: {
       src: 'assets/img/events/struggle-for-supremacy/banner.webp',
       width: 1920,
@@ -81,6 +83,7 @@ const EVENTS: NavHubItem<Event>[] = [
         ['4 weeks', 'Emperor', 'Earls'],
       ],
       type: 'Alliance',
+      scope: ['Cross-Server'],
       key: [['Eligibility', 'Top 110 by power']],
     }),
   },
@@ -90,7 +93,6 @@ const EVENTS: NavHubItem<Event>[] = [
     title: 'School of Athens',
     subtitle: '3-player team event',
     icon: 'book',
-    tags: ['Server', 'Cross-Server'],
     banner: {
       src: 'assets/img/events/school-of-athens/banner.webp',
       width: 1672,
@@ -105,6 +107,7 @@ const EVENTS: NavHubItem<Event>[] = [
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Team of 3',
+      scope: ['Server', 'Cross-Server'],
       energy: ['Stamina', 'Max 40 · +1 / 6 min'],
       key: [['Floors', '3 · PvP on the top']],
     }),
@@ -115,7 +118,6 @@ const EVENTS: NavHubItem<Event>[] = [
     title: 'Siege of the Undead',
     subtitle: 'Alliance defense event',
     icon: 'skull',
-    tags: ['Server', 'Cross-Server'],
     banner: {
       src: 'assets/img/events/siege-of-the-undead/banner.webp',
       width: 1672,
@@ -133,7 +135,8 @@ const EVENTS: NavHubItem<Event>[] = [
         ['2 days', 'Duke', 'Viscounts'],
       ],
       type: 'Alliance',
-      energy: ['Energy', 'Max 1,680'],
+      scope: ['Server', 'Cross-Server'],
+      energy: ['Energy', 'Max 1,680 · refill by knights'],
       key: [
         ['Undead advance', 'Every 5 min'],
         ['NPC max level', '20 · skill at 10'],
@@ -145,7 +148,6 @@ const EVENTS: NavHubItem<Event>[] = [
     title: 'Realm Revival',
     subtitle: 'Alliance ranking event',
     icon: 'swords',
-    tags: ['Server', 'Cross-Server'],
     banner: {
       src: 'assets/img/events/realm-revival/banner.webp',
       width: 1672,
@@ -163,6 +165,7 @@ const EVENTS: NavHubItem<Event>[] = [
         ['2 days', 'Duke', 'Viscounts'],
       ],
       type: 'Alliance',
+      scope: ['Server', 'Cross-Server'],
       energy: ['Dice', 'Max 32 · +4 / 30 min'],
       key: [['MVP', 'Chosen by vote']],
     }),
@@ -195,7 +198,6 @@ const EVENTS: NavHubItem<Event>[] = [
     title: 'Masquerade Ball',
     subtitle: 'Mask duel ranking event',
     icon: 'mask',
-    tags: ['Server', 'Cross-Server'],
     banner: {
       src: 'assets/img/events/masquerade-ball/banner.webp',
       width: 1672,
@@ -210,6 +212,7 @@ const EVENTS: NavHubItem<Event>[] = [
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '2 days', King: '2 days' },
       type: 'Individual',
+      scope: ['Server', 'Cross-Server'],
       energy: ['Chances', 'Max 16 · +2 / 30 min'],
       key: [
         ['Win', '100 + up to 27 bonus'],
@@ -221,17 +224,21 @@ const EVENTS: NavHubItem<Event>[] = [
 ];
 
 /**
- * Sidebar, title and search data for every event, sorted by title. Standard
+ * Sidebar, title and search data for every event, hidden ones included, sorted by title. Standard
  * events bring theirs from `standard-event/<event-id>/`.
  *
  * - `facts` repeat figures from each event's Basic Information tab; keep them in sync.
  *   `eventFacts()` puts them in the same order everywhere.
- * - `tags` list the variants an event runs in (Server, Cross-Server).
  * - `reviewed` is the date the guide was last checked against the game.
  * - `banner`: artwork lives in `assets/img/events/<event-id>/`: `banner.webp`
  *   (full size, title plaque), `card.webp` (640 px, home page cards) and `og.jpg`
  *   (1200×630, link previews). Generator prompts: `docs/event-banner-prompts.md`.
  */
-export const EVENTS_NAV = [...EVENTS].sort((a, b) =>
+export const ALL_EVENTS_NAV = [...EVENTS].sort((a, b) =>
   a.title.localeCompare(b.title, 'en')
+);
+
+/** The events the site lists and searches. */
+export const EVENTS_NAV = ALL_EVENTS_NAV.filter(
+  (event) => !isHiddenEvent(event.id)
 );

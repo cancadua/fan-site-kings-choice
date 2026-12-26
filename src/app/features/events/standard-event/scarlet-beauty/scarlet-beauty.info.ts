@@ -6,13 +6,13 @@ export const scarletBeautyInfo: EventInfo = {
   nav: {
     id: Event.ScarletBeauty,
     title: 'Scarlet Beauty',
-    subtitle: 'Alliance monster hunt',
+    subtitle: 'Castle monster hunt',
     icon: 'droplet',
-    tags: ['Server', 'Cross-Server'],
     banner: eventArtwork(Event.ScarletBeauty),
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '2 days', King: '2 days' },
-      type: 'Alliance',
+      type: 'Individual',
+      scope: ['Server', 'Cross-Server'],
       energy: ['Exploration', 'Max 40 · +1 / 6 min'],
       key: [
         ['Silver Swords', 'Max 20'],

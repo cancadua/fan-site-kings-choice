@@ -4,6 +4,8 @@ import { IconName } from '../app-icon/icons';
 export interface NavHubFact {
   label: string;
   value: string;
+  /** A smaller second line. */
+  detail?: string;
   /** Shown instead of `value` when the value differs per tag; `value` stays the plain text version. */
   tagged?: NavHubTaggedValue[];
 }
@@ -40,7 +42,7 @@ export interface NavHubItem<T extends string = string> {
   icon?: IconName;
   facts?: NavHubFact[];
   banner?: NavHubBanner;
-  /** Short labels shown as pills on the title plaque and cards, e.g. event variants. */
+  /** Short labels under the title, e.g. "Short guide". */
   tags?: string[];
   /** ISO date (yyyy-mm-dd) the content was last checked against the game. */
   reviewed?: string;

@@ -26,7 +26,7 @@ import {
 } from '../../shared/app-tabs/tab-path';
 import { NavHubComponent } from '../../shared/nav-hub/nav-hub.component';
 import { EVENT_TABS, eventPath } from './event-tabs';
-import { EVENTS_NAV } from './events.data';
+import { ALL_EVENTS_NAV } from './events.data';
 import { saveLastEvent } from './last-event';
 import { UnchartedWatersComponent } from './uncharted-waters/uncharted-waters.component';
 import { ReapWhatYouSowComponent } from './reap-what-you-sow/reap-what-you-sow.component';
@@ -36,7 +36,7 @@ import { SiegeOfTheUndeadComponent } from './siege-of-the-undead/siege-of-the-un
 import { RealmRevivalComponent } from './realm-revival/realm-revival.component';
 import { SpiceRoadComponent } from './spice-road/spice-road.component';
 import { EJ_SCORE_TAB } from './standard-event/event-guide.schema';
-import { isShortGuide } from './standard-event/standard-infos';
+import { isHiddenEvent, isShortGuide } from './standard-event/standard-infos';
 import { StandardEventComponent } from './standard-event/standard-event.component';
 import { MasqueradeBallComponent } from './masquerade-ball/masquerade-ball.component';
 
@@ -85,7 +85,12 @@ export class EventsComponent {
 
   readonly Event = Event;
 
-  readonly events = EVENTS_NAV;
+  /** A hidden event is in the menu only on its own page. */
+  readonly events = computed(() =>
+    ALL_EVENTS_NAV.filter(
+      ({ id }) => !isHiddenEvent(id) || id === this.activeEvent()
+    )
+  );
 
   protected readonly eventHref = eventPath;
 
@@ -96,7 +101,7 @@ export class EventsComponent {
       const tabs = EVENT_TABS[event];
       const isDefaultTab = tab === defaultTab(tabs);
       const details = EVENT_SEO[event];
-      const item = this.events.find((e) => e.id === event);
+      const item = ALL_EVENTS_NAV.find((e) => e.id === event);
       const title = item?.title ?? details.title;
       const preview = item?.banner?.og ?? item?.banner;
       const page = eventPath(event);
@@ -110,7 +115,9 @@ export class EventsComponent {
             : describeTab(title),
         path,
         // A short guide stays out of search engines, but its calculator is complete.
-        noindex: isShortGuide(event) && tab.value !== EJ_SCORE_TAB.value,
+        noindex:
+          isHiddenEvent(event) ||
+          (isShortGuide(event) && tab.value !== EJ_SCORE_TAB.value),
         breadcrumbs: [
           { name: 'Events', path: PAGE_SEO.events.path },
           { name: title, path: page },
@@ -137,6 +144,6 @@ export class EventsComponent {
   }
 
   private isEvent(value: string | null): value is Event {
-    return !!value && this.events.some((e) => e.id === value);
+    return !!value && ALL_EVENTS_NAV.some((e) => e.id === value);
   }
 }

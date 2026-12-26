@@ -2,13 +2,13 @@ import { defineGuide } from '../event-guide.schema';
 
 export const emperorsJourneyGuide = defineGuide("Emperor's Journey", {
   intro:
-    'A four-week season made of other events. You collect Journey Points in them, pass each phase and play for the Emperor or Commander title.',
+    'A four-week season made of other events. You collect Journey Points in them, pass each phase and play for the Emperor or King title.',
   rules: [
     {
       heading: 'How the season works',
       points: [
         'There are 4 phases of one week each, every phase with its own rewards and a Duke title.',
-        'The Emperor title is for the whole season.',
+        'The Emperor title is for the whole season. King is our short name for the Commander title.',
         'The events inside a phase are not fixed, they change between seasons.',
       ],
     },

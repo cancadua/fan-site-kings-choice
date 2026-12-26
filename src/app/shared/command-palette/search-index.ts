@@ -1,6 +1,7 @@
 import { GLOSSARY } from '../../core/constants/glossary';
 import { EVENT_TABS, eventPath } from '../../features/events/event-tabs';
 import { EVENTS_NAV } from '../../features/events/events.data';
+import { isHiddenEvent } from '../../features/events/standard-event/standard-infos';
 import { GuideTabs } from '../../features/guide/guide.schema';
 import { KNIGHT_SECTIONS } from '../../features/knight-development/knight-development.data';
 import { IconName } from '../app-icon/icons';
@@ -45,7 +46,9 @@ function buildIndex(): SearchEntry[] {
       group: 'Events',
       icon: event.icon ?? 'scroll',
       url: base,
-      keywords: event.facts?.map((f) => `${f.label} ${f.value}`).join(' '),
+      keywords: event.facts
+        ?.map((f) => `${f.label} ${f.value} ${f.detail ?? ''}`)
+        .join(' '),
       featured: true,
     });
     for (const tab of subTabs(tabs)) {
@@ -84,6 +87,7 @@ function buildIndex(): SearchEntry[] {
   }
 
   for (const entry of Object.values(GLOSSARY)) {
+    if (isHiddenEvent(entry.event)) continue;
     entries.push({
       title: entry.term,
       subtitle: entry.definition,

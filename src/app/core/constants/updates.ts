@@ -8,6 +8,6 @@ export interface SiteUpdate {
 
 export const LATEST_UPDATE: SiteUpdate = {
   id: 'event-guides-2026-12',
-  text: 'New: guides for 17 more events',
+  text: 'New: guides for 16 more events',
   route: '/events',
 };

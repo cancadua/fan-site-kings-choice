@@ -8,11 +8,11 @@ export const emperorsJourneyInfo: EventInfo = {
     title: "Emperor's Journey",
     subtitle: 'Season for the highest titles',
     icon: 'trophy',
-    tags: ['Cross-Server'],
     banner: eventArtwork(Event.EmperorsJourney),
     facts: eventFacts({
       duration: { Duke: 'Weekly', Emperor: '4 weeks' },
       type: 'Individual',
+      scope: ['Cross-Server'],
       key: [
         ['To move on', '9,000 a phase'],
         ['Journey Mode', '+10% points'],

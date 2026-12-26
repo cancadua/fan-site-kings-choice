@@ -394,7 +394,7 @@ and set `banner: eventArtwork(Event.X)` in the info.
 
 Key facts go through `eventFacts()`, which gives every event the same order: duration, type, energy (under its name in the game),
 then one or two facts that decide the event. Give the duration per title when the event is played for one,
-`{ Earl: '1–2 days', Duke: '2 days' }`; the titles become colored tags. Leave out what is not known instead of guessing.
+`{ Earl: '1–2 days', Duke: '2 days' }`; the titles become colored tags. `scope` lists the rounds (Server, Cross-Server) and shows under the type. Leave out what is not known instead of guessing.
 
 Writing rules (the build fails when a guide outgrows the limits in `defineGuide()`):
 
@@ -406,6 +406,9 @@ When there is little confirmed information, set `short: true` in the info and us
 sections, 2–4 tips). A short guide is a single page, listed separately on `/events` and hidden from the home page and
 search engines. Leave it out of the sitemap, and never fill the gaps with guesses. Remove the flag, switch to
 `defineGuide()` and add the sitemap entries once it is complete.
+
+To hide an event without deleting it, set `hidden: true` in the info and remove its URLs from the sitemap. It leaves every
+list, the search and search engines, and still opens from a direct link.
 
 An event can have an "EJ Score" tab, a calculator of Emperor's Journey points. Read the Journey Quest list in the game into
 `<event-id>/<event-id>.ej-score.json` (energy and points of every quest, energy sources a day, the event's words for energy), add it to

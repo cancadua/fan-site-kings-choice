@@ -27,5 +27,5 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
     },
   ],
   source:
-    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so point values are missing until we see them in the game. Length and energy are confirmed by an active player.",
+    'Rules, length and stamina are confirmed by an active player (December 2026). Point values are still missing.',
 });

@@ -15,6 +15,8 @@ export interface EventInfo {
    * the sitemap and search engines until it grows into a full guide.
    */
   short?: boolean;
+  /** Not listed, searchable or in search engines; the page still opens from a direct link. */
+  hidden?: boolean;
   /** Tabs after the usual ones, for events with a tool of their own. */
   extraTabs?: ContentTab[];
 }

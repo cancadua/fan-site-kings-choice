@@ -2,7 +2,10 @@ import { NavHubFact, NavHubTag } from '../../shared/nav-hub/nav-hub.schema';
 
 /** Who competes for the main ranking or reward. */
 export type EventType =
-  'Individual' | 'Alliance' | 'Faction' | 'Server' | 'Team of 3';
+  'Individual' | 'Alliance' | 'Faction' | 'Whole server' | 'Team of 3';
+
+/** Rounds an event has: on your own server, against other servers. */
+type Scope = 'Server' | 'Cross-Server';
 
 type Fact = [label: string, value: string];
 
@@ -33,6 +36,7 @@ interface EventFacts {
    */
   duration?: string | DurationPerTitle | TitledDuration[];
   type?: EventType;
+  scope?: Scope[];
   /** What limits how much you play, under its name in the game: `['Stamina', 'Max 40 · +1 / 6 min']`. */
   energy?: Fact;
   /**
@@ -74,11 +78,11 @@ function durationFact(
  * in this one. Leave out what we don't know; never guess it.
  */
 export function eventFacts(facts: EventFacts): NavHubFact[] {
-  const { duration, type, energy, key } = facts;
+  const { duration, type, scope, energy, key } = facts;
   const fact = ([label, value]: Fact): NavHubFact => ({ label, value });
   const all = [
     duration ? durationFact(duration) : undefined,
-    type && fact(['Type', type]),
+    type && { ...fact(['Type', type]), detail: scope?.join(' · ') },
     energy && fact(energy),
     ...key.map((entry) => entry && fact(entry)),
   ];

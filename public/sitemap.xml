@@ -105,14 +105,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kc-lords-tavern.com/events/knight-encounter/</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kc-lords-tavern.com/events/knight-encounter/smart-play/</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://kc-lords-tavern.com/events/pet-farm/</loc>
     <priority>0.8</priority>
   </url>

@@ -8,11 +8,12 @@ export const warForTheCrownInfo: EventInfo = {
     title: 'War for the Crown',
     subtitle: 'Troops and castle sieges',
     icon: 'flag',
-    tags: ['Cross-Server', 'Short guide'],
+    tags: ['Short guide'],
     banner: eventArtwork(Event.WarForTheCrown),
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '2 days' },
       type: 'Alliance',
+      scope: ['Cross-Server'],
       energy: ['Energy', 'Max 24 · +3 / 30 min'],
       key: [
         ['Score', 'Battle Merits'],

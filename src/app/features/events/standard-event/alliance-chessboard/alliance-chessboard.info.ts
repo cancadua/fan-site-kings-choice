@@ -8,11 +8,11 @@ export const allianceChessboardInfo: EventInfo = {
     title: 'Alliance Chessboard',
     subtitle: 'Alliance territory war',
     icon: 'grid',
-    tags: ['Cross-Server'],
     banner: eventArtwork(Event.AllianceChessboard),
     facts: eventFacts({
       duration: [['4 days · 1 + 3', 'Duke', 'Barons']],
       type: 'Alliance',
+      scope: ['Cross-Server'],
       energy: ['Moves', 'Max 2 · 3 a day'],
       key: [
         ['Alliances', '16, then 8, then 4'],

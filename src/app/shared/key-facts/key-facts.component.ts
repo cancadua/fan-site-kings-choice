@@ -30,6 +30,14 @@ import { NavHubFact } from '../nav-hub/nav-hub.schema';
               }
             </span>
           }
+          @if (fact.detail) {
+            <span class="key-fact__detail">
+              @for (part of parts(fact.detail); track $index) {
+                <span>{{ part }}</span
+                >{{ $last ? '' : ' ' }}
+              }
+            </span>
+          }
         </li>
       }
     </ul>
