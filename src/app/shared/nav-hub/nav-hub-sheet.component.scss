@@ -43,7 +43,7 @@
   inset: auto 0 0;
   width: 100%;
   max-width: 100%;
-  max-height: 82vh;
+  max-height: none;
   border: none;
   background: transparent;
   color: $text;
@@ -61,9 +61,21 @@
   border-top: 1px solid $line;
   border-radius: 18px 18px 0 0;
   background: $card;
+
+  // A fixed height keeps the search box in place while the list gets shorter.
+  // `--keyboard` is the part of the sheet the phone's keyboard covers.
+  &--filterable {
+    height: 82vh;
+    height: 88svh;
+    max-height: none;
+    padding-bottom: calc(
+      1rem + env(safe-area-inset-bottom) + var(--keyboard, 0px)
+    );
+  }
 }
 
 .sheet__handle {
+  flex: none;
   width: 44px;
   height: 4px;
   margin: 0.25rem auto 0.25rem;
@@ -72,6 +84,7 @@
 }
 
 .sheet__header {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -83,22 +96,18 @@
 }
 
 .sheet__close {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 50%;
-  background: none;
+  @include close-button;
+}
+
+.sheet__filter {
+  @include field;
+  flex: none;
+  margin-bottom: 0.5rem;
+}
+
+.sheet__empty {
+  padding: 1rem 0.6rem;
   color: $muted;
-  cursor: pointer;
-
-  app-icon {
-    width: 22px;
-    height: 22px;
-  }
-
-  @include focus-ring;
 }
 
 .sheet__list {

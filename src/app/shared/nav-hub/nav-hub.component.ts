@@ -13,6 +13,7 @@ import { KeyFactsComponent } from '../key-facts/key-facts.component';
 import { NavHubArticleHeaderComponent } from './nav-hub-article-header.component';
 import { NavHubSheetComponent } from './nav-hub-sheet.component';
 import { NavHubTocComponent } from './nav-hub-toc.component';
+import { filterNavItems } from './nav-hub-filter';
 import { NavHubItem } from './nav-hub.schema';
 
 @Component({
@@ -37,19 +38,15 @@ export class NavHubComponent<T extends string = string> {
   activeId = model.required<T>();
   /** URL of each item. The sidebar is made of real links, so crawlers can find every page. */
   itemHref = input.required<(id: T) => string>();
-  /** Shows a search box above the sidebar list (the phone sheet lists everything). */
+  /** Shows a search box above the sidebar list and in the phone sheet. */
   filterable = input(false);
   /** Shows each item's subtitle under its title in the sidebar and the phone sheet. */
   showItemSubtitles = input(false);
 
   protected readonly query = signal('');
-  protected readonly visibleItems = computed(() => {
-    const q = this.query().trim().toLowerCase();
-    if (!q) return this.items();
-    return this.items().filter((item) =>
-      `${item.title} ${item.subtitle ?? ''}`.toLowerCase().includes(q)
-    );
-  });
+  protected readonly visibleItems = computed(() =>
+    filterNavItems(this.items(), this.query())
+  );
 
   get activeItem(): NavHubItem<T> | undefined {
     return this.items().find((item) => item.id === this.activeId());

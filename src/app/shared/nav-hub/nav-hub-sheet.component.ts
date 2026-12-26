@@ -3,11 +3,14 @@ import {
   Component,
   ElementRef,
   afterNextRender,
+  computed,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { AppIconComponent } from '../app-icon/app-icon.component';
+import { filterNavItems } from './nav-hub-filter';
 import { NavHubItem } from './nav-hub.schema';
 
 /**
@@ -35,7 +38,7 @@ import { NavHubItem } from './nav-hub.schema';
       [attr.aria-label]="label()"
       closedby="any"
     >
-      <div class="sheet__panel">
+      <div class="sheet__panel" [class.sheet__panel--filterable]="filterable()">
         <div class="sheet__handle" aria-hidden="true"></div>
         <div class="sheet__header">
           <h2 class="sheet__title">{{ label() }}</h2>
@@ -48,8 +51,21 @@ import { NavHubItem } from './nav-hub.schema';
             <app-icon name="close" />
           </button>
         </div>
-        <ul class="sheet__list">
-          @for (item of items(); track item.id) {
+        @if (filterable()) {
+          <input
+            class="sheet__filter"
+            type="search"
+            placeholder="Search…"
+            aria-label="Search"
+            enterkeyhint="go"
+            autocomplete="off"
+            [value]="query()"
+            (input)="onQuery($event)"
+            (keydown.enter)="pickFirst($event)"
+          />
+        }
+        <ul class="sheet__list" #list>
+          @for (item of visibleItems(); track item.id) {
             <li>
               <button
                 type="button"
@@ -74,6 +90,8 @@ import { NavHubItem } from './nav-hub.schema';
                 }
               </button>
             </li>
+          } @empty {
+            <li class="sheet__empty">No matches</li>
           }
         </ul>
       </div>
@@ -87,10 +105,18 @@ export class NavHubSheetComponent<T extends string = string> {
   readonly activeId = input.required<T>();
   readonly label = input('Sections');
   readonly showSubtitles = input(false);
+  /** Shows a search box above the list. */
+  readonly filterable = input(false);
   readonly choose = output<T>();
 
   private readonly dialog =
     viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
+
+  protected readonly query = signal('');
+  protected readonly visibleItems = computed(() =>
+    filterNavItems(this.items(), this.query())
+  );
 
   constructor() {
     // A tap that lands on the <dialog> itself is a tap on the dimmed backdrop.
@@ -99,15 +125,38 @@ export class NavHubSheetComponent<T extends string = string> {
       dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
       });
+
+      // The keyboard covers the bottom of the page without resizing it, so the
+      // sheet makes room for the end of the list itself.
+      const viewport = window.visualViewport;
+      viewport?.addEventListener('resize', () => {
+        const covered = window.innerHeight - viewport.height * viewport.scale;
+        dialog.style.setProperty('--keyboard', `${Math.max(0, covered)}px`);
+      });
     });
   }
 
   protected open(): void {
+    this.query.set('');
     this.dialog().nativeElement.showModal();
   }
 
   protected close(): void {
     this.dialog().nativeElement.close();
+  }
+
+  protected onQuery(event: Event): void {
+    this.query.set((event.target as HTMLInputElement).value);
+    this.list().nativeElement.scrollTop = 0;
+  }
+
+  /** Enter opens the first match, once something is typed. */
+  protected pickFirst(event: Event): void {
+    // Focus goes back to the button that opened the sheet; the same key press
+    // must not click it again.
+    event.preventDefault();
+    const [first] = this.visibleItems();
+    if (first && this.query().trim()) this.pick(first.id);
   }
 
   protected pick(id: T): void {

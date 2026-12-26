@@ -127,6 +127,32 @@
   }
 }
 
+// Round icon button that closes a dialog; big enough for a thumb.
+@mixin close-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: $muted;
+  cursor: pointer;
+
+  app-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover {
+    color: $text;
+  }
+
+  @include focus-ring;
+}
+
 @mixin field {
   width: 100%;
   min-height: 48px;

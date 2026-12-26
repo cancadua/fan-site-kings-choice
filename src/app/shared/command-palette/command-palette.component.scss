@@ -61,6 +61,11 @@
   }
 }
 
+.palette__close {
+  @include close-button;
+  margin-right: -0.6rem;
+}
+
 kbd {
   display: inline-block;
   min-width: 1.6em;

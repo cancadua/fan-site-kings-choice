@@ -25,7 +25,14 @@
         (input)="onInput($event)"
         (keydown)="onKeydown($event)"
       />
-      <kbd class="palette__kbd">Esc</kbd>
+      <button
+        type="button"
+        class="palette__close"
+        aria-label="Close search"
+        (click)="open.set(false)"
+      >
+        <app-icon name="close" />
+      </button>
     </div>
 
     <ul
