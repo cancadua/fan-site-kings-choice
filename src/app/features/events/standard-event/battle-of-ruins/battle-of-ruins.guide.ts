@@ -58,6 +58,7 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       points: [
         'Some ruins, even of level 1, give a buff to the whole alliance. Tap a ruin to see it.',
         'Suppression works differently. From 18:00 the top 3 contributors of each alliance have it: when they attack a player with 3 times fewer soldiers, the fight takes 1 second instead of 3.',
+        'Players with the Transcendent Lord level have an extra buff in this event.',
       ],
       table: {
         label: 'Buffs from ruins',
@@ -108,18 +109,28 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       ],
     },
     {
-      heading: 'Go for the last guard',
-      text: 'Only the final hit counts, so let a rival wear the guards down and strike when few are left. All guards then return on your side, and a ruin taken shortly before 21:00 is very hard to win back.',
+      heading: 'Let others do the hard work',
+      points: [
+        'Only the final hit takes a ruin, so let a rival wear the guards down and strike when few are left. A flag helps you get there in time.',
+        'All guards then return on your side, and a ruin taken shortly before 21:00 is very hard to win back.',
+        'The winner of a fight also loses soldiers. When nobody can beat a big troop alone, send two players one right after the other.',
+      ],
     },
     {
-      heading: 'Attack a strong troop twice',
-      text: 'The winner of a fight also loses soldiers. When nobody can beat a big troop alone, send two players one right after the other. The second meets a smaller enemy.',
+      heading: 'Never leave a troop idle',
+      points: [
+        'Turn on Auto-attack when you reach a ruin and Auto-defense after you take it. Without them a troop can stand there for hours and do nothing.',
+        'Check both before you close the game.',
+        'Turn on march lines in alliance colors to see an attack before it arrives.',
+      ],
     },
     {
       heading: 'Do not waste extra soldiers',
       points: [
         'Items can fill the camp over its limit, but above the limit it stops recovering on its own. Refill your troop first, then use the items.',
         'Every camp upgrade gives soldiers to all members. Hand out Supplies Boxes together and finish the upgrade in the middle of a hard fight, not when all camps are full.',
+        'Everyone gets one deluxe key for the boxes from alliance rewards at the start, so remember to use it.',
+        'Prices players report: 40 gold for a flag, 100 gold for 400,000 soldiers. The Event Store also sells flags for event points, so look there first.',
       ],
     },
     {
@@ -143,12 +154,12 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       heading: 'Bring defenders home before 18:00',
       points: [
         'Until then nobody can attack your Alliance Base, so everyone can fight for ruins.',
+        'Hold the two ruins next to your base before the protection ends. An enemy who has them can go straight for the base.',
         'Later leave some troops at home. Losing the base takes away all your points, even if you held the temple.',
         'If the base has to fall, hold as long as you can: the alliance that falls later ranks higher.',
-        'Turn on march lines in alliance colors to see an attack before it arrives.',
       ],
     },
   ],
   source:
-    'Based on the rules shown in the game and confirmed by an active player (December 2026). Still missing: level 5 ruins, ruins on level 1 and 3 maps, and how many alliances move up on a map with 12.',
+    'Based on the rules shown in the game and confirmed by an active player (December 2026). Prices, the starting key and the advice on nearby ruins come from other players, the Transcendent Lord buff from the update notes. Still missing: level 5 ruins, ruins on level 1 and 3 maps, and how many alliances move up on a map with 12.',
 });
