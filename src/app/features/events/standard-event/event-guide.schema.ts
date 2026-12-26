@@ -86,7 +86,7 @@ interface GuideSize {
   tips: readonly [min: number, max: number];
 }
 
-const FULL: GuideSize = { rules: [2, 4], tips: [5, 8] };
+const FULL: GuideSize = { rules: [2, 5], tips: [5, 8] };
 const SHORT: GuideSize = { rules: [1, 2], tips: [2, 4] };
 
 const LIMITS = {

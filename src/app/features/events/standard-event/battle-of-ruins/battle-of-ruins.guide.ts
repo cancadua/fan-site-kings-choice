@@ -9,9 +9,19 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       points: [
         'Day 1 is for sign-ups. The alliances with the highest State Power get in.',
         'Days 2–4 are three rounds of fighting, each from 9:00 to 21:00. Rewards come on day 5.',
-        'Everyone starts on a level 1 map. After round 2, on maps with 6 alliances, the top 2 move up from level 1 and the rest stay. From level 2 the top 3 move up, places 4 and 5 stay and the last one drops.',
+        'Everyone starts on a level 1 map. Your place decides whether you move up, stay or drop before the next round.',
         'The event is played for a Duke title for one player and Viscount titles for a whole alliance.',
       ],
+      table: {
+        label: 'Places that move up, stay or drop on maps with 6 alliances',
+        columns: ['After', 'Up', 'Stay', 'Down'],
+        rows: [
+          ['Round 1, level 1', '1–4', '5–6', '–'],
+          ['Round 2, level 1', '1–2', '3–6', '–'],
+          ['Round 2, level 2', '1–3', '4–5', '6'],
+        ],
+      },
+      note: 'For maps with 6 alliances. When more than 15 servers play, a map has 12.',
     },
     {
       heading: 'Soldiers are your energy',
@@ -44,6 +54,23 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       note: 'Read on a level 2 map. The level 4 ruin is the Forgotten Temple in the middle, and it opens at 19:00.',
     },
     {
+      heading: 'Buffs',
+      points: [
+        'Some ruins, even of level 1, give a buff to the whole alliance. Tap a ruin to see it.',
+        'Suppression works differently. From 18:00 the top 3 contributors of each alliance have it: when they attack a player with 3 times fewer soldiers, the fight takes 1 second instead of 3.',
+      ],
+      table: {
+        label: 'Buffs from ruins',
+        columns: ['Buff', 'Effect'],
+        rows: [
+          ['Numerous Soldiers', '+20% troop size'],
+          ['High Morale', '+15% camp recovery'],
+          ['Impregnable Defense', '+200 guards in ruins you take'],
+          ['Swift Movement', '−20% march time'],
+        ],
+      },
+    },
+    {
       heading: 'What decides your place',
       points: [
         'At 21:00 alliances on one map are ranked by occupation points. Battle Merits break a tie. The place gives ranking points from the table below.',
@@ -67,7 +94,11 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
   tips: [
     {
       heading: 'Moving up beats winning',
-      text: 'Last place on a level 3 map gives 2,000 points, first place on level 2 only 1,800. In round 2 third place on level 2 is enough to move up, so protect it instead of risking everything for first.',
+      points: [
+        'Last place on a level 3 map gives 2,000 points, first place on level 2 only 1,800. A safe place that moves you up is worth more than a risky fight for first.',
+        'Round 1 is the easiest way up, because 4 of 6 alliances go. A day later only 2 of 6 leave level 1.',
+        'We saw fourth place move up with zero points, ahead of two others with zero. Without a base, the one who lost it later ranks higher.',
+      ],
     },
     {
       heading: 'Save your strength for the evening',
@@ -85,17 +116,25 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       text: 'The winner of a fight also loses soldiers. When nobody can beat a big troop alone, send two players one right after the other. The second meets a smaller enemy.',
     },
     {
-      heading: 'Keep soldier items for an empty camp',
-      text: 'Items can fill the camp over its limit, but above the limit it stops recovering on its own. Refill your troop first, then use the items.',
+      heading: 'Do not waste extra soldiers',
+      points: [
+        'Items can fill the camp over its limit, but above the limit it stops recovering on its own. Refill your troop first, then use the items.',
+        'Every camp upgrade gives soldiers to all members. Hand out Supplies Boxes together and finish the upgrade in the middle of a hard fight, not when all camps are full.',
+      ],
     },
     {
-      heading: 'Time the camp upgrade',
-      text: 'Every camp upgrade gives soldiers to all members. Hand out Supplies Boxes together and finish the upgrade in the middle of a hard fight, not when all camps are full.',
+      heading: 'Take the ruins with buffs first',
+      points: [
+        'A small ruin with a buff can help more than its points show. Look for them at the start of the day.',
+        'Impregnable Defense adds guards when you take a ruin, so get it before the others. A level 1 ruin then has 320 guards instead of 120.',
+        'In the evening let the players with Suppression clear enemy troops, while the rest fight the guards.',
+      ],
     },
     {
       heading: 'Count the minutes before 21:00',
       points: [
-        'One fight takes 3 seconds and every guard is a separate fight. A single troop needs at least 6 minutes for a level 1 ruin and 25 for the temple.',
+        'One fight takes 3 seconds and every guard is a separate fight. Alone you need at least 6 minutes for a level 1 ruin and 25 for the temple.',
+        'Several players can fight at once. Ten of them can clear the temple in about 3 minutes, so go as a group.',
         'The longest march we saw took almost 7 minutes, and no troop can leave for a ruin in the last minute.',
         'An Acceleration Flag halves the time that is left. On that march the first saves over 3 minutes, the fourth less than half a minute. Under 10 seconds flags do not work.',
       ],
@@ -111,5 +150,5 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
     },
   ],
   source:
-    'Based on the rules shown in the game and confirmed by an active player (December 2026). Still missing: level 5 ruins, ruins on level 1 and 3 maps, and how many alliances move up after round 1 or on a map with 12.',
+    'Based on the rules shown in the game and confirmed by an active player (December 2026). Still missing: level 5 ruins, ruins on level 1 and 3 maps, and how many alliances move up on a map with 12.',
 });

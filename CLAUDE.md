@@ -381,7 +381,7 @@ export class MyFeatureComponent {
 Most events use the shared template in `features/events/standard-event/`. An event is two files:
 
 - `<event-id>/<event-id>.info.ts`: title, icon, key facts, artwork and SEO texts
-- `<event-id>/<event-id>.guide.ts`: a short intro, 2–4 rule sections and 5–8 tips, wrapped in `defineGuide()`
+- `<event-id>/<event-id>.guide.ts`: a short intro, 2–5 rule sections and 5–8 tips, wrapped in `defineGuide()`
 
 Then:
 
