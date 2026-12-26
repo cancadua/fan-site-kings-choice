@@ -168,6 +168,18 @@ export const GLOSSARY = {
       "A one-way switch in Emperor's Journey: 10% more Journey Points, but the event you are playing stops giving its own points.",
     event: Event.EmperorsJourney,
   },
+  'occupation-points': {
+    term: 'Occupation points',
+    definition:
+      'What an alliance gets for the ruins it holds in Battle of Ruins. They set the place on the map each day and drop to zero when the Alliance Base falls.',
+    event: Event.BattleOfRuins,
+  },
+  'battle-merits': {
+    term: 'Battle Merits',
+    definition:
+      'Earned in Battle of Ruins from ruins you hold and from soldiers lost in fights, on both sides. They break ties in the rankings.',
+    event: Event.BattleOfRuins,
+  },
 } as const satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

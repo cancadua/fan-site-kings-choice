@@ -400,6 +400,7 @@ Writing rules (the build fails when a guide outgrows the limits in `defineGuide(
 
 - Write in our own words and keep it simple; never copy the in-game description
 - Rules hold only what a player needs to plan with; tips are for advanced players and not obvious from the game
+- Numbers to compare go in a `table` of a rule section (label, columns, rows)
 - Say in `source` where the numbers come from, and set `reviewed` only after checking them in the game
 
 When there is little confirmed information, set `short: true` in the info and use `defineShortGuide()` (1–2 rule

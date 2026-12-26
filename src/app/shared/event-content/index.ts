@@ -6,6 +6,7 @@ import {
 import { ContentTextComponent } from './content-text.component';
 import { ContentNoteComponent } from './content-note.component';
 import { ContentListComponent } from './content-list.component';
+import { ContentTableComponent } from './content-table.component';
 import { ContentTermComponent } from './content-term.component';
 import { RichTextComponent } from './rich-text.component';
 
@@ -17,6 +18,10 @@ export {
 export { ContentTextComponent } from './content-text.component';
 export { ContentNoteComponent } from './content-note.component';
 export { ContentListComponent } from './content-list.component';
+export {
+  type ContentTable,
+  ContentTableComponent,
+} from './content-table.component';
 export { ContentTermComponent } from './content-term.component';
 export { RichTextComponent } from './rich-text.component';
 
@@ -28,6 +33,7 @@ export const EVENT_CONTENT = [
   ContentTextComponent,
   ContentNoteComponent,
   ContentListComponent,
+  ContentTableComponent,
   ContentTermComponent,
   RichTextComponent,
 ] as const;

@@ -18,6 +18,9 @@
         @if (rule.points; as points) {
           <app-content-list [items]="points" />
         }
+        @if (rule.table; as table) {
+          <app-content-table [table]="table" />
+        }
         @if (rule.note; as note) {
           <app-content-note><app-rich-text [text]="note" /></app-content-note>
         }

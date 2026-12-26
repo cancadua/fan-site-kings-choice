@@ -1,5 +1,6 @@
 import { Event } from '../../../core/enums/events';
 import { ContentTab } from '../../../shared/app-tabs/app-tabs.schema';
+import { ContentTable } from '../../../shared/event-content';
 import {
   NavHubBanner,
   NavHubItem,
@@ -45,6 +46,8 @@ export interface GuideBlock {
   heading: string;
   text?: string;
   points?: string[];
+  /** Numbers to compare, shown under the points. Rules only. */
+  table?: ContentTable;
   note?: string;
 }
 
@@ -126,6 +129,8 @@ function checkGuide(
   for (const block of [...guide.rules, ...guide.tips]) {
     const points = block.points ?? [];
     if (!block.text && !points.length) fail(`"${block.heading}" is empty`);
+    if (block.table?.rows.some((r) => r.length !== block.table?.columns.length))
+      fail(`the table in "${block.heading}" has rows of different length`);
     if (points.length > LIMITS.points)
       fail(`"${block.heading}" has over ${LIMITS.points} points`);
     for (const text of [block.text ?? '', block.note ?? '', ...points])
