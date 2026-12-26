@@ -45,3 +45,34 @@
     display: inline-block;
   }
 }
+
+.key-fact__value--tagged {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.tag {
+  // Same width for every title, so the days line up.
+  min-width: 3.2rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.tag--blue {
+  color: $tier-earl;
+}
+
+.tag--purple {
+  color: $tier-duke;
+}
+
+.tag--gold {
+  color: $tier-king;
+}

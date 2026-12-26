@@ -10,12 +10,21 @@ import { NavHubFact } from '../nav-hub/nav-hub.schema';
       @for (fact of facts(); track fact.label) {
         <li class="key-fact">
           <span class="key-fact__label">{{ fact.label }}</span>
-          <span class="key-fact__value">
-            @for (part of parts(fact.value); track $index) {
-              <span>{{ part }}</span
-              >{{ $last ? '' : ' ' }}
-            }
-          </span>
+          @for (entry of fact.tagged; track entry.tag.label) {
+            <span class="key-fact__value key-fact__value--tagged">
+              <span class="tag" [class]="'tag--' + entry.tag.tone">{{
+                entry.tag.label
+              }}</span>
+              {{ entry.value }}
+            </span>
+          } @empty {
+            <span class="key-fact__value">
+              @for (part of parts(fact.value); track $index) {
+                <span>{{ part }}</span
+                >{{ $last ? '' : ' ' }}
+              }
+            </span>
+          }
         </li>
       }
     </ul>

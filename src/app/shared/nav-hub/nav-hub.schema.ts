@@ -4,6 +4,19 @@ import { IconName } from '../app-icon/icons';
 export interface NavHubFact {
   label: string;
   value: string;
+  /** Shown instead of `value` when the value differs per tag; `value` stays the plain text version. */
+  tagged?: NavHubTaggedValue[];
+}
+
+/** A colored tag, e.g. the title an event is played for. */
+export interface NavHubTag {
+  label: string;
+  tone: 'blue' | 'purple' | 'gold';
+}
+
+export interface NavHubTaggedValue {
+  tag: NavHubTag;
+  value: string;
 }
 
 /** Artwork shown behind the article title. Width/height reserve its space. */
