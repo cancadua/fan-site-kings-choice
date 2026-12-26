@@ -14,12 +14,12 @@ export const battleOfRuinsInfo: EventInfo = {
       type: 'Alliance',
       scope: ['Cross-Server'],
       energy: ['Soldiers', 'Refill by lord level'],
-      key: [['Map', '6 or 12 alliances']],
+      key: [['What counts', 'Ruins held at 21:00']],
     }),
   },
   seo: {
     title: 'Battle of Ruins Event Guide',
     description:
-      "King's Choice Battle of Ruins guide: how soldiers and camps work, how to take ruins from stronger alliances and reach the top map.",
+      "King's Choice Battle of Ruins guide: points and guards of every ruin, what to save for the evening and how to reach the top map.",
   },
 };

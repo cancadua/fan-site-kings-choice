@@ -2,7 +2,7 @@ import { defineGuide } from '../event-guide.schema';
 
 export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
   intro:
-    'Alliances take ruins on a shared map and hold them for points. Soldiers are your energy and your strength at once: in every fight the bigger troop wins.',
+    'Alliances fight for ruins on a shared map, and only the ruins you hold at 21:00 count. Soldiers are your energy and your strength at once: the bigger troop wins.',
   rules: [
     {
       heading: 'Three rounds, three map levels',
@@ -29,15 +29,25 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
         'The side with fewer soldiers loses its whole troop and goes back to base. The winner loses only a part.',
         'Beat all guards to take a ruin. It goes to the alliance that beats the last one, and then the guards return.',
         'Enemy troops inside a ruin must be beaten before you can hit the guards.',
-        'Ruins you hold give [[occupation-points|occupation points]] and, from time to time, [[battle-merits|Battle Merits]]. Higher levels give more of both.',
+        'Ruins you hold at 21:00 give [[occupation-points|occupation points]]. Every 5 minutes they also pay [[battle-merits|Battle Merits]].',
       ],
-      note: 'The level 4 Forgotten Temple in the middle of the map opens at 19:00. It has 500 guards and is worth 2,400 occupation points and 213.3K Battle Merits every 5 minutes.',
+      table: {
+        label: 'What a ruin gives, by its level',
+        columns: ['Ruin', 'Guards', 'Points', 'Merits / 5 min'],
+        rows: [
+          ['Level 1', '120', '300', '14.2K'],
+          ['Level 2', '200', '600', '28.4K'],
+          ['Level 3', '350', '1,200', '56.9K'],
+          ['Level 4', '500', '2,400', '213.3K'],
+        ],
+      },
+      note: 'Read on a level 2 map. The level 4 ruin is the Forgotten Temple in the middle, and it opens at 19:00.',
     },
     {
       heading: 'What decides your place',
       points: [
-        'Each day alliances on one map are ranked by occupation points. Battle Merits break a tie. The place gives ranking points from the table below.',
-        'If your Alliance Base falls, you are out for the day and your points drop to zero. You can still play the next round.',
+        'At 21:00 alliances on one map are ranked by occupation points. Battle Merits break a tie. The place gives ranking points from the table below.',
+        'From 18:00 Alliance Bases can be attacked. If yours falls, you are out for the day and your points drop to zero. You can still play the next round.',
         'At the end there are three rankings, one for each map level. The map you play in the third round decides which one you are in.',
         'Inside that ranking, your ranking points from all three rounds count.',
       ],
@@ -60,12 +70,15 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       text: 'Last place on a level 3 map gives 2,000 points, first place on level 2 only 1,800. In round 2 third place on level 2 is enough to move up, so protect it instead of risking everything for first.',
     },
     {
-      heading: 'Save soldiers for the temple',
-      text: 'The Forgotten Temple opens two hours before the round ends, and its 2,400 points can turn the whole ranking around. Refill before 19:00 and have your troops waiting next to it.',
+      heading: 'Save your strength for the evening',
+      points: [
+        'A ruin taken in the morning and lost in the evening gives no points, only Battle Merits. Keep soldier items and flags for the last hours.',
+        'The temple opens at 19:00 and is worth as much as two level 3 ruins or eight level 1 ruins. Refill earlier and wait next to it.',
+      ],
     },
     {
       heading: 'Go for the last guard',
-      text: 'The work of others does not count, only the final hit. Let a rival wear the guards down and strike when few are left. Bring enough soldiers to beat the troops inside first.',
+      text: 'Only the final hit counts, so let a rival wear the guards down and strike when few are left. All guards then return on your side, and a ruin taken shortly before 21:00 is very hard to win back.',
     },
     {
       heading: 'Attack a strong troop twice',
@@ -80,19 +93,23 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       text: 'Every camp upgrade gives soldiers to all members. Hand out Supplies Boxes together and finish the upgrade in the middle of a hard fight, not when all camps are full.',
     },
     {
-      heading: 'Use flags at the start of a march',
-      text: 'An Acceleration Flag halves the time that is left. On a 48-second march the first saves 24 seconds, the second 12, the third 6. Under 10 seconds flags do not work.',
+      heading: 'Count the minutes before 21:00',
+      points: [
+        'One fight takes 3 seconds and every guard is a separate fight. A single troop needs at least 6 minutes for a level 1 ruin and 25 for the temple.',
+        'The longest march we saw took almost 7 minutes, and no troop can leave for a ruin in the last minute.',
+        'An Acceleration Flag halves the time that is left. On that march the first saves over 3 minutes, the fourth less than half a minute. Under 10 seconds flags do not work.',
+      ],
     },
     {
-      heading: 'Guard the base until the end',
+      heading: 'Bring defenders home before 18:00',
       points: [
-        'The base is protected for part of the day. Attack with everyone until the timer on the map runs out, then leave some troops at home.',
-        'If it has to fall, hold as long as you can: the alliance that falls later ranks higher.',
+        'Until then nobody can attack your Alliance Base, so everyone can fight for ruins.',
+        'Later leave some troops at home. Losing the base takes away all your points, even if you held the temple.',
+        'If the base has to fall, hold as long as you can: the alliance that falls later ranks higher.',
         'Turn on march lines in alliance colors to see an attack before it arrives.',
-        'No troop can leave for a ruin in the last minute, so send the final marches earlier.',
       ],
     },
   ],
   source:
-    'Based on the rules shown in the game and confirmed by an active player (December 2026). Still missing: points for the other ruin levels and how many alliances move up after round 1 or on a map with 12.',
+    'Based on the rules shown in the game and confirmed by an active player (December 2026). Still missing: level 5 ruins, ruins on level 1 and 3 maps, and how many alliances move up after round 1 or on a map with 12.',
 });
