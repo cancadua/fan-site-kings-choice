@@ -11,7 +11,7 @@ export const scarletBeautyInfo: EventInfo = {
     tags: ['Server', 'Cross-Server'],
     banner: eventArtwork(Event.ScarletBeauty),
     facts: eventFacts({
-      duration: { Earl: '1–2', Duke: '2', King: '2' },
+      duration: { Earl: '1–2 days', Duke: '2 days', King: '2 days' },
       type: 'Alliance',
       energy: ['Exploration', 'Max 40 · +1 / 6 min'],
       key: [

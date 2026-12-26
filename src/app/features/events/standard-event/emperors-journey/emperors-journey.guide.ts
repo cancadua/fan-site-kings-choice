@@ -7,7 +7,8 @@ export const emperorsJourneyGuide = defineGuide("Emperor's Journey", {
     {
       heading: 'How the season works',
       points: [
-        'There are 4 phases of one week each, every phase with its own rewards.',
+        'There are 4 phases of one week each, every phase with its own rewards and a Duke title.',
+        'The Emperor title is for the whole season.',
         'The events inside a phase are not fixed, they change between seasons.',
       ],
     },

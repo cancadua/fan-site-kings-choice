@@ -10,7 +10,7 @@ export const snowMountainExplorationInfo: EventInfo = {
     icon: 'mountain',
     banner: eventArtwork(Event.SnowMountainExploration),
     facts: eventFacts({
-      duration: { Duke: '3', King: '3' },
+      duration: { Duke: '3 days', King: '3 days' },
       type: 'Faction',
       energy: ['Stamina', 'Max 40 · +5 / 30 min'],
       key: [

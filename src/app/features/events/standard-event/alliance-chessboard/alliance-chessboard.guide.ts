@@ -10,6 +10,7 @@ export const allianceChessboardGuide = defineGuide('Alliance Chessboard', {
         'Day 1 is for sign-ups. Every player signs up alone, and the 16 best alliances of the two servers get in.',
         'After the first day of fighting, the 8 alliances with the most points stay. After the next one, 4 play the last day.',
         'Fights run from morning to evening and go on the next day.',
+        'The event is played for a Duke title and for Baron titles for a whole alliance.',
       ],
     },
     {

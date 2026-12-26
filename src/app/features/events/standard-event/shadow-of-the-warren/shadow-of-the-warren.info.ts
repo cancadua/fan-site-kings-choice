@@ -11,7 +11,7 @@ export const shadowOfTheWarrenInfo: EventInfo = {
     tags: ['Short guide'],
     banner: eventArtwork(Event.ShadowOfTheWarren),
     facts: eventFacts({
-      duration: { Earl: '1–2', Duke: '2', King: '2' },
+      duration: { Earl: '1–2 days', Duke: '2 days', King: '2 days' },
       type: 'Alliance',
       energy: ['Stamina', 'Max 80 · +10 / 30 min'],
       key: [['Two parts', 'Village, then warrens']],

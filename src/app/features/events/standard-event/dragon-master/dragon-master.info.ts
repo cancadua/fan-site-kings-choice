@@ -11,7 +11,7 @@ export const dragonMasterInfo: EventInfo = {
     tags: ['Short guide'],
     banner: eventArtwork(Event.DragonMaster),
     facts: eventFacts({
-      duration: 'Usually 2 days',
+      duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Individual',
       energy: ['Energy', '290 free a day'],
       key: [['Double stamina', 'From stage 5']],

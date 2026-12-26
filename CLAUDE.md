@@ -394,7 +394,7 @@ and set `banner: eventArtwork(Event.X)` in the info.
 
 Key facts go through `eventFacts()`, which gives every event the same order: duration, type, energy (under its name in the game),
 then one or two facts that decide the event. Give the duration per title when the event is played for one,
-`{ Earl: '1–2', Duke: '2' }`; the titles become colored tags. Leave out what is not known instead of guessing.
+`{ Earl: '1–2 days', Duke: '2 days' }`; the titles become colored tags. Leave out what is not known instead of guessing.
 
 Writing rules (the build fails when a guide outgrows the limits in `defineGuide()`):
 

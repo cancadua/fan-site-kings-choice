@@ -10,7 +10,7 @@ export const dragonIslandTreasureHuntInfo: EventInfo = {
     icon: 'ship',
     banner: eventArtwork(Event.DragonIslandTreasureHunt),
     facts: eventFacts({
-      duration: { Earl: '1–2', Duke: '1–2' },
+      duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Individual',
       energy: ['Stamina', 'Max 32 · +4 / 30 min'],
       key: [['Score', 'Crystals brought home']],

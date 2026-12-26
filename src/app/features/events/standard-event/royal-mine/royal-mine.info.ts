@@ -11,7 +11,7 @@ export const royalMineInfo: EventInfo = {
     tags: ['Server', 'Cross-Server', 'Short guide'],
     banner: eventArtwork(Event.RoyalMine),
     facts: eventFacts({
-      duration: { Duke: '1–2' },
+      duration: { Duke: '1–2 days' },
       type: 'Individual',
       energy: ['Energy', 'Max 40 · +1 / 6 min'],
       key: [

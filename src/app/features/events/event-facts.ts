@@ -11,16 +11,29 @@ const TITLE_TONES = {
   Earl: 'blue',
   Duke: 'purple',
   King: 'gold',
+  Emperor: 'red',
+  // Plural: the whole alliance gets them.
+  Barons: 'brown',
+  Viscounts: 'green',
 } satisfies Record<string, NavHubTag['tone']>;
 type Title = keyof typeof TITLE_TONES;
-type DaysPerTitle = Partial<Record<Title, string>>;
+type DurationPerTitle = Partial<Record<Title, string>>;
+interface SharedDuration {
+  days: string;
+  titles: Title[];
+}
 
 /** Four tiles fill two rows on a phone. */
 const MAX_FACTS = 4;
 
 interface EventFacts {
-  /** How long the event runs, "3 days", or the days it takes for every title it is played for: `{ Earl: '1–2', Duke: '2' }`. */
-  duration?: string | DaysPerTitle;
+  /**
+   * How long the event runs and the titles it is played for:
+   * - `'3 days'` without titles,
+   * - `{ Earl: '1–2 days', Duke: '2 days' }` when every title has its own length,
+   * - `{ days: '4 days', titles: ['Duke', 'Barons'] }` when one event gives them all.
+   */
+  duration?: string | DurationPerTitle | SharedDuration;
   type?: EventType;
   /** What limits how much you play, under its name in the game: `['Stamina', 'Max 40 · +1 / 6 min']`. */
   energy?: Fact;
@@ -31,16 +44,24 @@ interface EventFacts {
   key: [Fact, Fact?];
 }
 
-/** One line per title: [Earl] 1–2 days, [Duke] 2 days. */
-function durationPerTitle(days: DaysPerTitle): NavHubFact {
-  const tagged = (Object.keys(days) as Title[]).map((title) => ({
-    tag: { label: title, tone: TITLE_TONES[title] },
-    value: `${days[title]} days`,
-  }));
+const titleTag = (title: Title): NavHubTag => ({
+  label: title,
+  tone: TITLE_TONES[title],
+});
+
+function durationFact(
+  duration: NonNullable<EventFacts['duration']>
+): NavHubFact {
+  const label = 'Duration';
+  if (typeof duration === 'string') return { label, value: duration };
+  if ('titles' in duration) {
+    return { label, value: duration.days, tags: duration.titles.map(titleTag) };
+  }
+  const perTitle = Object.entries(duration) as [Title, string][];
   return {
-    label: 'Duration',
-    value: tagged.map(({ tag, value }) => `${tag.label} ${value}`).join(' · '),
-    tagged,
+    label,
+    value: perTitle.map((entry) => entry.join(' ')).join(' · '),
+    tagged: perTitle.map(([title, value]) => ({ tag: titleTag(title), value })),
   };
 }
 
@@ -52,9 +73,7 @@ export function eventFacts(facts: EventFacts): NavHubFact[] {
   const { duration, type, energy, key } = facts;
   const fact = ([label, value]: Fact): NavHubFact => ({ label, value });
   const all = [
-    typeof duration === 'string'
-      ? fact(['Duration', duration])
-      : duration && durationPerTitle(duration),
+    duration ? durationFact(duration) : undefined,
     type && fact(['Type', type]),
     energy && fact(energy),
     ...key.map((entry) => entry && fact(entry)),

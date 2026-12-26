@@ -25,6 +25,15 @@ import { NavHubFact } from '../nav-hub/nav-hub.schema';
               }
             </span>
           }
+          @if (fact.tags) {
+            <span class="key-fact__tags">
+              @for (tag of fact.tags; track tag.label) {
+                <span class="tag" [class]="'tag--' + tag.tone">{{
+                  tag.label
+                }}</span>
+              }
+            </span>
+          }
         </li>
       }
     </ul>

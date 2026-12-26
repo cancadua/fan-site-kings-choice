@@ -6,12 +6,14 @@ export interface NavHubFact {
   value: string;
   /** Shown instead of `value` when the value differs per tag; `value` stays the plain text version. */
   tagged?: NavHubTaggedValue[];
+  /** Tags under a value they all share. */
+  tags?: NavHubTag[];
 }
 
 /** A colored tag, e.g. the title an event is played for. */
 export interface NavHubTag {
   label: string;
-  tone: 'blue' | 'purple' | 'gold';
+  tone: 'blue' | 'purple' | 'gold' | 'red' | 'brown' | 'green';
 }
 
 export interface NavHubTaggedValue {

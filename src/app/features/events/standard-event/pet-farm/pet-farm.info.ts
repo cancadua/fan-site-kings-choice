@@ -10,7 +10,7 @@ export const petFarmInfo: EventInfo = {
     icon: 'paw',
     banner: eventArtwork(Event.PetFarm),
     facts: eventFacts({
-      duration: { Earl: '1–2', Duke: '1–2' },
+      duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Individual',
       energy: ['Energy', 'Max 12 · +2 / 30 min'],
       key: [

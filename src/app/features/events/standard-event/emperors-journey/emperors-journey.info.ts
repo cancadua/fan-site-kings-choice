@@ -11,7 +11,7 @@ export const emperorsJourneyInfo: EventInfo = {
     tags: ['Cross-Server'],
     banner: eventArtwork(Event.EmperorsJourney),
     facts: eventFacts({
-      duration: '4 weeks',
+      duration: { Duke: 'Weekly', Emperor: '4 weeks' },
       type: 'Individual',
       key: [
         ['To move on', '9,000 a phase'],
