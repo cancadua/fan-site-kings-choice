@@ -171,7 +171,7 @@ export const GLOSSARY = {
   'occupation-points': {
     term: 'Occupation points',
     definition:
-      'What an alliance gets in Battle of Ruins for the ruins it holds at 21:00. They set the place on the map that day and drop to zero when the Alliance Base falls.',
+      'What an alliance gets in Battle of Ruins for the ruins it holds when the round ends. They set the place on the map that day and drop to zero when the Alliance Base falls.',
     event: Event.BattleOfRuins,
   },
   'battle-merits': {

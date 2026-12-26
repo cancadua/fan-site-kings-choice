@@ -2,13 +2,13 @@ import { defineGuide } from '../event-guide.schema';
 
 export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
   intro:
-    'Alliances fight for ruins on a shared map, and only the ruins you hold at 21:00 count. Soldiers are your energy and your strength at once: the bigger troop wins.',
+    'Alliances fight for ruins on a shared map, and only the ruins you hold when the round ends count. Soldiers are your energy and your strength at once: the bigger troop wins.',
   rules: [
     {
       heading: 'Three rounds, three map levels',
       points: [
         'Day 1 is for sign-ups. The alliances with the highest State Power get in.',
-        'Days 2–4 are three rounds of fighting, each from 9:00 to 21:00. Rewards come on day 5.',
+        'Days 2–4 are three rounds of fighting, each 12 hours long. The Schedule in the game shows the start. Rewards come on day 5.',
         'Everyone starts on a level 1 map. Your place decides whether you move up, stay or drop before the next round.',
         'The event is played for a Duke title for one player and Viscount titles for a whole alliance.',
       ],
@@ -39,7 +39,7 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
         'The side with fewer soldiers loses its whole troop and goes back to base. The winner loses only a part.',
         'Beat all guards to take a ruin. It goes to the alliance that beats the last one, and then the guards return.',
         'Enemy troops inside a ruin must be beaten before you can hit the guards.',
-        'Ruins you hold at 21:00 give [[occupation-points|occupation points]]. Every 5 minutes they also pay [[battle-merits|Battle Merits]].',
+        'Ruins you hold at the end of the round give [[occupation-points|occupation points]]. Every 5 minutes they also pay [[battle-merits|Battle Merits]].',
       ],
       table: {
         label: 'What a ruin gives, by its level',
@@ -51,13 +51,13 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
           ['Level 4', '500', '2,400', '213.3K'],
         ],
       },
-      note: 'Read on a level 2 map. The level 4 ruin is the Forgotten Temple in the middle, and it opens at 19:00.',
+      note: 'Read on a level 2 map. The level 4 ruin is the Forgotten Temple in the middle, and it opens 2 hours before the end of the round.',
     },
     {
       heading: 'Buffs',
       points: [
         'Some ruins, even of level 1, give a buff to the whole alliance. Tap a ruin to see it.',
-        'Suppression works differently. From 18:00 the top 3 contributors of each alliance have it: when they attack a player with 3 times fewer soldiers, the fight takes 1 second instead of 3.',
+        'Suppression works differently. In the last 3 hours of a round the top 3 contributors of each alliance have it: when they attack a player with 3 times fewer soldiers, the fight takes 1 second instead of 3.',
         'Players with the Transcendent Lord level have an extra buff in this event.',
       ],
       table: {
@@ -74,8 +74,8 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
     {
       heading: 'What decides your place',
       points: [
-        'At 21:00 alliances on one map are ranked by occupation points. Battle Merits break a tie. The place gives ranking points from the table below.',
-        'From 18:00 Alliance Bases can be attacked. If yours falls, you are out for the day and your points drop to zero. You can still play the next round.',
+        'When the round ends, alliances on one map are ranked by occupation points. Battle Merits break a tie. The place gives ranking points from the table below.',
+        'In the last 3 hours of a round Alliance Bases can be attacked. If yours falls, you are out for the day and your points drop to zero. You can still play the next round.',
         'At the end there are three rankings, one for each map level. The map you play in the third round decides which one you are in.',
         'Inside that ranking, your ranking points from all three rounds count.',
       ],
@@ -102,17 +102,17 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       ],
     },
     {
-      heading: 'Save your strength for the evening',
+      heading: 'Save your strength for the last 3 hours',
       points: [
-        'A ruin taken in the morning and lost in the evening gives no points, only Battle Merits. Keep soldier items and flags for the last hours.',
-        'The temple opens at 19:00 and is worth as much as two level 3 ruins or eight level 1 ruins. Refill earlier and wait next to it.',
+        'A ruin you take early and lose before the end gives no points, only Battle Merits. Keep soldier items and flags for the last hours.',
+        'The temple opens 2 hours before the end and is worth as much as two level 3 ruins or eight level 1 ruins. Refill earlier and wait next to it.',
       ],
     },
     {
       heading: 'Let others do the hard work',
       points: [
         'Only the final hit takes a ruin, so let a rival wear the guards down and strike when few are left. A flag helps you get there in time.',
-        'All guards then return on your side, and a ruin taken shortly before 21:00 is very hard to win back.',
+        'All guards then return on your side, and a ruin taken shortly before the end is very hard to win back.',
         'The winner of a fight also loses soldiers. When nobody can beat a big troop alone, send two players one right after the other.',
       ],
     },
@@ -138,11 +138,11 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       points: [
         'A small ruin with a buff can help more than its points show. Look for them at the start of the day.',
         'Impregnable Defense adds guards when you take a ruin, so get it before the others. A level 1 ruin then has 320 guards instead of 120.',
-        'In the evening let the players with Suppression clear enemy troops, while the rest fight the guards.',
+        'In the last 3 hours let the players with Suppression clear enemy troops, while the rest fight the guards.',
       ],
     },
     {
-      heading: 'Count the minutes before 21:00',
+      heading: 'Count the last minutes',
       points: [
         'One fight takes 3 seconds and every guard is a separate fight. Alone you need at least 6 minutes for a level 1 ruin and 25 for the temple.',
         'Several players can fight at once. Ten of them can clear the temple in about 3 minutes, so go as a group.',
@@ -151,9 +151,9 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       ],
     },
     {
-      heading: 'Bring defenders home before 18:00',
+      heading: 'Bring defenders home in time',
       points: [
-        'Until then nobody can attack your Alliance Base, so everyone can fight for ruins.',
+        'Your Alliance Base is protected until 3 hours before the end of the round, so until then everyone can fight for ruins. The map shows a timer.',
         'Hold the two ruins next to your base before the protection ends. An enemy who has them can go straight for the base.',
         'Later leave some troops at home. Losing the base takes away all your points, even if you held the temple.',
         'If the base has to fall, hold as long as you can: the alliance that falls later ranks higher.',
