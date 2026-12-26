@@ -11,7 +11,7 @@ export const warOfTheLionsInfo: EventInfo = {
     tags: ['Cross-Server'],
     banner: eventArtwork(Event.WarOfTheLions),
     facts: eventFacts({
-      duration: { Earl: 'Day 1', Duke: 'Days 2–4' },
+      duration: { Earl: 'Day 1', Duke: 'Days 2–4', King: 'Days 2–4' },
       type: 'Server',
       energy: ['War Bugles', 'Max 20 · +1 / 12 min'],
       key: [
