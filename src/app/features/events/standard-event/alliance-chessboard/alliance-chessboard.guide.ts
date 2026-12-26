@@ -9,7 +9,7 @@ export const allianceChessboardGuide = defineGuide('Alliance Chessboard', {
       points: [
         'Day 1 is for sign-ups. Every player signs up alone, and the 16 best alliances of the two servers get in.',
         'After the first day of fighting, the 8 alliances with the most points stay. After the next one, 4 play the last day.',
-        'Fights run from morning to evening and go on the next day.',
+        'Fights last only part of each day, and the map stays as it is until the next one.',
         'The event is played for a Duke title for one player and Baron titles for a whole alliance.',
       ],
     },
@@ -53,7 +53,7 @@ export const allianceChessboardGuide = defineGuide('Alliance Chessboard', {
     },
     {
       heading: 'Capture early, hold long',
-      text: 'One hour of holding means 4 payouts. A village kept since morning can bring more than a better place taken for a moment in the evening.',
+      text: 'One hour of holding means 4 payouts. A village kept since the start of the day can bring more than a better place taken for a moment near the end.',
     },
     {
       heading: 'Take the ruins, or deny them',

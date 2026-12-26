@@ -59,7 +59,7 @@ export const warOfTheLionsGuide = defineGuide('War of the Lions', {
       points: [
         'Agree on a truce and shared targets with another server on day 1.',
         'Name a deputy for the [[vanguard|Vanguard]]: if no horn is placed in time, the game hands the role to someone else.',
-        'Use Auto Mark for the horn overnight.',
+        'Use Auto Mark for the horn while you are offline.',
       ],
     },
     {
