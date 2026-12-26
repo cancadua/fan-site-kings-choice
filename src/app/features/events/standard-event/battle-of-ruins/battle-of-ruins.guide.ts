@@ -9,7 +9,7 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
       points: [
         'Day 1 is for sign-ups. The alliances with the highest State Power get in.',
         'Days 2–4 are three rounds of fighting, each from 9:00 to 21:00. Rewards come on day 5.',
-        'Everyone starts on a level 1 map. On a level 2 map with 6 alliances, the top 3 move up, places 4 and 5 stay and the last one drops.',
+        'Everyone starts on a level 1 map. After round 2, on maps with 6 alliances, the top 2 move up from level 1 and the rest stay. From level 2 the top 3 move up, places 4 and 5 stay and the last one drops.',
         'The event is played for a Duke title for one player and Viscount titles for a whole alliance.',
       ],
     },
@@ -57,7 +57,7 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
   tips: [
     {
       heading: 'Moving up beats winning',
-      text: 'Last place on a level 3 map gives 2,000 points, first place on level 2 only 1,800. On level 2 third place is enough to move up, so protect it instead of risking everything for first.',
+      text: 'Last place on a level 3 map gives 2,000 points, first place on level 2 only 1,800. In round 2 third place on level 2 is enough to move up, so protect it instead of risking everything for first.',
     },
     {
       heading: 'Save soldiers for the temple',
@@ -94,5 +94,5 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
     },
   ],
   source:
-    'Based on the rules shown in the game and confirmed by an active player (December 2026). Still missing: points for the other ruin levels and how many alliances move up from level 1 or on a map with 12.',
+    'Based on the rules shown in the game and confirmed by an active player (December 2026). Still missing: points for the other ruin levels and how many alliances move up after round 1 or on a map with 12.',
 });
