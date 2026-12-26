@@ -7,7 +7,7 @@ export const battleOfRuinsGuide = defineShortGuide('Battle of Ruins', {
     {
       heading: 'Good to know',
       points: [
-        'The event is played for a Duke title and for Viscount titles for a whole alliance.',
+        'The event is played for a Duke title for one player and Viscount titles for a whole alliance.',
         'Two maps exist, for 6 and for 12 alliances.',
         'March lines can be shown in alliance colors.',
       ],

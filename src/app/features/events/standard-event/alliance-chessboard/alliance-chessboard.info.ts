@@ -11,7 +11,7 @@ export const allianceChessboardInfo: EventInfo = {
     tags: ['Cross-Server'],
     banner: eventArtwork(Event.AllianceChessboard),
     facts: eventFacts({
-      duration: { days: '4 days · 1 + 3', titles: ['Duke', 'Barons'] },
+      duration: [['4 days · 1 + 3', 'Duke', 'Barons']],
       type: 'Alliance',
       energy: ['Moves', 'Max 2 · 3 a day'],
       key: [

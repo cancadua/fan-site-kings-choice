@@ -54,12 +54,18 @@
   white-space: nowrap;
 }
 
-.key-fact__tags {
-  display: flex;
+// Several titles for one value: the value goes above them.
+.key-fact__value--stacked {
   flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-top: 0.35rem;
-  font-weight: 700;
+
+  .key-fact__shared {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  + & {
+    margin-top: 0.65rem;
+  }
 }
 
 .tag {

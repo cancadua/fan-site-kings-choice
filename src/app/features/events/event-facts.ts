@@ -15,13 +15,11 @@ const TITLE_TONES = {
   // Plural: the whole alliance gets them.
   Barons: 'brown',
   Viscounts: 'green',
+  Earls: 'blue',
 } satisfies Record<string, NavHubTag['tone']>;
 type Title = keyof typeof TITLE_TONES;
 type DurationPerTitle = Partial<Record<Title, string>>;
-interface SharedDuration {
-  days: string;
-  titles: Title[];
-}
+type TitledDuration = [days: string, ...titles: Title[]];
 
 /** Four tiles fill two rows on a phone. */
 const MAX_FACTS = 4;
@@ -31,9 +29,9 @@ interface EventFacts {
    * How long the event runs and the titles it is played for:
    * - `'3 days'` without titles,
    * - `{ Earl: '1–2 days', Duke: '2 days' }` when every title has its own length,
-   * - `{ days: '4 days', titles: ['Duke', 'Barons'] }` when one event gives them all.
+   * - `[['1–2 days', 'Earl', 'Barons'], ['2 days', 'Duke', 'Viscounts']]` when titles share one.
    */
-  duration?: string | DurationPerTitle | SharedDuration;
+  duration?: string | DurationPerTitle | TitledDuration[];
   type?: EventType;
   /** What limits how much you play, under its name in the game: `['Stamina', 'Max 40 · +1 / 6 min']`. */
   energy?: Fact;
@@ -54,14 +52,20 @@ function durationFact(
 ): NavHubFact {
   const label = 'Duration';
   if (typeof duration === 'string') return { label, value: duration };
-  if ('titles' in duration) {
-    return { label, value: duration.days, tags: duration.titles.map(titleTag) };
-  }
-  const perTitle = Object.entries(duration) as [Title, string][];
+  const entries = Array.isArray(duration)
+    ? duration
+    : (Object.entries(duration) as [Title, string][]).map(
+        ([title, days]): TitledDuration => [days, title]
+      );
   return {
     label,
-    value: perTitle.map((entry) => entry.join(' ')).join(' · '),
-    tagged: perTitle.map(([title, value]) => ({ tag: titleTag(title), value })),
+    value: entries
+      .map(([days, ...titles]) => `${titles.join(', ')} ${days}`)
+      .join(' · '),
+    tagged: entries.map(([value, ...titles]) => ({
+      value,
+      tags: titles.map(titleTag),
+    })),
   };
 }
 

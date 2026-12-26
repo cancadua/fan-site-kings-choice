@@ -23,7 +23,7 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
-      duration: { Duke: '3 days' },
+      duration: [['3 days', 'Duke', 'Viscounts']],
       type: 'Alliance',
       energy: ['Moves', 'Max 10 · +1 / 30 min'],
       key: [['Entry', 'Alliance with vouchers']],
@@ -48,7 +48,10 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
-      duration: { Earl: '1–2 days', Duke: '1–2 days' },
+      duration: [
+        ['1–2 days', 'Earl', 'Barons'],
+        ['1–2 days', 'Duke', 'Viscounts'],
+      ],
       type: 'Alliance',
       energy: ['Stamina', 'Max 28 · +4 / 30 min'],
       key: [['Crop rarities', '8 tiers']],
@@ -73,7 +76,10 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
-      duration: '4 weeks',
+      duration: [
+        ['Weekly', 'Duke', 'Viscounts'],
+        ['4 weeks', 'Emperor', 'Earls'],
+      ],
       type: 'Alliance',
       key: [['Eligibility', 'Top 110 by power']],
     }),
@@ -122,7 +128,10 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
-      duration: { Earl: '1–2 days', Duke: '2 days' },
+      duration: [
+        ['1–2 days', 'Earl', 'Barons'],
+        ['2 days', 'Duke', 'Viscounts'],
+      ],
       type: 'Alliance',
       energy: ['Energy', 'Max 1,680'],
       key: [
@@ -149,10 +158,13 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
-      duration: { Earl: '1–2 days', Duke: '2 days' },
+      duration: [
+        ['1–2 days', 'Earl', 'Barons'],
+        ['2 days', 'Duke', 'Viscounts'],
+      ],
       type: 'Alliance',
       energy: ['Dice', 'Max 32 · +4 / 30 min'],
-      key: [['Titles', 'Alliance + voted MVP']],
+      key: [['MVP', 'Chosen by vote']],
     }),
   },
   {
@@ -172,7 +184,7 @@ const EVENTS: NavHubItem<Event>[] = [
       },
     },
     facts: eventFacts({
-      duration: '3 days',
+      duration: { Duke: '3 days' },
       type: 'Individual',
       energy: ['Energy', 'Max 800 · +100 / 30 min'],
       key: [['Giant Carriage', '1 hour with your alliance']],
