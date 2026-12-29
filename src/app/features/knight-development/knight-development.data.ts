@@ -170,6 +170,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         text: [
           'Silver income compounds forever. This is why almost every advanced guide recommends making Dante (or later a Monarch) one of your earliest priorities.',
           'Early game its really crucial, later in the game when you have just enough to keep up with armor collected, it becomes much less important and you focus on strength.',
+          'Once there is enough silver for all your knights, the surplus goes to daily Naval Expeditions. Each further point there costs more silver, so take the cheap ones every day and leave the expensive ones.',
         ],
       },
     ],
@@ -182,7 +183,7 @@ export const KNIGHT_SECTIONS: Section[] = [
       {
         text: [
           'Never use Strength edict on 2★ strength talent. Use it on 5★ or 6★ strength talent instead.',
-          'Expected value is dramatically better at higher stars.',
+          'Every 9th edict is guaranteed. That hardly matters on a 1★ or 2★ talent, but on 6★ it makes an edict worth at least 24% more on average.',
           'Talent EXP should upgrade 1★, 2★, 3★, and 4★ talents where cost per upgrade is lower.',
         ],
       },
@@ -193,8 +194,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         content: [
           {
             text: [
-              'Save attribute-specific edicts and spend them consecutively until a success once accumulated.',
-              'Community testing suggests pity-like behavior, though this is based on player analysis rather than official documentation.',
+              'Save at least 9 edicts of one attribute and spend them one after another on the same talent, so one success is certain.',
             ],
           },
         ],
