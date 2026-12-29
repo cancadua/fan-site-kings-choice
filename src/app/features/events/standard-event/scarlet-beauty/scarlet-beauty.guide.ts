@@ -47,7 +47,7 @@ export const scarletBeautyGuide = defineGuide('Scarlet Beauty', {
     },
     {
       heading: 'Use torches before Gold',
-      text: "An Explorer's Torch gives 10 explorations for 300 Alliance Coins. The same 10 cost 100 Gold. Event items moved to the Trial Store in autumn 2026, so check there first.",
+      text: "An Explorer's Torch gives 10 explorations for 300 Alliance Coins. The same 10 cost 100 Gold. The Alliance Store sells them without a daily limit.",
     },
     {
       heading: 'Share finds quickly',
