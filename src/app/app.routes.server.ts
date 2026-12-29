@@ -1,8 +1,8 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import { Event } from './core/enums/events';
 import { EVENT_TABS } from './features/events/event-tabs';
-import { GuideTabs } from './features/guide/guide.schema';
 import { KNIGHT_SECTIONS } from './features/knight-development/knight-development.data';
+import { PROGRESSION_SECTIONS } from './features/progression/progression.data';
 import { subTabs } from './shared/app-tabs/tab-path';
 
 // Public pages are prerendered to real HTML files at build time, so GitHub Pages serves
@@ -35,11 +35,14 @@ export const serverRoutes: ServerRoute[] = [
   },
   { path: 'knight-development', renderMode: RenderMode.Prerender },
   {
-    path: 'guide/:tab',
+    // Every page except the first one, which is /progression itself.
+    path: 'progression/:section',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () =>
-      subTabs(GuideTabs).map((tab) => ({ tab: tab.value })),
+      PROGRESSION_SECTIONS.slice(1).map(({ id }) => ({ section: id })),
   },
+  { path: 'progression', renderMode: RenderMode.Prerender },
+  { path: 'guide/tips', renderMode: RenderMode.Prerender },
   { path: 'guide', renderMode: RenderMode.Prerender },
   { path: 'privacy', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Client },

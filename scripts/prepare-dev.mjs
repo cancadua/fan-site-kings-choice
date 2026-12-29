@@ -64,7 +64,10 @@ if (pages.length === 0) throw new Error(`No HTML files in ${dir}.`);
 
 for (const page of pages) {
   const path = join(dir, page);
-  const html = readFileSync(path, 'utf8')
+  const source = readFileSync(path, 'utf8');
+  // Redirects from old addresses hold no content, and the page they open has the code screen.
+  if (source.includes('http-equiv="refresh"')) continue;
+  const html = source
     // The client-only shell keeps the tag from index.html; the other pages already say noindex.
     .replace(/(<meta name="robots" content=")[^"]*"/, '$1noindex, nofollow"')
     .replace('</head>', () => `${style}${script}</head>`);

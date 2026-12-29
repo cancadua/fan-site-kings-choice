@@ -9,8 +9,10 @@ import { TAB_PARAM } from './shared/app-tabs/tab-path';
 
 const loadEvents = () =>
   import('./features/events/events.component').then((m) => m.EventsComponent);
-const loadGuide = () =>
-  import('./features/guide/guide.component').then((m) => m.GuideComponent);
+const loadProgression = () =>
+  import('./features/progression/progression.component').then(
+    (m) => m.ProgressionComponent
+  );
 const loadKnights = () =>
   import('./features/knight-development/knight-development.component').then(
     (m) => m.KnightDevelopmentComponent
@@ -40,15 +42,18 @@ export const routes: Routes = [
     data: { [SAME_PAGE]: 'events' },
   },
   {
-    path: 'guide',
-    loadComponent: loadGuide,
-    data: { [SAME_PAGE]: 'guide' },
+    path: 'progression',
+    loadComponent: loadProgression,
+    data: { [SAME_PAGE]: 'progression' },
   },
   {
-    path: `guide/:${TAB_PARAM}`,
-    loadComponent: loadGuide,
-    data: { [SAME_PAGE]: 'guide' },
+    path: 'progression/:section',
+    loadComponent: loadProgression,
+    data: { [SAME_PAGE]: 'progression' },
   },
+  // Former addresses of the progression guide
+  { path: 'guide', redirectTo: 'progression', pathMatch: 'full' },
+  { path: 'guide/tips', redirectTo: 'progression' },
   {
     path: 'knight-development',
     loadComponent: loadKnights,

@@ -1,0 +1,36 @@
+<app-nav-hub
+  navLabel="Progression"
+  [items]="sections"
+  [activeId]="active().id"
+  [itemHref]="sectionHref"
+  (activeIdChange)="onSectionChange($event)"
+>
+  @for (block of active().blocks; track block.heading) {
+    <app-content-section [heading]="block.heading">
+      @if (block.text; as text) {
+        <app-content-text>{{ text }}</app-content-text>
+      }
+      @if (block.points; as points) {
+        <app-content-list [items]="points" />
+      }
+      @if (block.table; as table) {
+        <app-content-table [table]="table" />
+      }
+      @if (block.checklist; as checklist) {
+        <app-content-checklist [checklist]="checklist" />
+      }
+      @if (block.links; as links) {
+        <ul class="links">
+          @for (link of links; track link.route) {
+            <li>
+              <a [routerLink]="link.route">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      }
+      @if (block.note; as note) {
+        <app-content-note>{{ note }}</app-content-note>
+      }
+    </app-content-section>
+  }
+</app-nav-hub>

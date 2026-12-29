@@ -2,14 +2,23 @@ import { GLOSSARY } from '../../core/constants/glossary';
 import { EVENT_TABS, eventPath } from '../../features/events/event-tabs';
 import { EVENTS_NAV } from '../../features/events/events.data';
 import { isHiddenEvent } from '../../features/events/standard-event/standard-infos';
-import { GuideTabs } from '../../features/guide/guide.schema';
 import { KNIGHT_SECTIONS } from '../../features/knight-development/knight-development.data';
+import {
+  PROGRESSION_SECTIONS,
+  progressionPath,
+} from '../../features/progression/progression.data';
 import { IconName } from '../app-icon/icons';
 import { subTabs, tabPath } from '../app-tabs/tab-path';
 import { slugify } from '../utils/slug';
 
 export type SearchGroup =
-  'Events' | 'Tools' | 'Event guides' | 'Knights' | 'Glossary' | 'Pages';
+  | 'Events'
+  | 'Tools'
+  | 'Event guides'
+  | 'Progression'
+  | 'Knights'
+  | 'Glossary'
+  | 'Pages';
 
 export interface SearchEntry {
   title: string;
@@ -65,6 +74,29 @@ function buildIndex(): SearchEntry[] {
     }
   }
 
+  for (const section of PROGRESSION_SECTIONS) {
+    const url = progressionPath(section.id);
+    entries.push({
+      title: section.title,
+      subtitle: section.subtitle,
+      group: 'Progression',
+      icon: section.icon ?? 'crown',
+      url,
+      keywords: 'progression guide checklist lord level prestige beginner',
+      featured: true,
+    });
+    for (const { heading } of section.blocks) {
+      if (heading.startsWith('About ')) continue;
+      entries.push({
+        title: heading,
+        subtitle: section.title,
+        group: 'Progression',
+        icon: section.icon ?? 'crown',
+        url: `${url}#${slugify(heading)}`,
+      });
+    }
+  }
+
   for (const section of KNIGHT_SECTIONS) {
     const base = `/knight-development/${section.id}`;
     entries.push({
@@ -94,17 +126,6 @@ function buildIndex(): SearchEntry[] {
       group: 'Glossary',
       icon: 'book',
       url: `/events/${entry.event}`,
-    });
-  }
-
-  for (const tab of GuideTabs) {
-    entries.push({
-      title: tab.label,
-      subtitle: 'Guide',
-      group: 'Pages',
-      icon: 'scroll',
-      url: tabPath('/guide', GuideTabs, tab.value),
-      keywords: 'guide progression lord level resources',
     });
   }
 

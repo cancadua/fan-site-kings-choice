@@ -49,12 +49,6 @@ export const PAGE_SEO = {
       "Advanced King's Choice knight development: how the mechanics work, optimization and competitive strategies for serious players.",
     path: '/knight-development',
   },
-  guide: {
-    title: "King's Choice Guide & Tips",
-    description:
-      "Guides and tips for King's Choice players: progression, Lord Level and getting the most from your resources.",
-    path: '/guide',
-  },
   privacy: {
     title: 'Privacy',
     description:

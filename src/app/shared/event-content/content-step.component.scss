@@ -50,7 +50,6 @@
   margin-top: 0.3rem;
 }
 
-// Custom tick box; the real checkbox stays in the page for keyboard and screen readers.
 .ec-step__check {
   position: relative;
   flex: none;
@@ -62,41 +61,7 @@
   cursor: pointer;
 }
 
-.ec-step__input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.ec-step__box {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid $gold;
-  border-radius: 7px;
-  color: transparent;
-
-  app-icon {
-    width: 18px;
-    height: 18px;
-  }
-}
-
-.ec-step__input:hover + .ec-step__box {
-  background: $card-hover;
-}
-
-.ec-step__input:focus-visible + .ec-step__box {
-  outline: 2px solid $text;
-  outline-offset: 2px;
-}
-
-.ec-step__input:checked + .ec-step__box {
-  background: $gold;
-  color: $ink;
-}
+@include tick-box('.ec-step__input', '.ec-step__box');
 
 // A finished step steps back so the remaining ones stand out, but stays readable.
 :host(.ec-step--done) {

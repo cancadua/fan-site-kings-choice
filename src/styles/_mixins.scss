@@ -153,6 +153,47 @@
   @include focus-ring;
 }
 
+// Custom tick box; the real checkbox stays on top of it, invisible, for the keyboard
+// and screen readers. The parent needs `position: relative`.
+@mixin tick-box($input, $box) {
+  #{$input} {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  #{$box} {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid $gold;
+    border-radius: 7px;
+    color: transparent;
+
+    app-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  #{$input}:hover + #{$box} {
+    background: $card-hover;
+  }
+
+  #{$input}:focus-visible + #{$box} {
+    outline: 2px solid $text;
+    outline-offset: 2px;
+  }
+
+  #{$input}:checked + #{$box} {
+    background: $gold;
+    color: $ink;
+  }
+}
+
 @mixin field {
   width: 100%;
   min-height: 48px;

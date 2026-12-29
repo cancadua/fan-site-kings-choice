@@ -23,6 +23,12 @@ interface Tool {
 export class HomeToolsSectionComponent {
   protected readonly tools: Tool[] = [
     {
+      title: 'Daily plan',
+      text: 'What to do every day and week. The ticks clear by themselves.',
+      icon: 'check',
+      route: '/progression/daily-plan',
+    },
+    {
       title: 'Uncharted Waters planner',
       text: 'Sort cities by hand on a map and share the plan with a link.',
       icon: 'map',

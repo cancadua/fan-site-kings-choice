@@ -21,6 +21,7 @@ src/app/
 │   └── enums/                # TypeScript enums (Event, Continent)
 ├── features/                 # Feature modules (lazy-loaded routes)
 │   ├── home/                 # Home page feature
+│   ├── progression/          # Goals, prestige, daily plan (texts in progression.data.ts)
 │   ├── events/               # Events list and management
 │   │   └── uncharted-waters/ # Specific event implementation
 │   └── [other-features]/
@@ -417,6 +418,12 @@ An event can have an "EJ Score" tab, a calculator of Emperor's Journey points. R
 `events/ej-score/ej-scores.ts`, set `extraTabs: [EJ_SCORE_TAB]` in the info and add the tab's URL to the sitemap.
 
 Only events with their own tools (such as Uncharted Waters) need a separate component.
+
+### Adding a Progression Page
+
+The Progression section is data only: add an entry to `features/progression/progression.data.ts` and its URL to the sitemap;
+the menu, search and prerendering follow. A block can hold text, points, a table, links, a note and a `checklist`. With `renewal: 'day'`
+or `'week'` its ticks clear by themselves, following the visitor's own calendar.
 
 ### Adding a New Service
 

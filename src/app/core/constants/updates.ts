@@ -7,7 +7,7 @@ export interface SiteUpdate {
 }
 
 export const LATEST_UPDATE: SiteUpdate = {
-  id: 'event-guides-2026-12',
-  text: 'New: guides for 16 more events',
-  route: '/events',
+  id: 'progression-2026-12',
+  text: 'New: daily plan and Lord Level guide',
+  route: '/progression/daily-plan',
 };

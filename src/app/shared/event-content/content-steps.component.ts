@@ -1,18 +1,16 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  afterNextRender,
   computed,
   contentChildren,
   inject,
   input,
-  signal,
 } from '@angular/core';
 import { AppIconComponent } from '../app-icon/app-icon.component';
 import { slugify } from '../utils/slug';
+import { ChecklistTicks } from './checklist-ticks';
+import { ContentProgressComponent } from './content-progress.component';
 import { HeadingAnchorComponent } from './heading-anchor.component';
-
-const STORAGE_PREFIX = 'kc.checklist.';
 
 /**
  * A single numbered step. Leave `marker` unset to use the automatic number from
@@ -83,31 +81,14 @@ export class ContentStepComponent {
 @Component({
   selector: 'app-content-steps',
   standalone: true,
+  imports: [ContentProgressComponent],
   template: `
     @if (checklist()) {
-      <div class="ec-progress">
-        <span class="ec-progress__label">
-          <strong>{{ doneCount() }}</strong> / {{ steps().length }} done
-        </span>
-        <span
-          class="ec-progress__bar"
-          role="progressbar"
-          aria-label="Checklist progress"
-          [attr.aria-valuenow]="doneCount()"
-          aria-valuemin="0"
-          [attr.aria-valuemax]="steps().length"
-        >
-          <span
-            class="ec-progress__fill"
-            [style.transform]="fillScale()"
-          ></span>
-        </span>
-        @if (doneCount()) {
-          <button type="button" class="ec-progress__reset" (click)="reset()">
-            Reset
-          </button>
-        }
-      </div>
+      <app-content-progress
+        [done]="doneCount()"
+        [total]="steps().length"
+        (resetTicks)="ticks.reset()"
+      />
     }
     <ng-content />
   `,
@@ -119,62 +100,19 @@ export class ContentStepsComponent {
   readonly checklist = input('');
 
   protected readonly steps = contentChildren(ContentStepComponent);
-  private readonly done = signal<ReadonlySet<string>>(new Set());
+  protected readonly ticks = new ChecklistTicks(() => this.checklist());
 
   /** Counts only ticks that match a current step, so renamed steps drop out. */
   protected readonly doneCount = computed(() => {
-    const done = this.done();
+    const done = this.ticks.done();
     return this.steps().filter((step) => done.has(step.stepId())).length;
   });
-  protected readonly fillScale = computed(() => {
-    const total = this.steps().length;
-    return `scaleX(${total ? this.doneCount() / total : 0})`;
-  });
-
-  constructor() {
-    // Storage exists only in the browser (and can be blocked), so ticks load after render.
-    afterNextRender(() => {
-      const key = this.checklist();
-      if (!key) return;
-      try {
-        const saved = JSON.parse(
-          localStorage.getItem(STORAGE_PREFIX + key) ?? '[]'
-        );
-        if (Array.isArray(saved)) {
-          this.done.set(
-            new Set(saved.filter((id): id is string => typeof id === 'string'))
-          );
-        }
-      } catch {
-        // ignore unreadable or blocked storage
-      }
-    });
-  }
 
   isDone(id: string): boolean {
-    return this.done().has(id);
+    return this.ticks.done().has(id);
   }
 
   toggle(id: string): void {
-    const next = new Set(this.done());
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    this.save(next);
-  }
-
-  protected reset(): void {
-    this.save(new Set());
-  }
-
-  private save(done: ReadonlySet<string>): void {
-    this.done.set(done);
-    try {
-      localStorage.setItem(
-        STORAGE_PREFIX + this.checklist(),
-        JSON.stringify([...done])
-      );
-    } catch {
-      // ignore blocked storage
-    }
+    this.ticks.toggle(id);
   }
 }

@@ -26,6 +26,7 @@ export class AppHeaderComponent {
     icon: IconName;
   }[] = [
     { label: 'Home', route: '/', icon: 'home' },
+    { label: 'Progress', route: '/progression', icon: 'crown' },
     { label: 'Knights', route: '/knight-development', icon: 'swords' },
     { label: 'Events', route: '/events', icon: 'calendar' },
     { label: 'Alliance', route: '/alliance', icon: 'shield' },
