@@ -183,7 +183,7 @@ export const KNIGHT_SECTIONS: Section[] = [
       {
         text: [
           'Never use Strength edict on 2★ strength talent. Use it on 5★ or 6★ strength talent instead.',
-          'Every 9th edict is guaranteed. That hardly matters on a 1★ or 2★ talent, but on 6★ it makes an edict worth at least 24% more on average.',
+          'After 8 failed edicts in a row the 9th is guaranteed, and every success resets the count. That hardly matters on a 1★ or 2★ talent, but on 6★ it makes an edict worth about 24% more on average.',
           'Talent EXP should upgrade 1★, 2★, 3★, and 4★ talents where cost per upgrade is lower.',
         ],
       },
