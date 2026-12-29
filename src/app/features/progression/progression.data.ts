@@ -303,16 +303,22 @@ export const PROGRESSION_SECTIONS: ProgressionSection[] = [
       {
         heading: 'Save for rankings',
         text: 'These items make you stronger on any day. Used during a ranking, they also bring its rewards.',
+        points: [
+          'State Power counts everything that raises it: knights, mounts, their levels and talents, and much more. Silver in your treasury gives nothing until you level up with it.',
+          'Silver also has a ranking of its own, but only as a mini event.',
+          'Banquets have a full ranking event, played only inside your server.',
+        ],
         table: {
           label: 'Items to save for ranking events',
           columns: ['Item', 'Ranking'],
           rows: [
-            ['Intimacy gifts', 'Intimacy'],
-            ['Charm gifts', 'Charm'],
             ['Talent edicts', 'State Power'],
             ['Leadership books', 'State Power'],
             ['Power potions', 'State Power'],
-            ['Silver for levels', 'State Power'],
+            ['Mount items', 'State Power'],
+            ['Silver', 'State Power, Silver'],
+            ['Intimacy gifts', 'Intimacy'],
+            ['Charm gifts', 'Charm'],
             ['Soldiers', 'Soldier loss'],
           ],
         },
@@ -351,7 +357,7 @@ export const PROGRESSION_SECTIONS: ProgressionSection[] = [
           'Anything that refills by itself: collections, affairs, arena attempts, University seats. A full limit is a loss.',
           'Everything in your first week. Use it to get through the Outpost and start saving after that.',
           'Items for lovers and knights you do not use. Points alone are a poor reason to spend them there.',
-          'Spare silver once all your knights are levelled. Take the cheap points in Naval Expedition every day.',
+          'More silver than your levels and the next Silver ranking need. Take the cheap points in Naval Expedition every day.',
         ],
       },
       {
@@ -387,7 +393,7 @@ export const PROGRESSION_SECTIONS: ProgressionSection[] = [
       },
       {
         heading: 'About this list',
-        text: 'Put together from our event guides and tips of other players. The names of rankings and what they count have not been checked in the current version of the game yet.',
+        text: 'Put together from our event guides and tips of other players. The State Power, Silver and Banquet rankings are confirmed by an active player (December 2026), the others have not been checked in the game yet.',
       },
     ],
   },
