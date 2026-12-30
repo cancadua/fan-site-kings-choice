@@ -38,7 +38,7 @@ export class ReapWhatYouSowComponent extends TabbedPage {
     columns: ['Rarity', 'Planting', 'Value', 'Per piece'],
     rows: [
       ['Flawed', '2,000', '10K', '90 s'],
-      ['Common', '3,000', '18–21K', '120 s'],
+      ['Common', '3,000', '15–21K', '120 s'],
       ['Fine', '5,000', '25–29K', '150 s'],
       ['Excellent', '7,000', '35K', '180 s'],
     ],
@@ -57,6 +57,7 @@ export class ReapWhatYouSowComponent extends TabbedPage {
       ['Frogs', 'Swamp', 'Lake'],
       ['Rabbits', 'Grass', '?'],
       ['Squirrels', 'Forest', '?'],
+      ['Deer', 'Land', '?'],
     ],
   };
 
@@ -67,12 +68,12 @@ export class ReapWhatYouSowComponent extends TabbedPage {
       ['Grass, berries, mushrooms, trees', 'Two different ones of these four'],
       ['Lotus, reeds', 'Both lotus and reeds'],
       ['Frogs, turtles', 'Lotus, reeds'],
-      ['Rabbits', 'Mushrooms, reeds'],
+      ['Rabbits', 'Grass, mushrooms'],
       ['Squirrels', 'Mushrooms, trees'],
-      ['Deer', 'Berries, reeds'],
+      ['Deer', 'Grass, berries'],
       ['Storks', 'Frogs, turtles, rabbits'],
       ['Wolves', 'Rabbits, squirrels, deer'],
-      ['Lions', '?'],
+      ['Lions', 'Rabbits, squirrels, deer'],
     ],
   };
 

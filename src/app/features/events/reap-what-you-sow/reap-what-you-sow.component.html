@@ -121,8 +121,8 @@
         [items]="[
           'The best tile: 10% less time for each piece and 1 more piece.',
           'Plants: two different plants of the same group on the tiles around give 10% more value.',
-          'Frogs: 3 or more lotus and reeds around give a 10% bigger yield.',
-          'Turtles, storks and wolves: a bigger yield and more value from the food around them.',
+          'Frogs, rabbits, squirrels and deer: 3 or more crops they eat around give a 10% bigger yield.',
+          'Turtles, storks, wolves and lions have no best tile. 3 crops they eat give a 10% bigger yield, two different kinds give 10% more value.',
         ]"
       />
       <app-content-text>Tiles for each crop:</app-content-text>
@@ -130,9 +130,10 @@
       <app-content-text>What to put around:</app-content-text>
       <app-content-table [table]="neighbors" />
       <app-content-note
-        >Choose a card and the game marks the tiles. Blue is food for your crop,
-        red is an animal that eats it. A question mark means that we have not
-        seen it yet.</app-content-note
+        >Choose a card and the game marks the tiles. A green frame is a free
+        place on the best tile, blue is food for your crop, red is an animal
+        that eats it. A question mark means that we have not seen it
+        yet.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Tiles and statues">
@@ -141,13 +142,14 @@
           'A new tile opens when the alliance has given enough Tile Fragments. Its terrain is random.',
           'Every new tile costs more. On a grown island it was 25 fragments.',
           'On a Relic Tile the alliance builds one statue. It lets extra crops grow on some terrain.',
-          'A statue cost 50 to 75 Statue Materials. Materials given to a statue that is never finished come back.',
+          'A statue cost 45 to 75 Statue Materials. Materials given to a statue that is never finished come back.',
           'Everyone who gave something gets points when the tile or statue is done.',
         ]"
       />
       <app-content-note
-        >Example: Sand Modification lets berries grow on land and trees on
-        sand.</app-content-note
+        >Example: Sand Modification lets berries grow on land and trees on sand.
+        On an island with a reeds statue, reeds also fed rabbits and
+        deer.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Items">
@@ -200,7 +202,10 @@
     <app-content-steps checklist="reap-what-you-sow">
       <app-content-step heading="Explore, explore, explore!">
         <app-content-list
-          [items]="['Stay active, keep your moves away from overflow.']"
+          [items]="[
+            'Stay active, keep your moves away from overflow.',
+            'With 30 crops in your hand you cannot explore. Plant first, then use your Stamina.',
+          ]"
         />
         <app-content-note>
           More moves, more score. More moves, higher level, even more score. At
@@ -237,6 +242,7 @@
           [items]="[
             'Make a ring of grass, berries, mushrooms and trees that touch each other. Every new one can switch on the bonus of its neighbors too.',
             'Crops count, not tiles: one tile with 3 lotus is enough for the frogs next to it.',
+            'Start with your rarest card, while the best places are still free.',
             'The order does not matter. A neighbor planted later still switches the bonus on.',
           ]"
         />
