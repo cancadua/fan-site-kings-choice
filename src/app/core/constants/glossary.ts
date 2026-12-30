@@ -75,7 +75,7 @@ export const GLOSSARY = {
   energy: {
     term: 'Energy',
     definition:
-      'Spent to place NPCs in Siege of the Undead: 100 per NPC. It recovers over time up to 1680.',
+      'Spent to place NPCs in Siege of the Undead: 100 per NPC. It recovers over time up to 1,680.',
     event: Event.SiegeOfTheUndead,
   },
   funds: {

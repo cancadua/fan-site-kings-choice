@@ -25,9 +25,9 @@ export const KNIGHT_SECTIONS: Section[] = [
     content: [
       {
         text: [
-          'If you want to effectively use the resources and chances you have, knight development is crucial.',
+          'Good knight development makes the most of the resources you have.',
           'The biggest mistake players make is trying to improve every knight.',
-          'You instead should build a limited number of extremely specialized knights while hoarding resources for ranking events.',
+          'Build a few highly specialized knights instead, and save resources for ranking events.',
         ],
       },
     ],
@@ -37,11 +37,10 @@ export const KNIGHT_SECTIONS: Section[] = [
         content: [
           {
             text: [
-              'There are few factors to consider while chosing the right knight from the available options of sets. The sets are specialized in one of the four attributes: Strength, Intellect, Leadership, and Charisma. Each set has a unique aura that benefits all knights in that set.',
+              'Every set of knights specializes in one of the four attributes: Strength, Intellect, Leadership or Charisma. Each set has its own aura that helps all knights in it. When you choose a knight, compare:',
             ],
             items: [
               'Additional aura percentage bonuses',
-              'Combined amount of talents in the main attribute',
               'Combined amount of talents in the main attribute',
             ],
           },
@@ -68,7 +67,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         content: [
           {
             text: [
-              'Strength → Arthurian Knight. Guinevre, due to her 5★ intellect talent, is superior to other Arthurians for a quicker silver snowball; later in the game she is equal to the others in the set.',
+              'Strength → Arthurian Knight. Guinevere, due to her 5★ intellect talent, is superior to other Arthurians for a quicker silver snowball; later in the game she is equal to the others in the set.',
             ],
             items: [
               'Knight Power',
@@ -86,7 +85,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         content: [
           {
             text: [
-              "Intellect → Monarch. In the very early game use Dante while focusing on his lover charm, then flawlessly migrate to Monarch once his aura becomes superior to Dante's intellect percentage lover boost.",
+              "Intellect → Monarch. In the very early game use Dante while focusing on his lover charm, then move to a Monarch once his aura is better than Dante's intellect percentage lover boost.",
             ],
             items: [
               'Silver income → knight levels',
@@ -119,7 +118,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         content: [
           {
             text: ['Charisma → Epic Hero.'],
-            items: ['Soldier production', 'Outpost', 'The Throne of Wolves'],
+            items: ['Soldier production', 'Outpost', 'Throne of the Wolves'],
           },
         ],
       },
@@ -134,7 +133,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         text: [
           "Every knight's attribute roughly comes from: Level × Talent × Percentage Bonuses",
           'Percentage bonuses come from: Lovers, Aura, Negotiation, Decor, and some global buffs.',
-          'Books are flat bonuses only - they do NOT scale with level.',
+          'Books are flat bonuses only: they do NOT scale with level.',
         ],
       },
     ],
@@ -160,7 +159,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     content: [
       {
         text: [
-          'Most new players think Strength is always absolute goal. Actually, high Intellect creates:',
+          'Most new players think that Strength is always the main goal. But high Intellect gives:',
         ],
         items: [
           'More silver → More knight levels → More State Power → More Knight Power',
@@ -169,7 +168,7 @@ export const KNIGHT_SECTIONS: Section[] = [
       {
         text: [
           'Silver income compounds forever. This is why almost every advanced guide recommends making Dante (or later a Monarch) one of your earliest priorities.',
-          'Early game its really crucial, later in the game when you have just enough to keep up with armor collected, it becomes much less important and you focus on strength.',
+          'It matters most early in the game. Later, when you have enough silver to keep up with your armor, it becomes much less important and you focus on Strength.',
           'Once there is enough silver for all your knights, the surplus goes to daily Naval Expeditions. Each further point there costs more silver, so take the cheap ones every day and leave the expensive ones.',
         ],
       },
@@ -182,7 +181,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     content: [
       {
         text: [
-          'Never use Strength edict on 2★ strength talent. Use it on 5★ or 6★ strength talent instead.',
+          'Never use a Strength edict on a 2★ Strength talent. Use it on a 5★ or 6★ one instead.',
           'After 8 failed edicts in a row the 9th is guaranteed, and every success resets the count. That hardly matters on a 1★ or 2★ talent, but on 6★ it makes an edict worth about 24% more on average.',
           'Talent EXP should upgrade 1★, 2★, 3★, and 4★ talents where cost per upgrade is lower.',
         ],
@@ -221,7 +220,7 @@ export const KNIGHT_SECTIONS: Section[] = [
           {
             text: [
               'A level 400 knight with huge strength talents beats a level 200 knight with massive aura.',
-              'This is why Strength Books should be spread across permanent knights (square-root scaling diminishing returns).',
+              'This is why Strength Books should be spread across permanent knights (each next book on the same knight gives less).',
               '100 books on one knight is much worse than 10 books on ten knights.',
             ],
           },
@@ -236,7 +235,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     content: [
       {
         text: [
-          'Exchange Knights become your permanent core. Each new knight collected increases aura effectiveness across the set, making the whole set more valuable than focusing only one member.',
+          'Exchange Knights become your permanent core. Each new knight collected increases aura effectiveness across the set, making the whole set more valuable than focusing on only one member.',
         ],
       },
     ],
@@ -270,7 +269,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     ],
     subsections: [
       {
-        title: 'Stage 1: Days 1-30',
+        title: 'Stage 1: Days 1–30',
         content: [
           {
             text: [
@@ -286,8 +285,8 @@ export const KNIGHT_SECTIONS: Section[] = [
           {
             text: [],
             items: [
-              'Strength → Edward > Magellan, yet you swap for arthurian very quickly.',
-              'Leadership → Francis Drake > Galileo, you get aura Scholar really quickly',
+              'Strength → Edward > Magellan, but you swap to an Arthurian very quickly',
+              'Leadership → Francis Drake > Galileo, but you get an aura Scholar really quickly',
               'Charisma → Edward > Bertrand',
               'Intellect → Dante > Magellan',
             ],
@@ -299,7 +298,7 @@ export const KNIGHT_SECTIONS: Section[] = [
         content: [
           {
             text: [
-              'Transition strength and leadership ASAP, intelligence and charisma just the moment the aura is better than the lover boosts.',
+              'Switch Strength and Leadership to aura knights as soon as you can. Switch Intellect and Charisma only when the aura is better than the lover boosts.',
             ],
           },
         ],
@@ -313,7 +312,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     content: [
       {
         text: [
-          "Many players waste University seats. Never leave seats empty - it's effectively free Talent EXP every day cycle.",
+          'Many players waste University seats. Never leave seats empty: they are free Talent EXP every day.',
         ],
       },
     ],
@@ -324,8 +323,8 @@ export const KNIGHT_SECTIONS: Section[] = [
           {
             text: [],
             items: [
-              'Keep your higest level knights in the University at all times.',
-              'Keep your future investment knights, like high VIP or the secondaries waiting until mains are filled.',
+              'Keep your highest level knights in the University at all times.',
+              'Keep the knights you want to raise later, such as high VIP ones, waiting until your main knights have their seats.',
             ],
           },
         ],

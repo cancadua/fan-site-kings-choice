@@ -75,7 +75,7 @@ export const pets: ProgressionSection = {
         rows: [
           ['War for the Crown', '3', '6', '9'],
           ['War of the Lions', '2', '4', '6'],
-          ['Dragon Treasure Hunt', '4', '8', '12'],
+          ['Dragon Island Treasure Hunt', '4', '8', '12'],
           ['Mysterious Desert', '5', '10', '15'],
           ['Siege of the Undead', '300', '500', '700'],
           ['Throne of the Wolves', '8', '16', '24'],

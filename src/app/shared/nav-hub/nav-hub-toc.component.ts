@@ -38,7 +38,7 @@ interface TocEntry {
                 [attr.aria-current]="
                   entry.id === activeId() ? 'location' : null
                 "
-                [href]="'#' + entry.id"
+                [href]="path() + '#' + entry.id"
                 (click)="goTo($event, entry.id)"
                 >{{ entry.label }}</a
               >
@@ -60,6 +60,8 @@ export class NavHubTocComponent {
 
   readonly entries = signal<TocEntry[]>([]);
   protected readonly activeId = signal<string | null>(null);
+  /** The page has a <base href>, so a bare `#id` would point at the home page. */
+  protected readonly path = signal('');
 
   private observer: IntersectionObserver | undefined;
   private pendingFragment: string | null = null;
@@ -103,11 +105,20 @@ export class NavHubTocComponent {
     if (!target) return;
     this.scrollTo(target);
     const view = this.document.defaultView;
-    view?.history.replaceState(view.history.state, '', `#${id}`);
+    view?.history.replaceState(
+      view.history.state,
+      '',
+      `${this.currentPath()}#${id}`
+    );
     this.activeId.set(id);
+  }
+  private currentPath(): string {
+    const { pathname, search } = this.document.location;
+    return pathname + search;
   }
 
   private scan(root: HTMLElement): void {
+    this.path.set(this.currentPath());
     const targets = Array.from(
       root.querySelectorAll<HTMLElement>('[data-toc][id]')
     );

@@ -7,8 +7,8 @@
   @if (activeTab().value === 'basic-information') {
     <app-content-section heading="Event overview">
       <app-content-text>
-        RWYS is an Alliance event followed by a Cross-Server stage using the
-        same mechanics.
+        Reap What You Sow is an alliance event on a shared island. A
+        Cross-Server round with the same rules follows.
       </app-content-text>
       <app-content-text>The goal is to:</app-content-text>
       <app-content-list
@@ -33,7 +33,7 @@
       >
       <app-content-list
         [items]="[
-          '100 Exploration EXP boosted by your expedition knights boost (0-20%)',
+          '100 Exploration EXP, up to 20% more with delegated knights',
           '1 Tile Fragment or Statue Material',
           '1 random Crop or Item',
         ]"
@@ -110,8 +110,8 @@
       <app-content-table [table]="harvestValues" />
       <app-content-note
         >The harvest is worth much more than planting. We saw at least one crop
-        for each number and filled in the others of the same row. Read in the
-        Cross-Server round.</app-content-note
+        for each number and filled in the others of the same
+        row.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Crop bonuses">
@@ -204,12 +204,19 @@
         ]"
       />
     </app-content-section>
+    <app-content-section heading="About these numbers">
+      <app-content-text
+        >Rules, crops, statues and points were read in the game in December
+        2026, most of them in the Cross-Server round. The advice comes from
+        active players.</app-content-text
+      >
+    </app-content-section>
   } @else if (activeTab().value === 'smart-play') {
     <app-content-steps checklist="reap-what-you-sow">
       <app-content-step heading="Explore, explore, explore!">
         <app-content-list
           [items]="[
-            'Stay active, keep your moves away from overflow.',
+            'Come back before your Stamina is full, so none of it is lost.',
             'With 30 crops in your hand you cannot explore. Plant first, then use your Stamina.',
           ]"
         />
@@ -221,13 +228,12 @@
       <app-content-step heading="Delegate knights">
         <app-content-list
           [items]="[
-            'Delegate your knights to have 20% more bonus EXP for exploring.',
+            'Delegated knights give up to 20% more EXP for exploring.',
             'Knight Total Talents are the only combat stat that matters.',
           ]"
         />
         <app-content-note>
-          Always target to have up to 20% bonus, no more, find smaller knight
-          alternatives if possible.
+          Stop at 20%. If you have more than you need, use weaker knights.
         </app-content-note>
       </app-content-step>
       <app-content-step heading="Plant carefully">
@@ -241,8 +247,8 @@
           ]"
         />
         <app-content-note>
-          Don't rush Purple/Yellow/Orange crops — high rarity crops are worth
-          waiting for.
+          Don't rush Purple, Yellow and Orange crops. If no good place is free,
+          keep them until one is.
         </app-content-note>
         <app-content-list
           [items]="[
@@ -262,7 +268,7 @@
           ]"
         />
         <app-content-note>
-          Stacked bonuses can produce massive amount of score.
+          Stacked bonuses can bring a massive score.
         </app-content-note>
         <app-content-text>Near the end of the last day:</app-content-text>
         <app-content-list
@@ -277,18 +283,16 @@
         <app-content-text>Protect Purple+ crops with:</app-content-text>
         <app-content-list [items]="['Strong talent knights', 'Traps']" />
         <app-content-note>
-          Don't waste defenses on low-value crops — ignore them if necessary.
+          Don't waste defenses on low-value crops.
         </app-content-note>
       </app-content-step>
       <app-content-step heading="Expand land & build statues">
         <app-content-text>
-          Spend materials throughout the event, keep common focus with the
-          alliance.
+          Spend materials during the whole event, together with your alliance.
         </app-content-text>
         <app-content-note>
-          Expand and contribute to statues and land unlock tiles whenever
-          materials are available — both improve your alliance's farming options
-          and provide rewards.
+          New tiles and statues give your alliance better places for crops, and
+          both bring rewards.
         </app-content-note>
         <app-content-list
           [items]="[

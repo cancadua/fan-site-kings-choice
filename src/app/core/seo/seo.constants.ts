@@ -93,7 +93,7 @@ export const EVENT_SEO: Record<Event, { title: string; description: string }> =
     [Event.ReapWhatYouSow]: {
       title: 'Reap What You Sow Event Guide',
       description:
-        "King's Choice Reap What You Sow (Flora & Fauna) event: guide and tips.",
+        "King's Choice Reap What You Sow (Flora & Fauna) guide: the best tile and neighbors for every crop, statues, Blessing Trees and when to loot.",
     },
     [Event.StruggleForSupremacy]: {
       title: 'Struggle for Supremacy Event Guide',
