@@ -14,7 +14,7 @@ export const throneOfTheWolvesInfo: EventInfo = {
       duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Individual',
       scope: ['Server', 'Cross-Server'],
-      energy: ['Stamina', 'Max 64 · +8 / 30 min'],
+      energy: ['Drumsticks', 'Max 64 · +8 / 30 min'],
       key: [['Prize', 'Become Lupine King']],
     }),
   },

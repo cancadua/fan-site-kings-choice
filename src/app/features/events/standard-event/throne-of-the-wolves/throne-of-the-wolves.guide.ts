@@ -7,7 +7,7 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
     {
       heading: 'Good to know',
       points: [
-        'Stamina caps at 64. It was 60 before May 2026.',
+        'Drumsticks are the energy here. They cap at 64, it was 60 before May 2026.',
         'The Lupine King can turn other lords into werewolves. You get a message when it happens to you.',
         'A pet with this [[bloodline|bloodline]] gives 8, 16 or 24 Drumsticks once a day. It needs Physique and Liveliness.',
       ],
@@ -16,7 +16,7 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
   tips: [
     {
       heading: 'Trust the preview',
-      text: "The challenge screen shows the damage to expect, with the whole team's attack and Wolfsbane included. If it isn't enough, add Wolfsbane before you spend stamina.",
+      text: "The challenge screen shows the damage to expect, with the whole team's attack and Wolfsbane included. If it isn't enough, add Wolfsbane before you spend Drumsticks.",
     },
     {
       heading: 'Practice on your own server',
@@ -28,5 +28,5 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
     },
   ],
   source:
-    'Rules, length and stamina are confirmed by an active player (December 2026). Point values are still missing.',
+    'Rules, length and Drumsticks are confirmed by an active player (December 2026). Point values are still missing.',
 });

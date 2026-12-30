@@ -136,7 +136,7 @@ const EVENTS: NavHubItem<Event>[] = [
       ],
       type: 'Alliance',
       scope: ['Server', 'Cross-Server'],
-      energy: ['Energy', 'Max 1,680 · refill by knights'],
+      energy: ['Energy', 'Max 1,680 · up to +330 / 30 min'],
       key: [
         ['Undead advance', 'Every 5 min'],
         ['NPC max level', '20 · skill at 10'],
