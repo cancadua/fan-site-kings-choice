@@ -63,6 +63,10 @@ export const dailyPlan: ProgressionSection = {
             text: 'Every knight can go once a day to each, so send all of them. Then claim the dungeon chests.',
           },
           {
+            title: 'Sign-in and video rewards',
+            text: 'Free items for a minute of your time.',
+          },
+          {
             title: 'Castle visit',
             text: 'One a day, to any lord with a title.',
           },
@@ -128,7 +132,7 @@ export const dailyPlan: ProgressionSection = {
     },
     {
       heading: 'Daily quest points',
-      text: 'Together the quests make 140 points, and the last chest opens at 120. So you can leave out 20.',
+      text: 'Chests open at 15, 30, 50, 80 and 120 points. The quests make 140 together, so you can leave out 20.',
       points: [
         'Saving edicts and soldiers for an event? Skip the edict and the Outpost quest. The rest still makes exactly 120.',
         'Every point also brings 2 prestige, so the two skipped quests cost you 40.',

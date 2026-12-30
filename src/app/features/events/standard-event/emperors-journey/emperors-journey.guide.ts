@@ -10,6 +10,7 @@ export const emperorsJourneyGuide = defineGuide("Emperor's Journey", {
         'There are 4 phases of one week each, every phase with its own rewards and a Duke title.',
         'The Emperor title is for the whole season. King is our short name for the Commander title.',
         'The events inside a phase are not fixed, they change between seasons.',
+        'In the game the phase title is called Grand General. In Negotiation and on Dragon Island it counts the same as Duke.',
       ],
     },
     {

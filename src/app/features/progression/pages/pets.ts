@@ -133,8 +133,9 @@ export const pets: ProgressionSection = {
       heading: 'Raising a pet',
       points: [
         'A pet starts at level 0. Petting and feeding give it EXP, and the highest level is 50.',
-        'Every level adds 1 point to a random ability. The two abilities in bold, the ones of its bloodline, are chosen more often.',
+        'Every level adds 1 point to a random ability. The two abilities in bold are chosen more often. Check that they are the ones its bloodline needs.',
         'On one pet at level 50, 40 of the 49 extra points went to those two, about 20 to each. So a pet born with around 70 in both can reach Legendary.',
+        'The best pets in the ranking have 532 to 536 points in total, about 107 in each ability.',
         'Look at the numbers at birth before you spend food. A pet with 40 in one of them will hardly get past Pure.',
         'One petting chance comes back every 8 hours. With room for 6, they are full after two days, so do not leave them longer.',
       ],
@@ -154,7 +155,7 @@ export const pets: ProgressionSection = {
       points: [
         'A new pet appears in the Pet Shop every day. Look for a good pair of abilities, not for the breed you like.',
         'With all slots full you cannot get another pet. Make room before you breed. More slots cost Gold.',
-        'A released pet never comes back. Lock the ones you want to keep.',
+        'A released pet never comes back.',
       ],
     },
     {

@@ -14,7 +14,7 @@ export const royalMineInfo: EventInfo = {
       duration: { Duke: '1–2 days' },
       type: 'Individual',
       scope: ['Server', 'Cross-Server'],
-      energy: ['Energy', 'Max 40 · +1 / 6 min'],
+      energy: ['Stamina', 'Max 40 · +1 / 6 min'],
       key: [
         ['Quick Mode', 'Off in the last hour'],
         ['Practice', 'Same server'],

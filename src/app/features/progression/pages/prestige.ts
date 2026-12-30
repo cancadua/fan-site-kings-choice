@@ -79,8 +79,9 @@ export const prestige: ProgressionSection = {
     },
     {
       heading: 'Knights Parade',
-      text: 'There are three parades: Newbie, Standard and Advanced, each with its own certificate. The best 20 lords get a reward. You send 1 to 5 knights, and each knight can go once a week.',
+      text: 'There are three parades: Newbie, Standard and Advanced, each with its own certificate. The best 20 lords get a reward. You send 1 to 5 knights, and each knight can go once a week. You cannot call them back.',
       points: [
+        'Every parade has a theme: one attribute, such as Intellect, or all of them together. Only the theme counts, so match your knights to it.',
         'Always send 5. Every knight gets Talent EXP, a tenth of the prestige you win.',
         'The place counts, not the distance. In an Advanced parade the 5th lord had 20 times less Intellect than the 4th and got the same reward.',
         'Some parades are half empty. In a Newbie one only two lords came, so a very weak team took 750 prestige.',

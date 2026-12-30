@@ -189,7 +189,7 @@ const EVENTS: NavHubItem<Event>[] = [
     facts: eventFacts({
       duration: { Duke: '3 days' },
       type: 'Individual',
-      energy: ['Energy', 'Max 800 · +100 / 30 min'],
+      energy: ['Transport Funds', 'Max 800 · +100 / 30 min'],
       key: [['Giant Carriage', '1 hour with your alliance']],
     }),
   },

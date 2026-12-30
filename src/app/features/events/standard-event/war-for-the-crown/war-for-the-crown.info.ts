@@ -14,7 +14,7 @@ export const warForTheCrownInfo: EventInfo = {
       duration: { Earl: '1–2 days', Duke: '2 days' },
       type: 'Alliance',
       scope: ['Cross-Server'],
-      energy: ['Energy', 'Max 24 · +3 / 30 min'],
+      energy: ['Troops', 'Max 24 · +3 / 30 min'],
       key: [
         ['Score', 'Battle Merits'],
         ['Allies', 'Form a Union'],
