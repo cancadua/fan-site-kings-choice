@@ -8,6 +8,6 @@ export interface SiteUpdate {
 
 export const LATEST_UPDATE: SiteUpdate = {
   id: 'progression-2026-12',
-  text: 'New: daily plan and Lord Level guide',
-  route: '/progression/daily-plan',
+  text: 'New: 8 guides to grow faster',
+  route: '/progression',
 };

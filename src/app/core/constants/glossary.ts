@@ -159,7 +159,7 @@ export const GLOSSARY = {
   bloodline: {
     term: 'Bloodline',
     definition:
-      'A pet trait that helps in one event or activity. Several events have their own, for example Dragon Island Treasure Hunt.',
+      'A pet trait that helps in one event or daily activity. It needs two abilities: 60 in both for Pure, 75 for Royal, 90 for Legendary.',
     event: Event.DragonIslandTreasureHunt,
   },
   'journey-mode': {

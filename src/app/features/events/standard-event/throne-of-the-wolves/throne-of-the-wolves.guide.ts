@@ -9,6 +9,7 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
       points: [
         'Stamina caps at 64. It was 60 before May 2026.',
         'The Lupine King can turn other lords into werewolves. You get a message when it happens to you.',
+        'A pet with this [[bloodline|bloodline]] gives 8, 16 or 24 Drumsticks once a day. It needs Physique and Liveliness.',
       ],
     },
   ],

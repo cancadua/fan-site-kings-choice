@@ -9,6 +9,7 @@ export const mysteriousDesertGuide = defineShortGuide('Mysterious Desert', {
       points: [
         'A battle ends after 25 rounds. It was 20 before January 2026.',
         'The Sand Zone shows which alliances have attacked you there.',
+        'A pet with this [[bloodline|bloodline]] gives 5, 10 or 15 Stamina once a day. It needs Obedience and Friendliness.',
       ],
     },
   ],

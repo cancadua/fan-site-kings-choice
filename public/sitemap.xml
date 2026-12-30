@@ -165,6 +165,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kc-lords-tavern.com/progression/negotiation/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/progression/alliance-work/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/progression/expeditions/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/progression/pets/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kc-lords-tavern.com/knight-development/overview/</loc>
     <priority>0.8</priority>
   </url>

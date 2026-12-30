@@ -19,6 +19,7 @@ export const warOfTheLionsGuide = defineGuide('War of the Lions', {
         'Each day needs one attacker and one defender, and nobody serves twice. Plan for six knights.',
         "One [[war-bugle|War Bugle]] is one attack. It deals the attacker's total attributes, and that damage is your score.",
         'Defenders have three times their attributes as HP but bring you no points.',
+        'A pet with this [[bloodline|bloodline]] gives 2, 4 or 6 extra bugles once a day. It needs Intelligence and Friendliness.',
       ],
     },
     {

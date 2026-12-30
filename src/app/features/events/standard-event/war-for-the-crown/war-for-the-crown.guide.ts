@@ -9,6 +9,7 @@ export const warForTheCrownGuide = defineShortGuide('War for the Crown', {
       points: [
         'Troops come in different types, and you decide what to train.',
         'A Union gets its own chat channel once it is formed.',
+        'A pet with the Royal War [[bloodline|bloodline]] gives 3, 6 or 9 Troops once a day. It needs Intelligence and Friendliness.',
       ],
     },
   ],

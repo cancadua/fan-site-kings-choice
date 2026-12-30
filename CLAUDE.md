@@ -21,7 +21,7 @@ src/app/
 │   └── enums/                # TypeScript enums (Event, Continent)
 ├── features/                 # Feature modules (lazy-loaded routes)
 │   ├── home/                 # Home page feature
-│   ├── progression/          # Goals, prestige, daily plan (texts in progression.data.ts)
+│   ├── progression/          # Goals, prestige, daily plan (texts in pages/)
 │   ├── events/               # Events list and management
 │   │   └── uncharted-waters/ # Specific event implementation
 │   └── [other-features]/
@@ -421,7 +421,7 @@ Only events with their own tools (such as Uncharted Waters) need a separate comp
 
 ### Adding a Progression Page
 
-The Progression section is data only: add an entry to `features/progression/progression.data.ts` and its URL to the sitemap;
+The Progression section is data only: add a file to `features/progression/pages/`, list it in `progression.data.ts` and add its URL to the sitemap;
 the menu, search and prerendering follow. A block can hold text, points, a table, links, a note and a `checklist`. With `renewal: 'day'`
 or `'week'` its ticks clear by themselves, following the visitor's own calendar.
 
