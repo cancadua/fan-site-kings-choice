@@ -94,16 +94,37 @@
           'At 100% it is harvested for points and leaves the tile.',
         ]"
       />
-      <app-content-text>What a good place gives:</app-content-text>
+      <app-content-text
+        >The numbers on a tile show how many crops stand there and how many fit.
+        MAX means full.</app-content-text
+      >
+      <app-content-text>Points for planting:</app-content-text>
+      <app-content-table [table]="plantingPoints" />
+      <app-content-note
+        >Only the rarity counts here. The kind of crop, the tile and the bonuses
+        do not change these points. Read in the Cross-Server
+        round.</app-content-note
+      >
+    </app-content-section>
+    <app-content-section heading="Good neighbors">
+      <app-content-text
+        >Animals like to stand next to their food, and plants next to other
+        plants.</app-content-text
+      >
+      <app-content-table [table]="neighbors" />
+      <app-content-text>A good place can give:</app-content-text>
       <app-content-list
         [items]="[
-          'Terrain the crop likes: 10% less time for each piece.',
-          'A matching crop next to it: 1 more piece.',
+          '10% less time for each piece',
+          '1 more piece',
+          'A bigger yield',
+          '10% more value',
         ]"
       />
       <app-content-note
-        >The game shows Perfect when the terrain and a neighbor both
-        match.</app-content-note
+        >Choose a card and the game marks the tiles. Blue is food for your crop,
+        red is an animal that eats it. Lions and grass are not in the table
+        yet.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Tiles and statues">
@@ -112,7 +133,7 @@
           'A new tile opens when the alliance has given enough Tile Fragments. Its terrain is random.',
           'Every new tile costs more. On a grown island it was 25 fragments.',
           'On a Relic Tile the alliance builds one statue. It lets extra crops grow on some terrain.',
-          'One statue cost 75 Statue Materials. Materials given to a statue that is never finished come back.',
+          'A statue cost 50 to 75 Statue Materials. Materials given to a statue that is never finished come back.',
           'Everyone who gave something gets points when the tile or statue is done.',
         ]"
       />
@@ -217,6 +238,7 @@
         <app-content-list
           [items]="[
             'Plant the crops with the longest production first, so they have time to finish.',
+            'Keep some Hourglasses for full tiles. When nothing is free for your cards, a faster harvest makes room.',
             'Do not end with crops in your hand. Even a weak one gives points for planting.',
           ]"
         />
