@@ -16,7 +16,8 @@ export const negotiation: ProgressionSection = {
       points: [
         'What counts is the level of the lord who opened the table, not yours. Sit with the highest lord of your alliance.',
         'One table of a Superior Lord 5 gives as much as 16 tables of a Superior Lord 1.',
-        'The lord who opened the table got 20% more on top of his title at the table we checked. If you are the highest lord, open one yourself.',
+        'If you are the highest lord, open a table yourself. At the one we checked, its owner got 20% more on top of his title.',
+        'A pet with the Negotiation bloodline raises your yield by 4, 8 or 12% when you hold a negotiation. It needs Physique and Obedience.',
         'A session can last 9 hours, so start it before a longer break.',
       ],
       table: {
@@ -94,7 +95,7 @@ export const negotiation: ProgressionSection = {
     },
     {
       heading: 'About these numbers',
-      text: 'Title order, decree values, cards and 1,024 points a minute were read in the game in December 2026. The other points per minute, the bonuses of King and Baron and the number of seats come from the One Chilled Gamer guides.',
+      text: 'Title order, decree values, cards, the pet bonus and 1,024 points a minute were read in the game in December 2026. We do not know yet if the 20% of the owner is the same at every table. The other points per minute, the bonuses of King and Baron and the number of seats come from the One Chilled Gamer guides.',
     },
   ],
 };

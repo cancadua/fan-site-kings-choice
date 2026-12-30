@@ -30,7 +30,7 @@ export const pets: ProgressionSection = {
       },
     },
     {
-      heading: 'Which abilities you need',
+      heading: 'Which abilities events need',
       text: 'Events that need the same two abilities stand together.',
       table: {
         label: 'The two abilities of each bloodline',
@@ -53,7 +53,7 @@ export const pets: ProgressionSection = {
       note: 'On the pet, War for the Crown has the name Royal War.',
     },
     {
-      heading: 'What you get',
+      heading: 'What you get in events',
       points: [
         'Stamina in Dragon Island Treasure Hunt, Mysterious Desert, Royal Mine and School of Athens. Energy in Siege of the Undead.',
         'Troops in War for the Crown, War Bugles in the Fortress War of War of the Lions, Drumsticks in Throne of the Wolves, Supply Barrels in Uncharted Waters.',
@@ -65,7 +65,7 @@ export const pets: ProgressionSection = {
         rows: [
           ['War for the Crown', '3', '6', '9'],
           ['War of the Lions', '2', '4', '6'],
-          ['Dragon Island', '4', '8', '12'],
+          ['Dragon Treasure Hunt', '4', '8', '12'],
           ['Mysterious Desert', '5', '10', '15'],
           ['Siege of the Undead', '300', '500', '700'],
           ['Throne of the Wolves', '8', '16', '24'],
@@ -77,6 +77,29 @@ export const pets: ProgressionSection = {
           ['Masquerade Ball', '2', '4', '6'],
         ],
       },
+    },
+    {
+      heading: 'Bloodlines outside events',
+      text: 'These help all year, not only during an event.',
+      points: [
+        'Negotiation: 4, 8 or 12% more yield when you hold a negotiation.',
+        'Knights Parade: 35, 60 or 100 more prestige.',
+        'Ballroom: 3, 6 or 10% more Power Points when you choose a ball strategy.',
+        'Dragon Bounty: 10, 20 or 30% of spillover damage in alliance dungeons counts as normal damage.',
+        'Dragon Island: you collect resources 10, 20 or 30% faster.',
+      ],
+      table: {
+        label: 'The two abilities of bloodlines outside events',
+        columns: ['Activity', 'Abilities'],
+        rows: [
+          ['Negotiation', 'Physique, Obedience'],
+          ['Knights Parade', 'Intelligence, Friendliness'],
+          ['Ballroom', 'Intelligence, Obedience'],
+          ['Dragon Bounty', 'Physique, Friendliness'],
+          ['Dragon Island', 'Liveliness, Friendliness'],
+        ],
+      },
+      note: 'War of Conquest has a bloodline too, but we have not seen it yet.',
     },
     {
       heading: 'How much it is worth',
@@ -92,7 +115,7 @@ export const pets: ProgressionSection = {
       heading: 'Which pet to train first',
       points: [
         'Start with an event you play for rank. There a few more attacks can change your place.',
-        'Bloodlines for daily activities work all year, not only during an event.',
+        'For steady growth take Negotiation or Knights Parade: you use them every week of the year.',
         'Finish one pet to Legendary before you start the next one. Two Pure pets for one event do not help.',
         'Pet your animals every day. We had 6 petting chances, and the highest pet level is 50.',
       ],

@@ -26,6 +26,7 @@ export const allianceWork: ProgressionSection = {
         'Damage depends on Knight Power, so your best knights matter most. Weak ones still bring coins.',
         'Dungeons bring up to 20 Contribution Points a day, and Alliance Coins or Trial Coins on top.',
         'A Challenge Badge gives a knight one more fight.',
+        'A pet with the Dragon Bounty bloodline turns 10, 20 or 30% of spillover damage into normal damage. It needs Physique and Friendliness.',
         'Leaders and deputies open dungeons with Alliance Wealth. Elites can open one too, but only with Gold.',
         'A higher alliance level unlocks stronger dragons. Level 11 opens the Dragon of Resurrection, whose HP never runs out.',
       ],
