@@ -9,6 +9,7 @@ export const royalMineGuide = defineShortGuide('Royal Mine', {
       points: [
         'Quick Mode is switched off only during the last hour of the final day.',
         'Lords from one server can fight practice battles.',
+        'A pet with this [[bloodline|bloodline]] gives 5, 10 or 15 energy once a day. It needs Liveliness and Friendliness.',
       ],
     },
   ],
