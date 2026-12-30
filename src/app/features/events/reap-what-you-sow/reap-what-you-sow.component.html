@@ -34,12 +34,22 @@
       <app-content-list
         [items]="[
           '100 Exploration EXP boosted by your expedition knights boost (0-20%)',
-          '1 Tile Material or Statue Material',
+          '1 Tile Fragment or Statue Material',
           '1 random Crop or Item',
         ]"
       />
       <app-content-text>Stamina:</app-content-text>
-      <app-content-list [items]="['Max 28', '+4 every 30 minutes']" />
+      <app-content-list
+        [items]="[
+          'Max 28',
+          '+4 every 30 minutes',
+          'Full again after 3 and a half hours',
+        ]"
+      />
+      <app-content-note
+        >Your hand holds 30 crops and 100 items. The event is open for 12 hours
+        a day.</app-content-note
+      >
     </app-content-section>
     <app-content-section heading="Exploration level">
       <app-content-text>
@@ -74,9 +84,46 @@
         [items]="['More points', 'Longer production', 'Better loot']"
       />
     </app-content-section>
+    <app-content-section heading="Planting">
+      <app-content-list
+        [items]="[
+          'Each tile takes only certain crops. The better its fertility, the more of one crop fits on it.',
+          'You get points at once for planting.',
+          'Then the crop produces, one piece after a set time.',
+          'At 60% of its output other alliances can loot it.',
+          'At 100% it is harvested for points and leaves the tile.',
+        ]"
+      />
+      <app-content-text>What a good place gives:</app-content-text>
+      <app-content-list
+        [items]="[
+          'Terrain the crop likes: 10% less time for each piece.',
+          'A matching crop next to it: 1 more piece.',
+        ]"
+      />
+      <app-content-note
+        >The game shows Perfect when the terrain and a neighbor both
+        match.</app-content-note
+      >
+    </app-content-section>
+    <app-content-section heading="Tiles and statues">
+      <app-content-list
+        [items]="[
+          'A new tile opens when the alliance has given enough Tile Fragments. Its terrain is random.',
+          'Every new tile costs more. On a grown island it was 25 fragments.',
+          'On a Relic Tile the alliance builds one statue. It lets extra crops grow on some terrain.',
+          'One statue cost 75 Statue Materials. Materials given to a statue that is never finished come back.',
+          'Everyone who gave something gets points when the tile or statue is done.',
+        ]"
+      />
+      <app-content-note
+        >Example: Sand Modification lets berries grow on land and trees on
+        sand.</app-content-note
+      >
+    </app-content-section>
     <app-content-section heading="Items">
       <div class="item-block">
-        <h3 class="item-title">Blessing Tree</h3>
+        <h3 class="item-title">Blessed Tree</h3>
         <app-content-text>
           Multiple trees stack to provide cumulative benefits.
         </app-content-text>
@@ -84,6 +131,13 @@
       <div class="item-block">
         <h3 class="item-title">Hourglass</h3>
         <app-content-text>Speeds up nearby crops</app-content-text>
+      </div>
+      <div class="item-block">
+        <h3 class="item-title">Trap</h3>
+        <app-content-text
+          >Takes 30% of full power from one random looting
+          knight</app-content-text
+        >
       </div>
       <div class="item-block">
         <h3 class="item-title">Loot Tool</h3>
@@ -102,6 +156,13 @@
       <app-content-text>Tile defenses:</app-content-text>
       <app-content-list
         [items]="['Up to 5 knights', 'Traps activate before battle']"
+      />
+      <app-content-text>Loot from one attack:</app-content-text>
+      <app-content-list
+        [items]="[
+          'Won: 20% of what is left on the tile',
+          'Lost: 5% of what is left on the tile',
+        ]"
       />
     </app-content-section>
   } @else if (activeTab().value === 'smart-play') {
@@ -133,8 +194,8 @@
         <app-content-list
           [items]="[
             'Preferred terrain (-10% production time)',
-            'Neighbor Bonus #1 (+10%)',
-            'Neighbor Bonus #2 (+10%)',
+            'Neighbor Bonus #1 (more pieces)',
+            'Neighbor Bonus #2 (more pieces)',
           ]"
         />
         <app-content-note>
@@ -144,14 +205,21 @@
         <app-content-text>Save resources for expensive crops:</app-content-text>
         <app-content-list
           [items]="[
-            'Save Blessing Trees for Yellow+ crops.',
-            'Save Hourglasses for expensive crops.',
+            'Save Blessed Trees for Yellow+ crops.',
+            'Save Hourglasses for expensive crops, and use them when a crop gets close to 60%. It then spends less time open to looting.',
             'Save Loot Tools for the last day.',
           ]"
         />
         <app-content-note>
           Stacked bonuses can produce massive amount of score.
         </app-content-note>
+        <app-content-text>Near the end of the last day:</app-content-text>
+        <app-content-list
+          [items]="[
+            'Plant the crops with the longest production first, so they have time to finish.',
+            'Do not end with crops in your hand. Even a weak one gives points for planting.',
+          ]"
+        />
       </app-content-step>
       <app-content-step heading="Defend valuable crops">
         <app-content-text>Protect Purple+ crops with:</app-content-text>
@@ -170,6 +238,12 @@
           materials are available — both improve your alliance's farming options
           and provide rewards.
         </app-content-note>
+        <app-content-list
+          [items]="[
+            'Agree on one tile and one statue at a time. Materials spread over several finish nothing.',
+            'Go back to a finished tile and claim your points.',
+          ]"
+        />
       </app-content-step>
       <app-content-step heading="Loot wisely">
         <app-content-text
@@ -179,6 +253,12 @@
           Later in the event, enemies have far more high-rarity crops, making
           Loot Tools much more valuable.
         </app-content-note>
+        <app-content-list
+          [items]="[
+            'Every attack leaves less for the next one, so be early on a rich tile.',
+            'A lost attack still brings 5%. Do not end the event with unused Loot Tools.',
+          ]"
+        />
       </app-content-step>
     </app-content-steps>
   }
