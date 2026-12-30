@@ -104,12 +104,14 @@
         >The numbers on a tile show how many crops stand there and how many fit.
         MAX means full.</app-content-text
       >
-      <app-content-text>What one crop gives:</app-content-text>
+      <app-content-text>Points for planting:</app-content-text>
       <app-content-table [table]="cropValues" />
+      <app-content-text>Value of the crop:</app-content-text>
+      <app-content-table [table]="harvestValues" />
       <app-content-note
-        >Points for planting depend only on the rarity. The harvest is worth
-        much more, so a good tile matters. Read in the Cross-Server
-        round.</app-content-note
+        >The harvest is worth much more than planting. We saw at least one crop
+        for each number and filled in the others of the same row. Read in the
+        Cross-Server round.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Crop bonuses">
@@ -122,7 +124,7 @@
           'The best tile: 10% less time for each piece and 1 more piece.',
           'Plants: two different plants of the same group on the tiles around give 10% more value.',
           'Frogs, rabbits, squirrels and deer: 3 or more crops they eat around give a 10% bigger yield.',
-          'Turtles, storks, wolves and lions have no best tile. 3 crops they eat give a 10% bigger yield, two different kinds give 10% more value.',
+          'Turtles, storks, wolves and lions have no best tile. Enough food around gives a 10% bigger yield: 3 crops for turtles, 4 for storks and lions. Two different kinds of food give 10% more value.',
         ]"
       />
       <app-content-text>Tiles for each crop:</app-content-text>
@@ -140,29 +142,33 @@
       <app-content-list
         [items]="[
           'A new tile opens when the alliance has given enough Tile Fragments. Its terrain is random.',
-          'Every new tile costs more. On a grown island it was 25 fragments.',
-          'On a Relic Tile the alliance builds one statue. It lets extra crops grow on some terrain.',
-          'A statue cost 45 to 75 Statue Materials. Materials given to a statue that is never finished come back.',
-          'Everyone who gave something gets points when the tile or statue is done.',
+          'Every new tile costs more. On a grown island it was 25 to 30 fragments.',
+          'On a Relic Tile the alliance builds one statue.',
+          'A statue cost 45 to 115 Statue Materials. You can take yours back while it is not finished.',
+          'Everyone who gave something gets points when the tile or statue is done. For a statue it was 2,500 for each material.',
         ]"
       />
+      <app-content-table [table]="statues" />
       <app-content-note
-        >Example: Sand Modification lets berries grow on land and trees on sand.
-        On an island with a reeds statue, reeds also fed rabbits and
-        deer.</app-content-note
+        >Examples: Sand Blessing adds 1 place on sand, Sand Modification lets
+        berries grow on land and trees on sand, Mushroom Cultivation makes
+        mushrooms food for turtles and frogs.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Items">
       <div class="item-block">
-        <h3 class="item-title">Blessed Tree</h3>
-        <app-content-text>
-          Multiple trees stack to provide cumulative benefits.
-        </app-content-text>
+        <h3 class="item-title">Blessing Tree</h3>
+        <app-content-text
+          >Every crop next to it gives extra points. A purple tree: 15,000 for
+          each crop, up to 35 crops, for 2 hours. Different trees
+          stack.</app-content-text
+        >
       </div>
       <div class="item-block">
         <h3 class="item-title">Hourglass</h3>
         <app-content-text
-          >Speeds up nearby crops. A blue one: by 3 minutes</app-content-text
+          >Speeds up all crops in its area. Blue: 3 minutes, purple: 7 and a
+          half, orange: 15</app-content-text
         >
       </div>
       <div class="item-block">
@@ -249,7 +255,8 @@
         <app-content-text>Save resources for expensive crops:</app-content-text>
         <app-content-list
           [items]="[
-            'Save Blessed Trees for Yellow+ crops.',
+            'Place a Blessing Tree in the middle of free tiles and fill them at once. Every crop gets the same extra points, so even a weak card is worth more there.',
+            'The best place is between two trees: the crop gets the points from both.',
             'Save Hourglasses for expensive crops, and use them when a crop gets close to 60%. It then spends less time open to looting.',
             'Save Loot Tools for the last day.',
           ]"
@@ -286,6 +293,7 @@
         <app-content-list
           [items]="[
             'Agree on one tile and one statue at a time. Materials spread over several finish nothing.',
+            'Near the end give materials to the statue closest to done. Points come only when it is finished.',
             'Go back to a finished tile and claim your points.',
           ]"
         />

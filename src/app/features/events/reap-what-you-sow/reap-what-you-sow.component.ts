@@ -34,13 +34,34 @@ export class ReapWhatYouSowComponent extends TabbedPage {
   };
 
   readonly cropValues: ContentTable = {
-    label: 'Points and production time of one crop by rarity',
-    columns: ['Rarity', 'Planting', 'Value', 'Per piece'],
+    label: 'Points for planting and production time by rarity',
+    columns: ['Rarity', 'Planting', 'Per piece'],
     rows: [
-      ['Flawed', '2,000', '10K', '90 s'],
-      ['Common', '3,000', '15–21K', '120 s'],
-      ['Fine', '5,000', '25–29K', '150 s'],
-      ['Excellent', '7,000', '35K', '180 s'],
+      ['Flawed', '2,000', '90 s'],
+      ['Common', '3,000', '120 s'],
+      ['Fine', '5,000', '150 s'],
+      ['Excellent', '7,000', '180 s'],
+    ],
+  };
+
+  readonly harvestValues: ContentTable = {
+    label: 'Crop value by kind and rarity',
+    columns: ['Crop', 'Common · Fine · Excellent'],
+    rows: [
+      ['Trees, lions', '21K · 33K · ?'],
+      ['Berries, mushrooms, lotus, storks', '18K · 29K · 43K'],
+      ['Grass, reeds, frogs, turtles, deer', '15K · 25K · 35K'],
+    ],
+  };
+
+  readonly statues: ContentTable = {
+    label: 'Kinds of statues',
+    columns: ['Kind', 'What it does'],
+    rows: [
+      ['Blessing', 'One more crop fits on every tile of one terrain'],
+      ['Modification', 'More kinds of crops grow on a terrain'],
+      ['New food', 'An animal gets a bonus from one more crop'],
+      ['Animal', 'Its bonus needs one kind of food less'],
     ],
   };
 
@@ -57,7 +78,9 @@ export class ReapWhatYouSowComponent extends TabbedPage {
       ['Frogs', 'Swamp', 'Lake'],
       ['Rabbits', 'Grass', '?'],
       ['Squirrels', 'Forest', '?'],
-      ['Deer', 'Land', '?'],
+      ['Deer', 'Land', 'Grass, Sand, Forest'],
+      ['Turtles, storks', '–', 'Lake, Swamp'],
+      ['Lions', '–', 'Grass, Land, Sand, Forest'],
     ],
   };
 
