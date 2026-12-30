@@ -9,6 +9,7 @@ export const scarletBeautyGuide = defineGuide('Scarlet Beauty', {
       points: [
         'You hold up to 40 explorations and get 1 back every 6 minutes.',
         '[[silver-sword|Silver Swords]] pay for attacks. You start with 10 and can hold 20.',
+        'A Silver Scabbard gives 3 swords back.',
         'Damage comes from your Lord Power.',
       ],
     },
@@ -23,8 +24,9 @@ export const scarletBeautyGuide = defineGuide('Scarlet Beauty', {
     {
       heading: 'The Scarlet Beauty',
       points: [
-        'She appears after all players together have dealt enough damage, and stays for 30 minutes.',
+        'She is level 8. She appears after all players together have dealt enough damage, and stays for 30 minutes.',
         'The final blow brings a bonus to that player and the alliance.',
+        'Beating her also gives Talent EXP scrolls.',
       ],
     },
   ],
@@ -43,7 +45,7 @@ export const scarletBeautyGuide = defineGuide('Scarlet Beauty', {
     },
     {
       heading: 'Buy Lord Power for a reason',
-      text: 'Each boost adds 5%. It pays off when it turns a two-hit monster into a one-hit one, because that doubles your points per sword.',
+      text: 'Each boost adds 5% for 20 Gold. It pays off when it turns a two-hit monster into a one-hit one, because that doubles your points per sword.',
     },
     {
       heading: 'Use torches before Gold',
@@ -55,9 +57,9 @@ export const scarletBeautyGuide = defineGuide('Scarlet Beauty', {
     },
     {
       heading: 'Always free the captives',
-      text: 'It costs no swords, and they stop appearing once all are saved.',
+      text: 'It costs no swords, and they stop appearing once all are saved. After the Scarlet Beauty falls, new ones can appear.',
     },
   ],
   source:
-    "Points and prices come from a March 2024 community guide, changes from the game's update notes up to December 2026. We are still checking them in the game.",
+    "Points and prices come from a March 2024 community guide and the community wiki, changes from the game's update notes up to December 2026. We are still checking them in the game.",
 });

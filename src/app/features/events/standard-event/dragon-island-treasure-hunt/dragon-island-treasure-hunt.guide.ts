@@ -11,6 +11,7 @@ export const dragonIslandTreasureHuntGuide = defineGuide(
         points: [
           'Dragon Crystals are your score.',
           'Crystals on a ship that is still at sea when the event ends are lost.',
+          'An empty stamina bar is full after 4 hours.',
         ],
       },
       {

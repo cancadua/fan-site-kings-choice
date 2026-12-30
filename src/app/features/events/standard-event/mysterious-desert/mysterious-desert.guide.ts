@@ -8,7 +8,8 @@ export const mysteriousDesertGuide = defineShortGuide('Mysterious Desert', {
       heading: 'Good to know',
       points: [
         'A battle ends after 25 rounds. It was 20 before January 2026.',
-        'The Sand Zone shows which alliances have attacked you there.',
+        'Trying again after a lost fight costs Stamina every time.',
+        'You are full again 4 hours after you use the last Stamina.',
         'A pet with this [[bloodline|bloodline]] gives 5, 10 or 15 Stamina once a day. It needs Obedience and Friendliness.',
       ],
     },
@@ -28,7 +29,7 @@ export const mysteriousDesertGuide = defineShortGuide('Mysterious Desert', {
     },
     {
       heading: 'Attack one ruin at a time',
-      text: 'Leaders and deputies can mark ruins. One mark that everybody follows is worth more than five.',
+      text: 'Leaders and deputies can mark ruins. One mark that everybody follows is worth more than five. The Sand Zone lists attacks by other alliances, so choose the target there.',
     },
   ],
   source:

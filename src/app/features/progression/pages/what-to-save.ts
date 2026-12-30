@@ -68,6 +68,7 @@ export const whatToSave: ProgressionSection = {
       points: [
         'Anything that refills by itself: collections, affairs, arena attempts, University seats. A full limit is a loss.',
         'Everything in your first week. Use it to get through the Outpost and start saving after that.',
+        'Event stamina above the limit. In most events an empty bar is full after 4 hours, so look in that often.',
         'Items for lovers and knights you do not use. Points alone are a poor reason to spend them there.',
         'More silver than your levels and the next Silver ranking need. Take the cheap points in Naval Expedition every day.',
       ],

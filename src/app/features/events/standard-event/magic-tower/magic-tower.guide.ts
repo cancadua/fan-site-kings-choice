@@ -9,6 +9,7 @@ export const magicTowerGuide = defineShortGuide('Magic Tower', {
       points: [
         'On the way you can challenge other lords, trade with them and compete for resources.',
         'Runestones can be collected and upgraded on the way up.',
+        'The bar holds 40 Energy and an empty one is full after 4 hours.',
       ],
     },
   ],

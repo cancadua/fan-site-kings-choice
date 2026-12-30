@@ -7,7 +7,7 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
     {
       heading: 'Good to know',
       points: [
-        'Drumsticks are the energy here. They cap at 64, it was 60 before May 2026.',
+        'Drumsticks are the energy here. They cap at 64, it was 60 before March 2026. An empty bar is full after 4 hours.',
         'The Lupine King can turn other lords into werewolves. You get a message when it happens to you.',
         'A pet with this [[bloodline|bloodline]] gives 8, 16 or 24 Drumsticks once a day. It needs Physique and Liveliness.',
       ],
@@ -20,7 +20,7 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
     },
     {
       heading: 'Practice on your own server',
-      text: 'In the cross-server round, lords from one server can fight practice battles against each other. Test your team there first.',
+      text: 'In the cross-server round, lords from one server can fight practice battles against each other. Test your team there first. You can also practice against the Lupine King when he comes from your server.',
     },
     {
       heading: 'Follow the transformations',
@@ -28,5 +28,5 @@ export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
     },
   ],
   source:
-    'Rules, length and Drumsticks are confirmed by an active player (December 2026). Point values are still missing.',
+    'Rules, length and Drumsticks are confirmed by an active player (December 2026), practice battles come from the update notes. Point values are still missing.',
 });

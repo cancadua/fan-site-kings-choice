@@ -8,7 +8,7 @@ export const royalMineGuide = defineShortGuide('Royal Mine', {
       heading: 'Good to know',
       points: [
         'Quick Mode is switched off only during the last hour of the final day.',
-        'Lords from one server can fight practice battles.',
+        'An empty bar is full after 4 hours.',
         'A pet with this [[bloodline|bloodline]] gives 5, 10 or 15 Stamina once a day. It needs Liveliness and Friendliness.',
       ],
     },
@@ -16,7 +16,7 @@ export const royalMineGuide = defineShortGuide('Royal Mine', {
   tips: [
     {
       heading: 'Trade practice battles',
-      text: 'The attacker earns points as usual and the defender loses none. Agree with friends on your server and attack each other.',
+      text: 'Lords from one server can fight practice battles. The attacker earns points as usual and the defender loses none. Agree with friends on your server and attack each other.',
     },
     {
       heading: 'Do the routine early',

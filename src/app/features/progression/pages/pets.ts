@@ -18,7 +18,7 @@ export const pets: ProgressionSection = {
         'Both abilities must reach the number. The weaker one decides.',
         'Points from levels count too: 85 Intelligence with +19 is 104, enough for Legendary.',
         'The pet must be your companion. See the next part.',
-        'In most events you get the bonus once a day, when you enter. So look in on every day, even if you do not play.',
+        'In most events you get the bonus once a day, when you enter. Claim it by hand. So look in on every day, even if you do not play.',
       ],
       table: {
         label: 'Ability needed for each bloodline level',
@@ -35,7 +35,7 @@ export const pets: ProgressionSection = {
       text: 'A bloodline works only while the pet sits in a companion slot. A Legendary pet left in the garden gives nothing.',
       points: [
         'After you assign a pet, you can replace it only when the cooldown is over. Choose companions before the event starts, not on its first day.',
-        'Keep one slot for a pet that works all year and change the others for the next events.',
+        'Two special slots are only for bloodlines that work all year: Negotiation, Knights Parade, War of Conquest, Ballroom, Dragon Bounty and Dragon Island. Put such pets there and keep the other slots for events.',
         'The pet in the first slot is the one shown next to your avatar.',
       ],
     },
@@ -146,6 +146,7 @@ export const pets: ProgressionSection = {
       points: [
         'The bloodline comes from one of the parents at random. Two parents with the same one make it the safest choice.',
         'Only the abilities the parents were born with count, not the points from levels. Compare the first number, not the green one.',
+        'There are two ways. Random breeding costs 5 Pet Collars. Inheritance costs 6, and the young pet takes the special abilities of a parent.',
         'The lord who gives the Pet Collar gets the young pet. The other one gets a Pet Collar, so you can take turns with a friend.',
         'Sometimes the special abilities of the young pet change. Check which ones are in bold.',
       ],
@@ -169,7 +170,7 @@ export const pets: ProgressionSection = {
     },
     {
       heading: 'About these numbers',
-      text: 'Rules, abilities, bonuses and the list of bloodlines were read in the game in December 2026. Dragon Island Treasure Hunt comes from the community wiki. ',
+      text: 'Rules, abilities, bonuses and the list of bloodlines were read in the game in December 2026. Dragon Island Treasure Hunt comes from the community wiki, the two special slots and the two ways of breeding from the update notes.',
     },
   ],
 };

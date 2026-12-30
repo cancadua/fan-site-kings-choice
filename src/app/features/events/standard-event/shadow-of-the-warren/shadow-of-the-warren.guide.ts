@@ -8,7 +8,8 @@ export const shadowOfTheWarrenGuide = defineShortGuide('Shadow of the Warren', {
       heading: 'Good to know',
       points: [
         'Crystals in the warrens are mined while you explore.',
-        'Quick battles need less stamina since July 2026.',
+        'Quick battles need less stamina since June 2026.',
+        'The bar holds 80 Stamina and an empty one is full after 4 hours.',
       ],
     },
   ],
