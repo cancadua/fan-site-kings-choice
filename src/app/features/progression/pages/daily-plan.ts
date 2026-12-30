@@ -80,6 +80,10 @@ export const dailyPlan: ProgressionSection = {
           },
           { title: 'Champagne Fair', text: 'Three times.' },
           {
+            title: 'Pets',
+            text: 'Use the petting chances and check the new pet in the Pet Shop.',
+          },
+          {
             title: 'Naval Expedition',
             text: 'Gold and gifts for silver. Stop when the price climbs too high.',
           },

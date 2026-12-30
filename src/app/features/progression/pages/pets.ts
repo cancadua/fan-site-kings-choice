@@ -16,7 +16,8 @@ export const pets: ProgressionSection = {
       text: 'Every pet has one bloodline, tied to one event or one daily activity. It works when two of its five abilities are high enough.',
       points: [
         'Both abilities must reach the number. The weaker one decides.',
-        'Bonus points count too: 85 Intelligence with +19 is 104, enough for Legendary.',
+        'Points from levels count too: 85 Intelligence with +19 is 104, enough for Legendary.',
+        'The pet must be your companion. See the next part.',
         'In most events you get the bonus once a day, when you enter. So look in on every day, even if you do not play.',
       ],
       table: {
@@ -28,6 +29,15 @@ export const pets: ProgressionSection = {
           ['Legendary', '90'],
         ],
       },
+    },
+    {
+      heading: 'Set the pet as a companion',
+      text: 'A bloodline works only while the pet sits in a companion slot. A Legendary pet left in the garden gives nothing.',
+      points: [
+        'After you assign a pet, you can replace it only when the cooldown is over. Choose companions before the event starts, not on its first day.',
+        'Keep one slot for a pet that works all year and change the others for the next events.',
+        'The pet in the first slot is the one shown next to your avatar.',
+      ],
     },
     {
       heading: 'Which abilities events need',
@@ -117,7 +127,34 @@ export const pets: ProgressionSection = {
         'Start with an event you play for rank. There a few more attacks can change your place.',
         'For steady growth take Negotiation or Knights Parade: you use them every week of the year.',
         'Finish one pet to Legendary before you start the next one. Two Pure pets for one event do not help.',
-        'Pet your animals every day. We had 6 petting chances, and the highest pet level is 50.',
+      ],
+    },
+    {
+      heading: 'Raising a pet',
+      points: [
+        'A pet starts at level 0. Petting and feeding give it EXP, and the highest level is 50.',
+        'Every level adds 1 point to a random ability. The two abilities in bold, the ones of its bloodline, are chosen more often.',
+        'On one pet at level 50, 40 of the 49 extra points went to those two, about 20 to each. So a pet born with around 70 in both can reach Legendary.',
+        'Look at the numbers at birth before you spend food. A pet with 40 in one of them will hardly get past Pure.',
+        'One petting chance comes back every 8 hours. With room for 6, they are full after two days, so do not leave them longer.',
+      ],
+    },
+    {
+      heading: 'Breeding',
+      text: 'Only grown pets can breed, so both must be at the highest level. Different species cannot breed with each other.',
+      points: [
+        'The bloodline comes from one of the parents at random. Two parents with the same one make it the safest choice.',
+        'Only the abilities the parents were born with count, not the points from levels. Compare the first number, not the green one.',
+        'The lord who gives the Pet Collar gets the young pet. The other one gets a Pet Collar, so you can take turns with a friend.',
+        'Sometimes the special abilities of the young pet change. Check which ones are in bold.',
+      ],
+    },
+    {
+      heading: 'Slots, shop and release',
+      points: [
+        'A new pet appears in the Pet Shop every day. Look for a good pair of abilities, not for the breed you like.',
+        'With all slots full you cannot get another pet. Make room before you breed. More slots cost Gold.',
+        'A released pet never comes back. Lock the ones you want to keep.',
       ],
     },
     {
@@ -131,7 +168,7 @@ export const pets: ProgressionSection = {
     },
     {
       heading: 'About these numbers',
-      text: 'Abilities, bonuses and the list of bloodlines were read in the game in December 2026. Dragon Island Treasure Hunt comes from the community wiki. How breeding passes a bloodline on is still missing.',
+      text: 'Rules, abilities, bonuses and the list of bloodlines were read in the game in December 2026. Dragon Island Treasure Hunt comes from the community wiki. ',
     },
   ],
 };
