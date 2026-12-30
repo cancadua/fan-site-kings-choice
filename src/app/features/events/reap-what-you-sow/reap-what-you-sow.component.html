@@ -64,6 +64,12 @@
           'Delegating up to 4 knights (uses Total Talents only)',
         ]"
       />
+      <app-content-text
+        >Level 3 needs 4,000 EXP: 40 explorations, or 34 with the full
+        bonus.</app-content-text
+      >
+      <app-content-text>Chance for each rarity:</app-content-text>
+      <app-content-table [table]="rarityChances" />
       <app-content-note
         >Maximum EXP bonus from delegation: +20%</app-content-note
       >
@@ -98,33 +104,35 @@
         >The numbers on a tile show how many crops stand there and how many fit.
         MAX means full.</app-content-text
       >
-      <app-content-text>Points for planting:</app-content-text>
-      <app-content-table [table]="plantingPoints" />
+      <app-content-text>What one crop gives:</app-content-text>
+      <app-content-table [table]="cropValues" />
       <app-content-note
-        >Only the rarity counts here. The kind of crop, the tile and the bonuses
-        do not change these points. Read in the Cross-Server
+        >Points for planting depend only on the rarity. The harvest is worth
+        much more, so a good tile matters. Read in the Cross-Server
         round.</app-content-note
       >
     </app-content-section>
-    <app-content-section heading="Good neighbors">
+    <app-content-section heading="Crop bonuses">
       <app-content-text
-        >Animals like to stand next to their food, and plants next to other
-        plants.</app-content-text
+        >A crop can have two bonuses. The game shows Cool for one and Perfect
+        for both.</app-content-text
       >
-      <app-content-table [table]="neighbors" />
-      <app-content-text>A good place can give:</app-content-text>
       <app-content-list
         [items]="[
-          '10% less time for each piece',
-          '1 more piece',
-          'A bigger yield',
-          '10% more value',
+          'The best tile: 10% less time for each piece and 1 more piece.',
+          'Plants: two different plants of the same group on the tiles around give 10% more value.',
+          'Frogs: 3 or more lotus and reeds around give a 10% bigger yield.',
+          'Turtles, storks and wolves: a bigger yield and more value from the food around them.',
         ]"
       />
+      <app-content-text>Tiles for each crop:</app-content-text>
+      <app-content-table [table]="tiles" />
+      <app-content-text>What to put around:</app-content-text>
+      <app-content-table [table]="neighbors" />
       <app-content-note
         >Choose a card and the game marks the tiles. Blue is food for your crop,
-        red is an animal that eats it. Lions and grass are not in the table
-        yet.</app-content-note
+        red is an animal that eats it. A question mark means that we have not
+        seen it yet.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Tiles and statues">
@@ -151,7 +159,9 @@
       </div>
       <div class="item-block">
         <h3 class="item-title">Hourglass</h3>
-        <app-content-text>Speeds up nearby crops</app-content-text>
+        <app-content-text
+          >Speeds up nearby crops. A blue one: by 3 minutes</app-content-text
+        >
       </div>
       <div class="item-block">
         <h3 class="item-title">Trap</h3>
@@ -193,7 +203,8 @@
           [items]="['Stay active, keep your moves away from overflow.']"
         />
         <app-content-note>
-          More moves, more score. More moves, higher level, even more score.
+          More moves, more score. More moves, higher level, even more score. At
+          level 3 an Excellent crop comes 23 times more often than at level 2.
         </app-content-note>
       </app-content-step>
       <app-content-step heading="Delegate knights">
@@ -214,15 +225,21 @@
         >
         <app-content-list
           [items]="[
-            'Preferred terrain (-10% production time)',
-            'Neighbor Bonus #1 (more pieces)',
-            'Neighbor Bonus #2 (more pieces)',
+            'The best tile (less time, 1 more piece)',
+            'The right crops around it (10% more)',
           ]"
         />
         <app-content-note>
           Don't rush Purple/Yellow/Orange crops — high rarity crops are worth
           waiting for.
         </app-content-note>
+        <app-content-list
+          [items]="[
+            'Make a ring of grass, berries, mushrooms and trees that touch each other. Every new one can switch on the bonus of its neighbors too.',
+            'Crops count, not tiles: one tile with 3 lotus is enough for the frogs next to it.',
+            'The order does not matter. A neighbor planted later still switches the bonus on.',
+          ]"
+        />
         <app-content-text>Save resources for expensive crops:</app-content-text>
         <app-content-list
           [items]="[

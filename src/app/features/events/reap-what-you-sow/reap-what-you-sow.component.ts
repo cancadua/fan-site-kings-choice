@@ -18,14 +18,45 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReapWhatYouSowComponent extends TabbedPage {
-  readonly plantingPoints: ContentTable = {
-    label: 'Points for planting one crop',
-    columns: ['Rarity', 'Points'],
+  readonly rarityChances: ContentTable = {
+    label: 'Chance for each crop rarity by Exploration Level',
+    columns: ['Rarity', 'Level 2', 'Level 3'],
     rows: [
-      ['Flawed', '2,000'],
-      ['Common', '3,000'],
-      ['Fine', '5,000'],
-      ['Excellent', '7,000'],
+      ['Flawed', '33%', '25%'],
+      ['Common', '33%', '25%'],
+      ['Fine', '32%', '25%'],
+      ['Excellent', '1%', '23%'],
+      ['Rare', '0.5%', '1%'],
+      ['Exquisite', '0.3%', '0.6%'],
+      ['Perfect', '0.2%', '0.4%'],
+      ['Legendary', '0%', '0%'],
+    ],
+  };
+
+  readonly cropValues: ContentTable = {
+    label: 'Points and production time of one crop by rarity',
+    columns: ['Rarity', 'Planting', 'Value', 'Per piece'],
+    rows: [
+      ['Flawed', '2,000', '10K', '90 s'],
+      ['Common', '3,000', '18–21K', '120 s'],
+      ['Fine', '5,000', '25–29K', '150 s'],
+      ['Excellent', '7,000', '35K', '180 s'],
+    ],
+  };
+
+  readonly tiles: ContentTable = {
+    label: 'Best tile and other tiles for each crop',
+    columns: ['Crop', 'Best tile', 'Also on'],
+    rows: [
+      ['Grass', 'Grass', 'Land, Sand'],
+      ['Berries', 'Sand', 'Grass, Forest'],
+      ['Mushrooms', 'Land', 'Sand, Forest'],
+      ['Trees', 'Forest', 'Grass, Land'],
+      ['Lotus', 'Swamp', 'Lake'],
+      ['Reeds', 'Lake', 'Swamp'],
+      ['Frogs', 'Swamp', 'Lake'],
+      ['Rabbits', 'Grass', '?'],
+      ['Squirrels', 'Forest', '?'],
     ],
   };
 
@@ -33,14 +64,15 @@ export class ReapWhatYouSowComponent extends TabbedPage {
     label: 'Crops that give a bonus next to each other',
     columns: ['Crop', 'Put it next to'],
     rows: [
-      ['Storks', 'Frogs, turtles, rabbits'],
-      ['Wolves', 'Rabbits, squirrels, deer'],
+      ['Grass, berries, mushrooms, trees', 'Two different ones of these four'],
+      ['Lotus, reeds', 'Both lotus and reeds'],
       ['Frogs, turtles', 'Lotus, reeds'],
       ['Rabbits', 'Mushrooms, reeds'],
       ['Squirrels', 'Mushrooms, trees'],
       ['Deer', 'Berries, reeds'],
-      ['Reeds', 'Reeds, lotus'],
-      ['Berries, mushrooms, trees', 'Each other, grass'],
+      ['Storks', 'Frogs, turtles, rabbits'],
+      ['Wolves', 'Rabbits, squirrels, deer'],
+      ['Lions', '?'],
     ],
   };
 
