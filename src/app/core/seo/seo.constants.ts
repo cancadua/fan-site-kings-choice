@@ -67,6 +67,12 @@ export const PAGE_SEO = {
     path: '/alliance',
     noindex: true,
   },
+  giftCodes: {
+    title: 'Gift Codes',
+    description: 'Redeem gift codes for the lords on your list.',
+    path: '/gift-codes',
+    noindex: true,
+  },
 } satisfies Record<string, SeoPage>;
 
 /**

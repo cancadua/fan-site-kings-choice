@@ -1,0 +1,147 @@
+<main class="gift-codes">
+  <h1>Gift codes</h1>
+  <p class="muted">
+    Save your lords and codes once, then redeem everything that is missing with
+    one click. Rewards arrive in the in-game mail.
+  </p>
+
+  <section class="callout" aria-labelledby="gift-risk">
+    <h2 id="gift-risk">Before you start</h2>
+    <ul>
+      <li>
+        This is a fan tool, not made or approved by the publisher. The game's
+        rules do not mention such tools, but they limit unusual use of its
+        services, so the publisher could block it or act against an account.
+      </li>
+      <li>Add only lords whose players agreed to it.</li>
+      <li>
+        The safe way is always the
+        <a
+          href="https://kc.funrealm.com/gift/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >official gift code page</a
+        >.
+      </li>
+      <li>A game password is never needed. Do not type one here.</li>
+    </ul>
+  </section>
+
+  @if (loadError(); as text) {
+    <p class="error" role="alert">{{ text }}</p>
+    <button type="button" (click)="load()">Retry</button>
+  } @else if (!loaded()) {
+    <p class="muted" role="status">
+      Loading your lists… the server may take up to a minute to wake up.
+    </p>
+  } @else {
+    @if (!service()) {
+      <p class="callout" role="status">
+        Redeeming is switched off for now. You can still edit your lists, or use
+        the official page.
+      </p>
+    }
+    <form class="card-form" (ngSubmit)="start()">
+      <label>
+        Lords ({{ lords().length }} of {{ maxLords }})
+        <textarea
+          name="lords"
+          rows="6"
+          placeholder="ABC123XYZ Name"
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="lords-help"
+          [disabled]="busy()"
+          [(ngModel)]="lordsText"
+        ></textarea>
+      </label>
+      <p id="lords-help" class="muted hint">
+        One lord in each line: the UID, then a name if you like. To find the UID
+        in the game, tap your avatar and then the copy button.
+      </p>
+
+      <label>
+        Codes ({{ codes().length }} of {{ maxCodes }})
+        <textarea
+          name="codes"
+          rows="4"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="codes-help"
+          [disabled]="busy()"
+          [(ngModel)]="codesText"
+        ></textarea>
+      </label>
+      <p id="codes-help" class="muted hint">
+        One in each line. Capital and small letters matter.
+      </p>
+
+      <label class="accept">
+        <input
+          type="checkbox"
+          name="accepted"
+          [disabled]="busy()"
+          [(ngModel)]="accepted"
+        />
+        <span>Everyone on the list agreed, and I accept the risk.</span>
+      </label>
+
+      @if (problem() || error(); as text) {
+        <p class="error" role="alert">{{ text }}</p>
+      }
+
+      <div class="buttons">
+        <button type="submit" class="primary" [disabled]="!canStart()">
+          {{
+            running() ? 'Working…' : 'Redeem missing (' + missing().length + ')'
+          }}
+        </button>
+        @if (running()) {
+          <button type="button" [disabled]="stopping()" (click)="stop()">
+            {{ stopping() ? 'Stopping…' : 'Stop' }}
+          </button>
+        } @else {
+          <button
+            type="button"
+            [disabled]="busy() || !!problem()"
+            (click)="save()"
+          >
+            {{ saving() ? 'Saving…' : 'Save lists' }}
+          </button>
+        }
+      </div>
+
+      <p class="status" role="status">{{ progress() || message() }}</p>
+      <p class="muted hint">
+        Keep this page open. There are 5 to 8 seconds between codes and at most
+        {{ dailyLimit }} attempts in 24 hours. Each code is tried on one lord
+        first, and the run stops at the first sign of trouble.
+      </p>
+    </form>
+
+    @if (results().length > 0) {
+      <h2>Results</h2>
+      <ul class="results">
+        @for (r of results(); track r.uid + ' ' + r.code) {
+          <li>
+            <div class="results__head">
+              <span>
+                <strong>{{ r.code }}</strong> · {{ r.name }}
+              </span>
+              <span class="badge" [class]="status[r.status].badge">
+                {{ status[r.status].label }}
+              </span>
+            </div>
+            <p>{{ describe(r) }}</p>
+            <p class="muted hint">
+              {{ r.attemptedAt | date: 'dd.MM.yyyy HH:mm' }} · {{ r.answer }}
+            </p>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  <p><a routerLink="/alliance">&larr; Back to the Alliance hub</a></p>
+</main>

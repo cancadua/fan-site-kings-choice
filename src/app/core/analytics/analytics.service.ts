@@ -16,7 +16,7 @@ const SCRIPT_URL = 'https://cloud.umami.is/script.js';
 const COUNTED_DOMAINS = 'kc-lords-tavern.com,www.kc-lords-tavern.com';
 
 /** Pages where a password is typed or the login token is in use; third-party code must never run there. */
-const PRIVATE_PATHS = ['/login', '/alliance'];
+const PRIVATE_PATHS = ['/login', '/alliance', '/gift-codes'];
 
 function isPrivate(url: string): boolean {
   const path = url.split(/[?#]/)[0];

@@ -252,6 +252,50 @@ export interface MvpRecommendation {
   dukeRewards: number;
 }
 
+// Gift codes (private to the account)
+export type GiftStatus =
+  | 'Claimed'
+  | 'Used'
+  | 'BadCode'
+  | 'NotEligible'
+  | 'BadUid'
+  | 'Unsure'
+  | 'Blocked';
+
+export interface GiftLord {
+  uid: string;
+  name: string;
+}
+
+export interface SaveGiftAttemptRequest {
+  uid: string;
+  code: string;
+  status: GiftStatus;
+  answer: string;
+}
+
+export interface GiftAttempt extends SaveGiftAttemptRequest {
+  attemptedAt: string;
+}
+
+export interface GiftLists {
+  lords: GiftLord[];
+  codes: string[];
+}
+
+/** How to reach the game's gift code service; set on the API server. */
+export interface GiftService {
+  url: string;
+  signSuffix: string;
+}
+
+export interface GiftCodes extends GiftLists {
+  /** Null while redeeming is switched off. */
+  service: GiftService | null;
+  /** Newest first, one per UID and code. */
+  attempts: GiftAttempt[];
+}
+
 // Shared maps (anonymous, expiring)
 export type SharedMapState = Record<string, unknown>;
 

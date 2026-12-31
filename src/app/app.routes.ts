@@ -74,6 +74,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
   },
   {
+    path: 'gift-codes',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/gift-codes/gift-codes.component').then(
+        (m) => m.GiftCodesComponent
+      ),
+  },
+  {
     // Short link to a shared Uncharted Waters map
     path: 'uncharted-waters/:code',
     redirectTo: ({ params }) =>

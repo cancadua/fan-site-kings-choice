@@ -19,6 +19,8 @@ import {
   CreateLinkRequestRequest,
   CreatePlayerRequest,
   CreateRewardRequest,
+  GiftCodes,
+  GiftLists,
   InviteRequest,
   ListParams,
   LinkCode,
@@ -34,6 +36,7 @@ import {
   RegisterRequest,
   PatchSharedMapRequest,
   Reward,
+  SaveGiftAttemptRequest,
   SharedMap,
   SharedMapState,
   UnlinkedPlayer,
@@ -328,6 +331,19 @@ export class ApiClient {
       `${this.base}/api/recommendations/mvp`,
       { params }
     );
+  }
+
+  // Gift codes
+  giftCodes(): Observable<GiftCodes> {
+    return this.http.get<GiftCodes>(`${this.base}/api/gift-codes`);
+  }
+
+  saveGiftLists(lists: GiftLists): Observable<void> {
+    return this.http.put<void>(`${this.base}/api/gift-codes/lists`, lists);
+  }
+
+  saveGiftAttempt(req: SaveGiftAttemptRequest): Observable<void> {
+    return this.http.put<void>(`${this.base}/api/gift-codes/attempts`, req);
   }
 
   // Shared maps (no login needed)

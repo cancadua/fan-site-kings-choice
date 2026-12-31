@@ -1,0 +1,102 @@
+@use 'alliance-page' as *;
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  @include alliance-page;
+}
+
+.gift-codes {
+  max-width: 720px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+
+  @media (max-width: 768px) {
+    padding: 1.25rem 14px 1.75rem;
+  }
+}
+
+.callout {
+  h2 {
+    margin: 0 0 0.6rem;
+    padding: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+}
+
+.card-form {
+  @include card;
+  padding: 1.15rem;
+
+  label:not(.accept) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    @include field-label;
+  }
+}
+
+.hint {
+  margin: 0.35rem 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.accept {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0.75rem 0 0;
+  line-height: 1.5;
+}
+
+.results {
+  @include card;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.8rem 1.15rem;
+    border-bottom: 1px solid $line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+    line-height: 1.45;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+  }
+}
