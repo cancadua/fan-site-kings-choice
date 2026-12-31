@@ -42,7 +42,7 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
         'Ruins you hold at the end of the round give [[occupation-points|occupation points]]. Every 5 minutes they also pay [[battle-merits|Battle Merits]].',
       ],
       figure: {
-        src: 'battle-of-ruins-ruin.webp',
+        src: 'battle-of-ruins-map.webp',
         width: 840,
         height: 762,
         alt: 'A level 1 ruin selected on the map of Battle of Ruins',
