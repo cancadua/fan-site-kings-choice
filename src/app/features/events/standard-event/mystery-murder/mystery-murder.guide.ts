@@ -36,7 +36,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
       points: [
         'One hit takes your Attack minus the Defense of the criminal. You always hit first, and he hits back the same way until he falls.',
         'Lost HP does not come back on the next page.',
-        'Pages 20 and 30 are only a boss fight. If you lose, you fall back to the last starting point, and there is one every 10 pages.',
+        'If you lose a fight, you fall back to the start of the stage. A new stage starts every 10 pages, and pages 20 and 30 are only a boss fight.',
         'A man in a black hood has a counter. It drops by 1 with every Clue, and at the end he hits you once, even while he is covered.',
       ],
     },
@@ -67,16 +67,16 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
   ],
   tips: [
     {
-      heading: 'Few Clues? Go only for the keys',
-      text: 'Points come only from finished pages, and later pages give more. So every Clue spent beside the way to a key slows you down. In one round, 12 pages took about 70 Clues this way.',
+      heading: 'Free Clues only: straight to the keys',
+      text: 'In one day without buying Clues you will not get far enough for a stronger lord to pay off. Go only for the keys, take coins, hearts, Attack and Defense when they open on the way, and leave fragments and chests.',
     },
     {
-      heading: 'In a one-day event, skip the rest',
-      text: 'Pick up coins, hearts, Attack and Defense only when they open on your way to a key. Leave fragments and chests: a chest needs up to 5 Clues and gave us one EXP scroll.',
+      heading: 'Playing to win: grow on the way',
+      text: 'If you buy Clues and aim high, spend some on Attack, Defense, hearts and coins too. Later pages give more points for a Clue, but the criminals there are stronger, and what you pick up stays with you to the end.',
     },
     {
-      heading: 'Spend all funds on HP',
-      text: 'HP is what stops you, because it does not come back. When the store lies on your way, put every coin into HP Buffs. One costs about as much as 5 coin tiles and gives more than 5 hearts.',
+      heading: 'On a short run, spend all funds on HP',
+      text: 'HP does not come back between pages. When the store lies on your way, put every coin into HP Buffs. One costs about as much as 5 coin tiles and gives more than 5 hearts.',
     },
     {
       heading: 'Open the 1s next to a key',
@@ -95,8 +95,8 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
       text: 'When his tile opens, everything around him is locked until you win. The one in a black hood starts at 5, so finish the page with 4 Clues or plan for one hit.',
     },
     {
-      heading: 'Take an Attack tile before a boss',
-      text: 'Only if it is on your way. On pages 20 and 30, 25 more Attack would have saved a whole round, 1,297 and 1,589 HP.',
+      heading: 'Never start a fight you may lose',
+      text: 'A lost fight throws you back to the start of the stage. Count the hits first, above all before a boss. One Attack tile can save a whole round: on pages 20 and 30 it would have saved 1,297 and 1,589 HP.',
     },
   ],
   source:
