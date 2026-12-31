@@ -5,6 +5,7 @@ import { Event } from '../../../core/enums/events';
 import { eventPath } from '../event-tabs';
 import { ReapWhatYouSowTabs } from './reap-what-you-sow.schema';
 import {
+  type ContentFigure,
   type ContentTable,
   EVENT_CONTENT,
 } from '../../../shared/event-content';
@@ -82,6 +83,24 @@ export class ReapWhatYouSowComponent extends TabbedPage {
       ['Turtles, storks', '–', 'Lake, Swamp'],
       ['Lions', '–', 'Grass, Land, Sand, Forest'],
     ],
+  };
+
+  readonly tileMarks: ContentFigure = {
+    src: 'reap-what-you-sow-tiles.webp',
+    width: 840,
+    height: 645,
+    alt: 'The island after choosing a frog card',
+    marks: [
+      { at: [47, 10], text: 'Green frame: a free place on the best tile.' },
+      { at: [85, 20], text: 'Blue mark: food for your crop.' },
+      { at: [37, 19], text: 'Red mark: an animal that eats your crop.' },
+      { at: [97, 55], text: '3 of 3 crops: this tile is full.' },
+      {
+        at: [55, 47],
+        text: 'Blessing Tree: extra points for every crop next to it.',
+      },
+    ],
+    note: 'Faded tiles do nothing for the chosen card.',
   };
 
   readonly neighbors: ContentTable = {

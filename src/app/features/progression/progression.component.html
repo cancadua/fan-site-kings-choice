@@ -13,6 +13,9 @@
       @if (block.points; as points) {
         <app-content-list [items]="points" />
       }
+      @if (block.figure; as figure) {
+        <app-content-figure [figure]="figure" />
+      }
       @if (block.table; as table) {
         <app-content-table [table]="table" />
       }

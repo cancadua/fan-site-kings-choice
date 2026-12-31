@@ -127,15 +127,16 @@
           'Turtles, storks, wolves and lions have no best tile. Enough food around gives a 10% bigger yield: 3 crops for turtles, 4 for storks and lions. Two different kinds of food give 10% more value.',
         ]"
       />
+      <app-content-text
+        >Choose a card and the game marks the tiles:</app-content-text
+      >
+      <app-content-figure [figure]="tileMarks" />
       <app-content-text>Tiles for each crop:</app-content-text>
       <app-content-table [table]="tiles" />
       <app-content-text>What to put around:</app-content-text>
       <app-content-table [table]="neighbors" />
       <app-content-note
-        >Choose a card and the game marks the tiles. A green frame is a free
-        place on the best tile, blue is food for your crop, red is an animal
-        that eats it. A question mark means that we have not seen it
-        yet.</app-content-note
+        >A question mark means that we have not seen it yet.</app-content-note
       >
     </app-content-section>
     <app-content-section heading="Tiles and statues">

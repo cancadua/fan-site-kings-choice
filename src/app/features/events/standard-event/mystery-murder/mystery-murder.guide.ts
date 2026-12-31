@@ -12,6 +12,33 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
         'Tiles that open this way do not lower their own neighbors. The pages are drawn anew for every event, also between the server and the Cross-Server round.',
         'Picking up what lies on an open tile is free. HP, Attack, Defense and funds stay with you on the next pages.',
       ],
+      figure: {
+        src: 'mystery-murder-board.webp',
+        width: 800,
+        height: 800,
+        alt: 'A page of 25 covered tiles with a door in the middle',
+        marks: [
+          { at: [5, 5], text: 'Clues this tile still needs.' },
+          { at: [80, 57], text: 'Key. Find two.' },
+          { at: [42, 42], text: 'Door to the next page.' },
+          {
+            at: [23, 59],
+            text: 'Criminal. The small picture shows what he gives, here coins.',
+          },
+          {
+            at: [42, 59],
+            text: 'Attack. The blue armor in the second row is Defense.',
+          },
+          {
+            at: [53, 20],
+            text: 'Chest with a counter. It is gone when the counter runs out.',
+          },
+          {
+            at: [66, 95],
+            text: 'Clues you have left. The keys you found are on the other side.',
+          },
+        ],
+      },
     },
     {
       heading: 'Points',
@@ -39,6 +66,19 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
         'If you lose a fight, you fall back to the start of the stage. A new stage starts every 10 pages, and pages 20 and 30 are only a boss fight.',
         'A man in a black hood has a counter. It drops by 1 with every Clue, and at the end he hits you once, even while he is covered.',
       ],
+      figure: {
+        src: 'mystery-murder-fight.webp',
+        width: 770,
+        height: 200,
+        alt: 'The window before a fight with the numbers of a criminal',
+        marks: [
+          { at: [21, 20], text: 'HP you will lose if you fight now.' },
+          { at: [8, 54], text: 'His Attack.' },
+          { at: [52, 54], text: 'His Defense.' },
+          { at: [8, 85], text: 'His HP.' },
+        ],
+        note: 'Tap a criminal to open it. Compare the first number with your HP before you press Battle.',
+      },
     },
     {
       heading: 'Funds and store',
@@ -96,7 +136,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
     {
       heading: 'Never start a fight you may lose',
-      text: 'A lost fight throws you back to the start of the stage. Count the hits first, above all before a boss. One Attack tile can save a whole round: on pages 20 and 30 it would have saved 1,297 and 1,589 HP.',
+      text: 'A lost fight throws you back to the start of the stage. Check the estimated loss first, above all before a boss. One Attack tile can save a whole round: on pages 20 and 30 it would have saved 1,297 and 1,589 HP.',
     },
   ],
   source:

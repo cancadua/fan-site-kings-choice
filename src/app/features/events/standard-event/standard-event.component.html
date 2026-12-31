@@ -18,6 +18,9 @@
         @if (rule.points; as points) {
           <app-content-list [items]="points" />
         }
+        @if (rule.figure; as figure) {
+          <app-content-figure [figure]="figure" />
+        }
         @if (rule.table; as table) {
           <app-content-table [table]="table" />
         }
@@ -51,6 +54,9 @@
         }
         @if (tip.points; as points) {
           <app-content-list [items]="points" />
+        }
+        @if (tip.figure; as figure) {
+          <app-content-figure [figure]="figure" />
         }
         @if (tip.note; as note) {
           <app-content-note><app-rich-text [text]="note" /></app-content-note>

@@ -41,6 +41,29 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
         'Enemy troops inside a ruin must be beaten before you can hit the guards.',
         'Ruins you hold at the end of the round give [[occupation-points|occupation points]]. Every 5 minutes they also pay [[battle-merits|Battle Merits]].',
       ],
+      figure: {
+        src: 'battle-of-ruins-ruin.webp',
+        width: 840,
+        height: 762,
+        alt: 'A level 1 ruin selected on the map of Battle of Ruins',
+        marks: [
+          {
+            at: [8, 4.5],
+            text: 'Points for holding the ruin at the end of the round.',
+          },
+          { at: [10, 11], text: 'Battle Merits, paid every 5 minutes.' },
+          { at: [38, 19], text: 'Guards still in the ruin.' },
+          { at: [84, 9], text: 'Buff of this ruin. Tap the icon to read it.' },
+          {
+            at: [7, 84],
+            text: 'Auto-attack, or Auto-defense on your own ruin.',
+          },
+          {
+            at: [96, 95],
+            text: 'March time. Here no road leads to the ruin yet.',
+          },
+        ],
+      },
       table: {
         label: 'What a ruin gives, by its level',
         columns: ['Ruin', 'Guards', 'Points', 'Merits / 5 min'],
@@ -123,6 +146,19 @@ export const battleOfRuinsGuide = defineGuide('Battle of Ruins', {
         'Check both before you close the game.',
         'Turn on march lines in alliance colors to see an attack before it arrives.',
       ],
+      figure: {
+        src: 'battle-of-ruins-defense.webp',
+        width: 840,
+        height: 175,
+        alt: 'The buttons under a ruin that your alliance holds',
+        marks: [
+          {
+            at: [13, 32],
+            text: 'On your own ruin the button says Auto-defense, on an enemy one Auto-attack.',
+          },
+          { at: [50, 79], text: 'How long the march takes.' },
+        ],
+      },
     },
     {
       heading: 'Do not waste extra soldiers',

@@ -402,6 +402,8 @@ Writing rules (the build fails when a guide outgrows the limits in `defineGuide(
 - Write in our own words and keep it simple; never copy the in-game description
 - Rules hold only what a player needs to plan with; tips are for advanced players and not obvious from the game
 - Numbers to compare go in a `table` of a rule section (label, columns, rows)
+- A `figure` is a small cut from a game screen for what words cannot show: a file in `assets/img/guides/` (webp, 840 px wide) and up to 7
+  lettered marks. Cut or blur player names, and never use a whole screen or a rules window
 - Never give clock times or parts of the day (evening, overnight): they differ by time zone. Count from the start or the end of a round instead
 - Say in `source` where the numbers come from, and set `reviewed` only after checking them in the game
 

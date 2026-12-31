@@ -1,6 +1,6 @@
 import { Event } from '../../../core/enums/events';
 import { ContentTab } from '../../../shared/app-tabs/app-tabs.schema';
-import { ContentTable } from '../../../shared/event-content';
+import { ContentFigure, ContentTable } from '../../../shared/event-content';
 import {
   NavHubBanner,
   NavHubItem,
@@ -46,6 +46,8 @@ export interface GuideBlock {
   heading: string;
   text?: string;
   points?: string[];
+  /** A cut from a game screen, for what words cannot show. */
+  figure?: ContentFigure;
   /** Numbers to compare, shown under the points. Rules only. */
   table?: ContentTable;
   note?: string;
@@ -93,6 +95,7 @@ const LIMITS = {
   intro: 220,
   points: 4,
   sentenceBlock: 260,
+  marks: 7,
 } as const;
 
 /**
@@ -133,6 +136,8 @@ function checkGuide(
       fail(`the table in "${block.heading}" has rows of different length`);
     if (points.length > LIMITS.points)
       fail(`"${block.heading}" has over ${LIMITS.points} points`);
+    if ((block.figure?.marks.length ?? 0) > LIMITS.marks)
+      fail(`the picture in "${block.heading}" has over ${LIMITS.marks} marks`);
     for (const text of [block.text ?? '', block.note ?? '', ...points])
       if (text.length > LIMITS.sentenceBlock)
         fail(

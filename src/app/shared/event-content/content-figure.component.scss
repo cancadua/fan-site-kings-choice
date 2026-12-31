@@ -1,0 +1,91 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.ec-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.25rem 0;
+
+  // Beside each other once the card is wide enough.
+  @media (min-width: 760px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+}
+
+.ec-figure__frame {
+  position: relative;
+  flex: none;
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius-small;
+
+  @media (min-width: 760px) {
+    width: 52%;
+  }
+}
+
+.ec-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ec-figure__letter {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: $gold;
+  color: $ink;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ec-figure__letter--on-image {
+  position: absolute;
+  box-shadow: 0 0 0 2px $ink;
+  transform: translate(-50%, -50%);
+
+  // The picture is small on a phone, so the marks cover less of it.
+  @media (max-width: 480px) {
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+  }
+}
+
+.ec-figure__caption {
+  flex: 1;
+  color: $muted;
+  font-size: 0.96rem;
+  line-height: 1.45;
+
+  p {
+    margin: 0.6rem 0 0;
+  }
+}
+
+.ec-figure__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+  }
+}

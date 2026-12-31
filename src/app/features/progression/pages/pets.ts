@@ -139,6 +139,18 @@ export const pets: ProgressionSection = {
         'Look at the numbers at birth before you spend food. A pet with 40 in one of them will hardly get past Pure.',
         'One petting chance comes back every 8 hours. With room for 6, they are full after two days, so do not leave them longer.',
       ],
+      figure: {
+        src: 'pets-abilities.webp',
+        width: 840,
+        height: 442,
+        alt: 'The abilities of a pet at level 50',
+        marks: [
+          { at: [16.5, 31], text: 'The medal shows the bloodline of the pet.' },
+          { at: [4, 68], text: 'The two bold abilities grow more often.' },
+          { at: [31, 68], text: 'Orange: the points it was born with.' },
+          { at: [49, 68], text: 'Green: the points from levels.' },
+        ],
+      },
     },
     {
       heading: 'Breeding',
