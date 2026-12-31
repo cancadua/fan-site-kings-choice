@@ -12,7 +12,7 @@ export const mysteryMurderInfo: EventInfo = {
       duration: '2 days',
       type: 'Individual',
       scope: ['Cross-Server'],
-      energy: ['Clues', 'Max 100'],
+      energy: ['Clues', 'Max 100 · +24 / hour'],
       key: [['To the next page', '2 keys']],
     }),
   },
