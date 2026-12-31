@@ -9,13 +9,13 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
       points: [
         'The number on a tile is the number of Clues it needs. About 24 Clues come back per hour.',
         'When you open a tile, all tiles around it, also diagonally, need 1 Clue less.',
-        'Tiles that open this way do not lower their own neighbors.',
+        'Tiles that open this way do not lower their own neighbors. The pages are drawn anew for every event, also between the server and the Cross-Server round.',
         'Picking up what lies on an open tile is free. HP, Attack, Defense and funds stay with you on the next pages.',
       ],
     },
     {
       heading: 'Points',
-      text: 'You get them when you leave a page. Ten pages make one case, so Case 3-5 is page 25.',
+      text: 'You get them when you leave a page. Ten pages make one case, so Case 3-5 is page 25. These are the points of a Cross-Server round.',
       table: {
         label: 'Event points by page',
         columns: ['Page', 'Points', 'Total'],
@@ -72,15 +72,15 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
     {
       heading: 'Count before you tap',
-      text: 'On pages 17 to 36 the best order needed 4 to 8 Clues, on average 6. On pages 29, 35 and 36 going straight for the keys costs 8, the best order only 5.',
+      text: 'Going straight for the two keys usually costs 7 or 8 Clues. In one round the best order needed 4 to 8, on average 6, so look for it before the first tap.',
     },
     {
       heading: 'Two keys are enough',
-      text: 'Some pages have a third one, held by a criminal. Compare all three and take the cheapest two. The criminal on page 24 cost only 1,398 HP.',
+      text: 'Some pages have a third one, held by a criminal. Compare all three and take the cheapest two. Such a criminal can be weak: one cost only 1,398 HP.',
     },
     {
       heading: 'Share the route',
-      text: 'A page with the same number is the same for every lord. Whoever is ahead can send a screenshot, and the alliance saves Clues.',
+      text: 'Within one event, a page is the same for every lord. Whoever is ahead can send a screenshot, and the alliance saves Clues. Do not keep the routes: every event draws new pages.',
     },
     {
       heading: 'Look for the missing hit',
@@ -100,5 +100,5 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
   ],
   source:
-    'Read in the game in December 2026 on pages 17 to 36 of a Cross-Server round. The way fights are counted was checked on four fights and one hit of the hooded man. Clues per hour are calculated from two recordings.',
+    'Read in the game in December 2026 on pages 17 to 36 of a Cross-Server round, titles and rounds confirmed by an active player. The way fights are counted was checked on four fights and one hit of the hooded man. Clues per hour are calculated from two recordings.',
 });

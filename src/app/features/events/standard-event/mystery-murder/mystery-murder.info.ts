@@ -9,9 +9,9 @@ export const mysteryMurderInfo: EventInfo = {
     subtitle: 'Detective puzzle event',
     icon: 'search',
     facts: eventFacts({
-      duration: '2 days',
+      duration: { Earl: '?', Duke: '2 days' },
       type: 'Individual',
-      scope: ['Cross-Server'],
+      scope: ['Server', 'Cross-Server'],
       energy: ['Clues', 'Max 100 · +24 / hour'],
       key: [['To the next page', '2 keys']],
     }),
