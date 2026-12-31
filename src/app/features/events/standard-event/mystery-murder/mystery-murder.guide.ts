@@ -7,7 +7,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     {
       heading: 'Uncovering a page',
       points: [
-        'The number on a tile is the number of Clues it needs. About 24 Clues come back per hour.',
+        'The number on a tile is the number of Clues it needs. 12 Clues come back every 30 minutes, up to 100.',
         'When you open a tile, all tiles around it, also diagonally, need 1 Clue less.',
         'Tiles that open this way do not lower their own neighbors. The pages are drawn anew for every event, also between the server and the Cross-Server round.',
         'Picking up what lies on an open tile is free. HP, Attack, Defense and funds stay with you on the next pages.',
@@ -100,5 +100,5 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
   ],
   source:
-    'Read in the game in December 2026 on pages 17 to 36 of a Cross-Server round, titles and rounds confirmed by an active player. The way fights are counted was checked on four fights and one hit of the hooded man. Clues per hour are calculated from two recordings.',
+    'Read in the game in December 2026 on pages 17 to 36 of a Cross-Server round, titles, rounds and the Clues refill confirmed by an active player. The way fights are counted was checked on four fights and one hit of the hooded man.',
 });

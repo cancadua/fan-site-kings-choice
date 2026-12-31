@@ -13,7 +13,7 @@ export const mysteryMurderInfo: EventInfo = {
       duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Individual',
       scope: ['Server', 'Cross-Server'],
-      energy: ['Clues', 'Max 100 · +24 / hour'],
+      energy: ['Clues', 'Max 100 · +12 / 30 min'],
       key: [['To the next page', '2 keys']],
     }),
   },
