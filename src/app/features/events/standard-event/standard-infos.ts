@@ -17,6 +17,7 @@ import { magicTowerInfo } from './magic-tower/magic-tower.info';
 import { cityOfSerenadesInfo } from './city-of-serenades/city-of-serenades.info';
 import { battleOfRuinsInfo } from './battle-of-ruins/battle-of-ruins.info';
 import { royalMineInfo } from './royal-mine/royal-mine.info';
+import { mysteryMurderInfo } from './mystery-murder/mystery-murder.info';
 
 /** Events built from the shared template. The site lists them by title. */
 export const STANDARD_INFOS = {
@@ -37,6 +38,7 @@ export const STANDARD_INFOS = {
   [Event.CityOfSerenades]: cityOfSerenadesInfo,
   [Event.BattleOfRuins]: battleOfRuinsInfo,
   [Event.RoyalMine]: royalMineInfo,
+  [Event.MysteryMurder]: mysteryMurderInfo,
 } satisfies Partial<Record<Event, EventInfo>>;
 
 export type StandardEvent = keyof typeof STANDARD_INFOS;

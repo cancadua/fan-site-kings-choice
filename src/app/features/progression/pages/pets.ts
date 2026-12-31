@@ -163,8 +163,8 @@ export const pets: ProgressionSection = {
       heading: 'Where a bloodline exists',
       points: [
         'Outside events: Negotiation, Knights Parade, War of Conquest, Ballroom, Dragon Bounty and Dragon Island.',
-        'Events with a guide here: Uncharted Waters, War of the Lions (one for each part), War for the Crown, Mysterious Desert, Realm Revival, Siege of the Undead, Snow Mountain Exploration, Royal Mine, Spice Road, School of Athens, Scarlet Beauty, Dragon Master, Masquerade Ball, Reap What You Sow, Throne of the Wolves, Shadow of the Warren, Dragon Island Treasure Hunt and Pet Farm.',
-        "Also: Pet Race, Twilight Castle, Mystery Murder, Nibelungen Treasure and Texas Hold 'em.",
+        'Events with a guide here: Uncharted Waters, War of the Lions (one for each part), War for the Crown, Mysterious Desert, Realm Revival, Siege of the Undead, Snow Mountain Exploration, Royal Mine, Spice Road, School of Athens, Scarlet Beauty, Dragon Master, Masquerade Ball, Reap What You Sow, Throne of the Wolves, Shadow of the Warren, Dragon Island Treasure Hunt, Mystery Murder and Pet Farm.',
+        "Also: Pet Race, Twilight Castle, Nibelungen Treasure and Texas Hold 'em.",
         'Battle of Ruins, Alliance Chessboard, Magic Tower and City of Serenades are not on the list.',
       ],
     },

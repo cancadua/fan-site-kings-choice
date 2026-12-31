@@ -204,6 +204,18 @@ export const GLOSSARY = {
       'Sometimes left by fallen soldiers in War for the Crown. It makes your troops stronger or hurts enemies in an area.',
     event: Event.WarForTheCrown,
   },
+  clues: {
+    term: 'Clues',
+    definition:
+      'The stamina of Mystery Murder. One Clue takes one layer off a tile. You hold up to 100 and they come back over time.',
+    event: Event.MysteryMurder,
+  },
+  'investigation-funds': {
+    term: 'Investigation Funds',
+    definition:
+      'The money of Mystery Murder, from coin tiles and criminals. You spend it on buffs in the Detective Store.',
+    event: Event.MysteryMurder,
+  },
 } as const satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

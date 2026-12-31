@@ -24,4 +24,5 @@ export enum Event {
   CityOfSerenades = 'city-of-serenades',
   BattleOfRuins = 'battle-of-ruins',
   RoyalMine = 'royal-mine',
+  MysteryMurder = 'mystery-murder',
 }

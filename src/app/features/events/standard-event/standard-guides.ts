@@ -18,6 +18,7 @@ import { magicTowerGuide } from './magic-tower/magic-tower.guide';
 import { cityOfSerenadesGuide } from './city-of-serenades/city-of-serenades.guide';
 import { battleOfRuinsGuide } from './battle-of-ruins/battle-of-ruins.guide';
 import { royalMineGuide } from './royal-mine/royal-mine.guide';
+import { mysteryMurderGuide } from './mystery-murder/mystery-murder.guide';
 
 /** Guide texts. Kept apart from the infos so they load only with the event pages. */
 export const STANDARD_GUIDES: Record<StandardEvent, EventGuide> = {
@@ -38,4 +39,5 @@ export const STANDARD_GUIDES: Record<StandardEvent, EventGuide> = {
   [Event.CityOfSerenades]: cityOfSerenadesGuide,
   [Event.BattleOfRuins]: battleOfRuinsGuide,
   [Event.RoyalMine]: royalMineGuide,
+  [Event.MysteryMurder]: mysteryMurderGuide,
 };
