@@ -72,7 +72,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
     {
       heading: 'Two days: let the pages decide',
-      text: 'Look at what the way to two keys costs. In some events a page takes about 4 Clues, in others about 9. When pages are cheap, moving on is worth it. When they are expensive, compare it with using the Clues to grow stronger.',
+      text: 'Look at what the way to two keys costs. In some events a page takes about 4 Clues, in others about 9. When pages are short, you get far, and growing stronger pays off. When they are long, go only for the keys.',
     },
     {
       heading: 'Playing to win: grow on the way',
