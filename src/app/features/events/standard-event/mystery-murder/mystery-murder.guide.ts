@@ -46,7 +46,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
         'A coin tile gives 5 or 6 [[investigation-funds|Investigation Funds]]. A criminal on page 22 gave 28.',
         'An HP, Attack or Defense Buff costs 26 to 29. One HP Buff gave 8,170 to 9,400 HP, while a heart tile gives 1,500 to 1,700.',
         'Battle Manual, Musket and Anesthetic cost 110 each. The store is a tile on some pages, and one refresh costs 100 Gold.',
-        'For 100 Gold you get 12 Clues, five times. That is enough for about two pages.',
+        'For 100 Gold you get 12 Clues, five times. That is enough for one to three pages.',
       ],
     },
     {
@@ -67,20 +67,20 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
   ],
   tips: [
     {
-      heading: 'Free Clues only: straight to the keys',
-      text: 'In one day without buying Clues you will not get far enough for a stronger lord to pay off. Go only for the keys, take coins, hearts, Attack and Defense when they open on the way, and leave fragments and chests.',
+      heading: 'One day, free Clues: only the keys',
+      text: 'You will not get far enough for growing stronger to pay off. Take coins, hearts, Attack and Defense only when they open on the way. Put all funds into HP Buffs: one costs about 5 coin tiles and gives more than 5 hearts.',
+    },
+    {
+      heading: 'Two days: let the pages decide',
+      text: 'Look at what the way to two keys costs. In some events a page takes about 4 Clues, in others about 9. When pages are cheap, moving on is worth it. When they are expensive, compare it with using the Clues to grow stronger.',
     },
     {
       heading: 'Playing to win: grow on the way',
-      text: 'If you buy Clues and aim high, spend some on Attack, Defense, hearts and coins too. Later pages give more points for a Clue, but the criminals there are stronger, and what you pick up stays with you to the end.',
-    },
-    {
-      heading: 'On a short run, spend all funds on HP',
-      text: 'HP does not come back between pages. When the store lies on your way, put every coin into HP Buffs. One costs about as much as 5 coin tiles and gives more than 5 hearts.',
+      text: 'If you buy Clues and aim high, spend some on Attack, Defense, hearts and coins. Later pages give more points for a Clue, but the criminals there are stronger, and what you pick up stays with you.',
     },
     {
       heading: 'Open the 1s next to a key',
-      text: 'A 1 costs one Clue and takes 1 off everything around it. The best one touches a key and other cheap tiles. Straight for the keys a page costs 7 or 8 Clues, in the best order 4 to 8, on average 6.',
+      text: 'A 1 costs one Clue and takes 1 off everything around it. The best one touches a key and other cheap tiles. On the pages we checked, the best order saved 1 or 2 Clues on average.',
     },
     {
       heading: 'Two keys are enough',
