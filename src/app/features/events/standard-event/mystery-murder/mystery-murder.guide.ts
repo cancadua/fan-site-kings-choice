@@ -15,7 +15,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
     {
       heading: 'Points',
-      text: 'You get them when you leave a page. Ten pages make one case, so Case 3-5 is page 25. These are the points of a Cross-Server round.',
+      text: 'You get them when you leave a page. Ten pages make one case, so Case 3-5 is page 25. These are the points of a Cross-Server round. A black mask pays for one attack on a lord nearby, worth 306 to 310 points if it works.',
       table: {
         label: 'Event points by page',
         columns: ['Page', 'Points', 'Total'],
@@ -67,12 +67,20 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
   ],
   tips: [
     {
-      heading: 'Open the 1s next to a key',
-      text: 'Such a tile costs 1 Clue and takes 1 off the key and everything else around it. The best one touches both a key and other cheap tiles.',
+      heading: 'Few Clues? Go only for the keys',
+      text: 'Points come only from finished pages, and later pages give more. So every Clue spent beside the way to a key slows you down. In one round, 12 pages took about 70 Clues this way.',
     },
     {
-      heading: 'Count before you tap',
-      text: 'Going straight for the two keys usually costs 7 or 8 Clues. In one round the best order needed 4 to 8, on average 6, so look for it before the first tap.',
+      heading: 'In a one-day event, skip the rest',
+      text: 'Pick up coins, hearts, Attack and Defense only when they open on your way to a key. Leave fragments and chests: a chest needs up to 5 Clues and gave us one EXP scroll.',
+    },
+    {
+      heading: 'Spend all funds on HP',
+      text: 'HP is what stops you, because it does not come back. When the store lies on your way, put every coin into HP Buffs. One costs about as much as 5 coin tiles and gives more than 5 hearts.',
+    },
+    {
+      heading: 'Open the 1s next to a key',
+      text: 'A 1 costs one Clue and takes 1 off everything around it. The best one touches a key and other cheap tiles. Straight for the keys a page costs 7 or 8 Clues, in the best order 4 to 8, on average 6.',
     },
     {
       heading: 'Two keys are enough',
@@ -83,20 +91,12 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
       text: 'Within one event, a page is the same for every lord. Whoever is ahead can send a screenshot, and the alliance saves Clues. Do not keep the routes: every event draws new pages.',
     },
     {
-      heading: 'Look for the missing hit',
-      text: 'Divide the HP of a boss by your damage. On pages 20 and 30 one more Attack tile (+25) would have saved a whole round, 1,297 and 1,589 HP. Check it before you spend your funds.',
-    },
-    {
-      heading: 'Buy HP with the funds of criminals',
-      text: 'One fight cost 3,978 HP and brought 28 funds. One HP Buff for 26 gives back 8,170. So fight before the store, not after it.',
-    },
-    {
       heading: 'Do not free a criminal by accident',
       text: 'When his tile opens, everything around him is locked until you win. The one in a black hood starts at 5, so finish the page with 4 Clues or plan for one hit.',
     },
     {
-      heading: 'Leave the chest, take the mask',
-      text: 'A chest needs up to 5 Clues within 8 and gave us one EXP scroll. A black mask pays for one attack on a lord nearby, worth 306 to 310 points if it works. That is about one page.',
+      heading: 'Take an Attack tile before a boss',
+      text: 'Only if it is on your way. On pages 20 and 30, 25 more Attack would have saved a whole round, 1,297 and 1,589 HP.',
     },
   ],
   source:
