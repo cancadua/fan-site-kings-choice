@@ -1,6 +1,6 @@
 import { Event } from '../../../../core/enums/events';
 import { eventFacts } from '../../event-facts';
-import { EventInfo } from '../event-guide.schema';
+import { eventArtwork, EventInfo } from '../event-guide.schema';
 
 export const mysteryMurderInfo: EventInfo = {
   nav: {
@@ -8,6 +8,7 @@ export const mysteryMurderInfo: EventInfo = {
     title: 'Mystery Murder',
     subtitle: 'Detective puzzle event',
     icon: 'search',
+    banner: eventArtwork(Event.MysteryMurder),
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '1–2 days' },
       type: 'Individual',
