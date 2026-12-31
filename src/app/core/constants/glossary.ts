@@ -180,6 +180,30 @@ export const GLOSSARY = {
       'Earned in Battle of Ruins from ruins you hold and from soldiers lost in fights, on both sides. They break ties in the rankings.',
     event: Event.BattleOfRuins,
   },
+  prosperity: {
+    term: 'Prosperity',
+    definition:
+      'A level your alliance shares in Shadow of the Warren. It grows with freed villages and raises your event points: 1% at level 1, 5% at level 5.',
+    event: Event.ShadowOfTheWarren,
+  },
+  'magic-dust': {
+    term: 'Magic Dust',
+    definition:
+      'Raises dragons and Magic Stones in Dragon Master. It comes from items left on the board when you change the level and from Dragon Mountain.',
+    event: Event.DragonMaster,
+  },
+  emblem: {
+    term: 'Emblem',
+    definition:
+      'Found in chests in Royal Mine. Emblems raise attack or HP, some when you attack and some when you are attacked.',
+    event: Event.RoyalMine,
+  },
+  'soul-of-glory': {
+    term: 'Soul of Glory',
+    definition:
+      'Sometimes left by fallen soldiers in War for the Crown. It makes your troops stronger or hurts enemies in an area.',
+    event: Event.WarForTheCrown,
+  },
 } as const satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

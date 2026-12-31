@@ -8,7 +8,6 @@ export const dragonMasterInfo: EventInfo = {
     title: 'Dragon Master',
     subtitle: 'Dragon raising event',
     icon: 'flame',
-    tags: ['Short guide'],
     banner: eventArtwork(Event.DragonMaster),
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '1–2 days' },
@@ -20,8 +19,7 @@ export const dragonMasterInfo: EventInfo = {
   seo: {
     title: 'Dragon Master Event Guide',
     description:
-      "King's Choice Dragon Master tips: reach stage 5 quickly, combine matching Magic Stones and avoid outdated builds.",
+      "King's Choice Dragon Master guide: save Magic Dust, merge eggs and stones, use the pet exploration and hold Dragon Mountain.",
   },
-  short: true,
   extraTabs: [EJ_SCORE_TAB],
 };

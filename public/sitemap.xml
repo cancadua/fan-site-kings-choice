@@ -105,6 +105,54 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://kc-lords-tavern.com/events/shadow-of-the-warren/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/shadow-of-the-warren/smart-play/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/mysterious-desert/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/mysterious-desert/smart-play/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/throne-of-the-wolves/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/throne-of-the-wolves/smart-play/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/dragon-master/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/dragon-master/smart-play/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/royal-mine/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/royal-mine/smart-play/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/war-for-the-crown/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kc-lords-tavern.com/events/war-for-the-crown/smart-play/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kc-lords-tavern.com/events/pet-farm/</loc>
     <priority>0.8</priority>
   </url>

@@ -1,20 +1,62 @@
-import { defineShortGuide } from '../event-guide.schema';
+import { defineGuide } from '../event-guide.schema';
 
-export const warForTheCrownGuide = defineShortGuide('War for the Crown', {
+export const warForTheCrownGuide = defineGuide('War for the Crown', {
   intro:
     'Train troops with your knights as instructors, then march on other alliances and castles to earn Battle Merits.',
   rules: [
     {
-      heading: 'Good to know',
+      heading: 'Castle and battlefields',
       points: [
-        'Troops come in different types, and you decide what to train.',
-        'In the server round the Rebel Battlefield is open from the start, and you can send soldiers there at any time. In the Cross-Server round you must unlock it first.',
-        'A pet with the Royal War [[bloodline|bloodline]] gives 3, 6 or 9 Troops once a day. It needs Intelligence and Friendliness.',
+        'You have one castle, but a separate battlefield against every opponent.',
+        'A wall protects the castle. When it falls, enemies attack the castle directly.',
+        'Rebels drop stones that upgrade the wall.',
+        'In the server round the Rebel Battlefield is open from the start. In the Cross-Server round you must unlock it first.',
+      ],
+    },
+    {
+      heading: 'Troops',
+      points: [
+        'A better training rating means stronger soldiers and more event points.',
+        'You choose knights as instructors. Their talents decide the bonus.',
         'You are full again 4 hours after you use the last Troops.',
+        'A pet with the Royal War [[bloodline|bloodline]] gives 3, 6 or 9 Troops once a day. It needs Intelligence and Friendliness.',
+      ],
+      table: {
+        label: 'What each type is for',
+        columns: ['Type', 'Best at'],
+        rows: [
+          ['Lancers', 'Siege'],
+          ['Cavalry', 'Fast attack'],
+          ['Archers', 'Defense'],
+        ],
+      },
+    },
+    {
+      heading: 'Merits and allies',
+      points: [
+        'Battle Merits come from castles, walls and defeated soldiers. They count for the points of your whole side.',
+        'Castles in one Union do not attack each other and can send help.',
+        'Fallen soldiers sometimes leave a [[soul-of-glory|Soul of Glory]], which makes your troops stronger or hurts the enemy in an area.',
       ],
     },
   ],
   tips: [
+    {
+      heading: 'Quality before numbers',
+      text: 'Train for a better rating, not only for more soldiers. You win twice: in the fight and in event points.',
+    },
+    {
+      heading: 'Match the type to the job',
+      text: 'Lancers for a wall, Cavalry for a weak castle you want quickly, Archers where you only have to hold.',
+    },
+    {
+      heading: 'Attack together',
+      text: 'Use the map to find weak castles and agree on one target. A shared attack brings more merits to everyone.',
+    },
+    {
+      heading: 'Keep Souls of Glory for big fights',
+      text: 'They work on an area, so wait until many soldiers stand in it.',
+    },
     {
       heading: "Don't bet on one breach",
       text: 'Breaking into a castle brings fewer plunder points since March 2026. Plan for steady fights, not for a single big raid.',
@@ -33,5 +75,5 @@ export const warForTheCrownGuide = defineShortGuide('War for the Crown', {
     },
   ],
   source:
-    "Based on the game's update notes up to December 2026. There is no full player guide we could check, so point values are missing until we see them in the game. Length and energy are confirmed by an active player.",
+    "Put together from a player video guide (Aeneas Calyx, January 2026) and the game's update notes up to December 2026. Length and energy are confirmed by an active player. Point values are still missing.",
 });

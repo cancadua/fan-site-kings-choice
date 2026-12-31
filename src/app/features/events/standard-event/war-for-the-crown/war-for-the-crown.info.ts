@@ -8,7 +8,6 @@ export const warForTheCrownInfo: EventInfo = {
     title: 'War for the Crown',
     subtitle: 'Troops and castle sieges',
     icon: 'flag',
-    tags: ['Short guide'],
     banner: eventArtwork(Event.WarForTheCrown),
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '2 days' },
@@ -24,7 +23,6 @@ export const warForTheCrownInfo: EventInfo = {
   seo: {
     title: 'War for the Crown Event Guide',
     description:
-      "King's Choice War for the Crown tips: Union or Path of the Lone King, castle breaches and the Vanguard role.",
+      "King's Choice War for the Crown guide: troop types, training rating, walls and rebels, Unions and when to use Souls of Glory.",
   },
-  short: true,
 };

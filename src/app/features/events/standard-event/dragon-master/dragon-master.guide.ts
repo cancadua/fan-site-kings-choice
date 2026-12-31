@@ -1,15 +1,25 @@
-import { defineShortGuide } from '../event-guide.schema';
+import { defineGuide } from '../event-guide.schema';
 
-export const dragonMasterGuide = defineShortGuide('Dragon Master', {
+export const dragonMasterGuide = defineGuide('Dragon Master', {
   intro:
-    'Hatch and combine dragon eggs, equip the dragons with Magic Stones and explore caves with friends.',
+    'Merge dragon eggs, equip five dragons with Magic Stones and take them through as many stages as you can.',
   rules: [
     {
-      heading: 'Good to know',
+      heading: 'Stages',
       points: [
-        'There are Flame, Frost, Mistral, Mountain and Thunder dragons.',
-        'Exploring can now drop a gold egg, but rarely.',
-        'Allies can help you purify, so ask in the alliance.',
+        'A stage has three levels. Beat the dragon masters of a level and a portal to the next one opens.',
+        'Challenging a dragon master costs no Energy, so you can try as often as you like.',
+        'In every new stage the eggs you find have one star more.',
+        'When you leave a level, what is left on the board turns into [[magic-dust|Magic Dust]].',
+      ],
+    },
+    {
+      heading: 'Dragons',
+      points: [
+        'Send one of each: Flame, Frost, Mistral, Mountain and Thunder.',
+        'A dragon is as strong as its knight (attributes and talents), its stars and its Magic Stones.',
+        'Any two eggs with the same stars can be merged. The same kind keeps its kind, two different ones give one of the two at random.',
+        'Matching Magic Stones keep their kind too. Exploring can also drop a gold egg, but rarely.',
       ],
     },
     {
@@ -20,19 +30,43 @@ export const dragonMasterGuide = defineShortGuide('Dragon Master', {
         'Every energy item adds 10, with no limit.',
       ],
     },
+    {
+      heading: 'Dragon Mountain',
+      points: [
+        'Necklaces let you take a place there. You can hold three, one in each section.',
+        'A place gives Magic Dust over time, more in the higher sections and more when your alliance controls the section.',
+        'You keep a place for 90 minutes at most.',
+      ],
+    },
   ],
   tips: [
     {
-      heading: 'Rush to stage 5',
-      text: 'Double stamina exploration opens there. It used to open at stage 8, so advice from before March 2026 puts it too late.',
+      heading: 'Save dust until stage 4',
+      text: 'The first three stages are easy enough with Energy alone. Later, spend dust on the first level of a new stage, where the new eggs are still few.',
     },
     {
-      heading: 'Combine stones of one kind',
-      text: 'Matching Magic Stones keep their type when they level up. Collect for the dragon you actually use.',
+      heading: 'Try the dragon masters often',
+      text: 'It is free, so check after every 10 Energy or so. Often you can beat several in a row and move on earlier.',
     },
     {
-      heading: 'Set Auto Compose first',
-      text: "It has preferences. Set them before the first run, so it doesn't use up what you wanted to keep. You can place red eggs and Magic Stones in pet exploration events, so save a few for them.",
+      heading: 'Reach stage 5',
+      text: 'There you can explore for double Energy, and eggs and stones merge by themselves. Set the preferences first, so nothing you want to keep is used up.',
+    },
+    {
+      heading: 'Empty the board before a portal',
+      text: 'Merge, equip and finish the open events first. The safe slot carries one egg to the next level, but it is not worth it between stages: eggs there have more stars.',
+    },
+    {
+      heading: 'Give the pet your best stone',
+      text: 'Take it off the dragon, put it into the pet exploration and equip it again after that. It may go up in quality, and stones stay with you for all stages while eggs are replaced.',
+    },
+    {
+      heading: 'Clear the space around spiders',
+      text: 'If you lose to a spider or its cave runs out of time, webs lock the tiles next to it for 6 moves. Move your items away before you try.',
+    },
+    {
+      heading: 'Return to the mountain after 90 minutes',
+      text: 'When your time is over, the same place is easy to take back. If you keep losing it, choose a lower one that you hold longer.',
     },
     {
       heading: 'Forget old shield builds',
@@ -40,5 +74,5 @@ export const dragonMasterGuide = defineShortGuide('Dragon Master', {
     },
   ],
   source:
-    "Energy and the EJ Score tab are checked in the game (December 2026). The rest comes from the game's update notes, and points for the event itself are still missing.",
+    "Energy and the EJ Score tab are checked in the game (December 2026). The rest comes from a player video guide (The Queen's Choice, December 2025) and the game's update notes. Points for the event itself are still missing.",
 });

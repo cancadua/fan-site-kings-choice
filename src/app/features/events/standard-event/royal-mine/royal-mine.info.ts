@@ -8,7 +8,6 @@ export const royalMineInfo: EventInfo = {
     title: 'Royal Mine',
     subtitle: 'Mining and raiding',
     icon: 'gem',
-    tags: ['Short guide'],
     banner: eventArtwork(Event.RoyalMine),
     facts: eventFacts({
       duration: { Duke: '1–2 days' },
@@ -24,7 +23,6 @@ export const royalMineInfo: EventInfo = {
   seo: {
     title: 'Royal Mine Event Guide',
     description:
-      "King's Choice Royal Mine tips: practice battles that cost your friends nothing and the last-hour rule.",
+      "King's Choice Royal Mine guide: what each tile gives, how the mist moves, why emblems come first and which knights to use.",
   },
-  short: true,
 };

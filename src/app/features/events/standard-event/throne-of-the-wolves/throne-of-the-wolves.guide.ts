@@ -1,32 +1,71 @@
-import { defineShortGuide } from '../event-guide.schema';
+import { defineGuide } from '../event-guide.schema';
 
-export const throneOfTheWolvesGuide = defineShortGuide('Throne of the Wolves', {
+export const throneOfTheWolvesGuide = defineGuide('Throne of the Wolves', {
   intro:
-    'Lords hunt the Lupine King together. Beat him and you may take his place, and then everyone hunts you.',
+    'Play cards to get stronger, then hunt the Lupine King. Land the last hit and you take his place, and then everyone hunts you.',
   rules: [
     {
-      heading: 'Good to know',
+      heading: 'Cards and stages',
       points: [
-        'Drumsticks are the energy here. They cap at 64, it was 60 before March 2026. An empty bar is full after 4 hours.',
-        'The Lupine King can turn other lords into werewolves. You get a message when it happens to you.',
+        'You see three cards from the pool of the stage. When the pool is empty, the stage boss appears. It usually takes two hits.',
+        'Two matching cards can be merged for 1 Drumstick into a better one.',
+        'Any two monsters can be merged again into a golden card. Beat it in two hits and you skip to the next stage.',
+        'As a werewolf you go straight to the next stage.',
+      ],
+    },
+    {
+      heading: 'Your team',
+      points: [
+        'Your five strongest knights fight. Their talents decide HP and attack.',
+        'The fight goes on pair by pair until one side has nobody left. If both fall together, the attacker wins.',
+        'Drumsticks cap at 64, it was 60 before March 2026. An empty bar is full after 4 hours.',
         'A pet with this [[bloodline|bloodline]] gives 8, 16 or 24 Drumsticks once a day. It needs Physique and Liveliness.',
+      ],
+    },
+    {
+      heading: 'The Lupine King',
+      points: [
+        'You attack him with the tears you collect. You can carry 12.',
+        'Wolfsbane adds damage, and more of it adds more. You lose a part of it every time a king falls.',
+        'The king chooses three lords as werewolves. The longer he lives, up to a full hour, the more points all of them get.',
+        'Werewolves cannot attack the king.',
       ],
     },
   ],
   tips: [
     {
-      heading: 'Trust the preview',
-      text: "The challenge screen shows the damage to expect, with the whole team's attack and Wolfsbane included. If it isn't enough, add Wolfsbane before you spend Drumsticks.",
+      heading: 'Merge every golden horn',
+      text: 'Do not pick up the first one. Wait for a second and merge them: this makes one knight stronger for the rest of the event. A mirror card, which copies another card, is best used on a horn too.',
+    },
+    {
+      heading: 'Move on when the horns are gone',
+      text: 'Later stages pay more. Once all horns of a stage are merged, use a golden monster to skip the rest of it.',
+    },
+    {
+      heading: 'Look at the pairs before a fight',
+      text: 'Tap the card first and arrange your knights: the strongest against the strongest enemy, the others against someone weaker. A bad order loses fights you should win.',
+    },
+    {
+      heading: 'Know your number',
+      text: 'Your damage times 12 tears is the most you can take from the king. Save all 12 and strike when his HP drops below that number.',
+    },
+    {
+      heading: 'As king or werewolf, stand still',
+      text: 'You do not get lost HP back. Play a few cards for the shield and the rewards, then stop, because time alive brings the points.',
+    },
+    {
+      heading: 'Save refresh scrolls for the wolf',
+      text: 'Many cards are useless or dangerous for a werewolf. A refresh gives you another one without a fight.',
+    },
+    {
+      heading: 'See what is left in the pool',
+      text: 'The "!" near the end of a stage shows the remaining cards. If no second horn is coming, take the one you kept.',
     },
     {
       heading: 'Practice on your own server',
-      text: 'In the cross-server round, lords from one server can fight practice battles against each other. Test your team there first. You can also practice against the Lupine King when he comes from your server.',
-    },
-    {
-      heading: 'Follow the transformations',
-      text: 'The records show who became Lupine King and when. That tells you who has the strength to do it again.',
+      text: 'In the cross-server round, lords from one server can fight practice battles. Test your team there first.',
     },
   ],
   source:
-    'Rules, length and Drumsticks are confirmed by an active player (December 2026), practice battles come from the update notes. Point values are still missing.',
+    "Put together from a player video guide (The Queen's Choice, November 2025) and the game's update notes. Length and Drumsticks are confirmed by an active player (December 2026). Point values are still missing.",
 });

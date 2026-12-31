@@ -8,7 +8,6 @@ export const mysteriousDesertInfo: EventInfo = {
     title: 'Mysterious Desert',
     subtitle: 'Jewels, bosses and ruins',
     icon: 'sun',
-    tags: ['Short guide'],
     banner: eventArtwork(Event.MysteriousDesert),
     facts: eventFacts({
       duration: { Earl: '1–2 days', Duke: '1–2 days', King: '2 days' },
@@ -20,7 +19,6 @@ export const mysteriousDesertInfo: EventInfo = {
   seo: {
     title: 'Mysterious Desert Event Guide',
     description:
-      "King's Choice Mysterious Desert tips: beat the 25-round limit, change Jewels per boss and time Journey Mode.",
+      "King's Choice Mysterious Desert guide: hold one quarter, beat bosses early, complete Jewel sets and hunt shining rats.",
   },
-  short: true,
 };
