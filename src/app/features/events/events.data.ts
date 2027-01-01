@@ -9,7 +9,7 @@ import {
 const EVENTS: NavHubItem<Event>[] = [
   {
     id: Event.UnchartedWaters,
-    reviewed: '2026-11-15',
+    reviewed: '2027-01-01',
     title: 'Uncharted Waters',
     subtitle: 'Trade & plunder event',
     icon: 'compass',

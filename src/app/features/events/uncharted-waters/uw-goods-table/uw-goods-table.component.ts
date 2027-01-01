@@ -6,28 +6,28 @@ interface Good {
   weight: number;
 }
 
-/** Base prices and weights from a community table. */
+/** Base prices worked out from prices and percentages in six cities, January 2027. */
 const GOODS: Good[] = [
   { name: 'Agate', baseCost: 1000, weight: 100 },
-  { name: 'Alcohol', baseCost: 847, weight: 65 },
-  { name: 'Banana', baseCost: 50, weight: 4 },
-  { name: 'Carpets', baseCost: 397, weight: 30 },
+  { name: 'Alcohol', baseCost: 850, weight: 65 },
+  { name: 'Bananas', baseCost: 50, weight: 4 },
+  { name: 'Carpets', baseCost: 400, weight: 30 },
   { name: 'Cloth', baseCost: 250, weight: 22 },
-  { name: 'Diamonds', baseCost: 1196, weight: 80 },
-  { name: 'Dye', baseCost: 299, weight: 20 },
-  { name: 'Firearms', baseCost: 1103, weight: 100 },
+  { name: 'Diamonds', baseCost: 1200, weight: 80 },
+  { name: 'Dye', baseCost: 300, weight: 20 },
+  { name: 'Firearms', baseCost: 1100, weight: 100 },
   { name: 'Fish', baseCost: 70, weight: 5 },
-  { name: 'Gold', baseCost: 896, weight: 75 },
-  { name: 'Leather', baseCost: 206, weight: 16 },
+  { name: 'Gold', baseCost: 900, weight: 75 },
+  { name: 'Leather', baseCost: 200, weight: 16 },
   { name: 'Meat', baseCost: 90, weight: 6 },
-  { name: 'Medicine', baseCost: 160, weight: 11 },
-  { name: 'Paper', baseCost: 132, weight: 10 },
+  { name: 'Medicine', baseCost: 150, weight: 11 },
+  { name: 'Paper', baseCost: 130, weight: 13 },
   { name: 'Peanuts', baseCost: 110, weight: 10 },
-  { name: 'Pearls', baseCost: 728, weight: 68 },
-  { name: 'Porcelain', baseCost: 798, weight: 57 },
-  { name: 'Tea leaves', baseCost: 451, weight: 37 },
+  { name: 'Pearls', baseCost: 750, weight: 68 },
+  { name: 'Porcelain', baseCost: 800, weight: 57 },
+  { name: 'Tea leaves', baseCost: 450, weight: 37 },
   { name: 'Tin', baseCost: 350, weight: 25 },
-  { name: 'Tobacco', baseCost: 525, weight: 50 },
+  { name: 'Tobacco', baseCost: 500, weight: 50 },
 ];
 
 /** Goods at or above this value per weight are marked as the best cargo. */

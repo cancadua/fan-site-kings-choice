@@ -23,33 +23,39 @@
       <app-content-list
         [items]="[
           'Voyager\'s Coins: the starting amount depends on your title level.',
-          'Supply Barrels: used up by voyages and recover over time. Items refill them instantly.',
+          'Supply Barrels: a voyage costs 1, however far you sail. They recover over time, and items refill them instantly.',
           'A pet with the Uncharted Waters bloodline gives 2, 3 or 4 Supply Barrels once a day. It needs 60, 75 or 90 in Physique and Liveliness.',
         ]"
       />
+      <app-content-figure [figure]="mapMarks" />
     </app-content-section>
 
     <app-content-section heading="Prices">
       <app-content-text>
         The percentage next to a good compares its price with normal: 109% sells
-        9% above the usual price. Prices rarely go to 110% (max), so buy below
-        100% and sell from around 105% up. (Different alliances/servers set
+        9% above the usual price. We saw everything from 86% to 110%, so buy
+        below 95% and sell from around 105% up. (Different alliances/servers set
         their own thresholds for what counts as "high" and "low".)
       </app-content-text>
+      <app-content-figure [figure]="marketMarks" />
+      <app-content-note>
+        When the timer on the map ends, all prices change and Products Info
+        starts empty.
+      </app-content-note>
     </app-content-section>
 
     <app-content-section heading="Ship upgrades">
       <app-content-text>
         Upgrade your ship with voyage EXP or Gold. Each upgrade lets you pick
-        one of two random skills:
+        one of a few random skills:
       </app-content-text>
       <app-content-list
         [items]="[
-          'Expansion: more storage. The total weight of your goods can\'t exceed it.',
-          'Accounts: extra profit when selling.',
+          'Profit: extra profit when selling. Level 16 adds 16% of the profit.',
+          'Expand: more storage, 300K on level 7 and 350K on level 8. The total weight of your goods can\'t exceed it.',
           'Battle: better odds in fights, both attacking and defending.',
           'Loot: more loot after winning a battle.',
-          'Espionage: cheaper refreshes of nearby players.',
+          'Intel: cheaper refreshes of nearby players.',
         ]"
       />
       <app-content-note>
@@ -65,22 +71,40 @@
       </app-content-text>
       <app-uw-goods-table />
       <app-content-note>
-        Base prices based on old version, to verify! In game, each city's
-        percentage moves them up or down.
+        Base price is 100%. Each city's percentage moves it up or down. Checked
+        in the game in January 2027.
       </app-content-note>
     </app-content-section>
   } @else if (activeTab().value === 'smart-play') {
     <app-content-steps checklist="uncharted-waters">
-      <app-content-step heading="Take Expansion and Accounts early">
+      <app-content-step heading="Buy specialties, sell them at 105% or more">
         <app-content-text>
-          More storage means more goods per trip, and Accounts makes every sale
-          pay more, so you grow quicker.
+          The icon over a city is its specialty. In all six cities we checked it
+          was the cheapest good, at 86–90%. Sold where the price is 105–110%, it
+          brings about 20%. If it is sold out, take goods with a thumb.
         </app-content-text>
       </app-content-step>
-      <app-content-step heading="Fill the hold with dense goods">
+      <app-content-step heading="Know what limits you">
+        <app-content-list
+          [items]="[
+            'Coins: with a 300K hold you need about 3 to 4 million to fill it. Until then weight does not matter, only the difference in %.',
+            'Stock: from 1 to 2 million, one good may run out. All the Meat of a city cost under 1 million, all the Diamonds about 2 million. Plan two goods for the same city.',
+            'Weight: once the hold is full, Diamonds, Dye and Meat carry the most value.',
+          ]"
+        />
+      </app-content-step>
+      <app-content-step heading="Profit first, Expand before the hold is full">
         <app-content-text>
-          Diamonds, Dye, Meat and Medicine carry the most value per weight. See
-          the Goods table on the Basic information tab.
+          Profit pays on every sale from the first day. More storage brings
+          nothing while your coins cannot fill the ship, so take Expand when you
+          get close to the limit.
+        </app-content-text>
+      </app-content-step>
+      <app-content-step heading="Never let the barrels stand full">
+        <app-content-text>
+          Each voyage grows all your coins, so early ones count the most. Six
+          voyages in a row with 17–24% each turned 0.98 million into 3.02
+          million.
         </app-content-text>
       </app-content-step>
       <app-content-step heading="Share prices with your alliance">
@@ -102,6 +126,7 @@
             'Buy as many of those as you can and sell the rest back. Buying and selling in the same city costs nothing.',
           ]"
         />
+        <app-content-figure [figure]="infoMarks" />
         <app-content-note>
           Then tell your alliance that the city is empty, or mark it as Vacant
           in the Cities tool, so the others skip it.
