@@ -81,7 +81,7 @@
       </app-content-text>
       <app-content-list
         [items]="[
-          'Pick the alliance you want to raid.',
+          'Stop on a carriage tile and pick the alliance you want to raid.',
           'Choose up to 5 knights.',
           'Roll the dice: each roll uses one of your event dice and moves you 1 to 6 tiles.',
           'Earn Funds for landing on economic buildings.',
@@ -113,7 +113,8 @@
       <app-content-list
         [items]="[
           'Build: grows your economy. Saving it for later gives more Funds.',
-          'All Realm Revival and Link Construction: speed up your economy.',
+          'All Realm Revival: speeds up your economy.',
+          'Link Construction: links three buildings, so investing in one boosts the others.',
           'Big Sale, Technical Novelty and Carnival Party: worth more once your buildings are upgraded, ideally level 3 or higher.',
           'Investment Boost and Collection: best together with Rapid Speed, on upgraded buildings.',
           'Talented Investor: play it on its own, not together with the same effect.',
@@ -145,8 +146,9 @@
       <app-content-text>Movement cards:</app-content-text>
       <app-content-list
         [items]="[
-          'Slow Speed: control your movement and stop on the tile you want.',
-          'Lead Dice: control your movement, especially around the Civic Center and Health Center.',
+          'Rapid Speed: roll two dice at once.',
+          'Slow Speed: shorter moves, so you can stop on the tile you want.',
+          'Lead Dice: choose the number you roll. On a raid, keep it until the Civic Center is 6 tiles away or less.',
           'Guardian: move to a strategic point of the board.',
         ]"
       />
@@ -274,7 +276,7 @@
           [items]="[
             'Investment Boost + Collection + Rapid Speed: the most Funds from your economy, best on upgraded buildings.',
             'Guardian + Slow Speed on a raid: jump to a strategic point, then control your moves and collect extra Funds.',
-            'Link Construction + Slow Speed + enough Funds: trigger the boosted effect.',
+            'Link Construction + Slow Speed + enough Funds: stop on a linked building and invest there.',
             'Golden Tree + many members online: agree on a time so as many players as possible benefit.',
           ]"
         />

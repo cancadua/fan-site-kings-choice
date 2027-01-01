@@ -42,7 +42,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
     {
       heading: 'Points',
-      text: 'You get them when you leave a page. Ten pages make one case, so Case 3-5 is page 25. These are the points of a Cross-Server round. A black mask pays for one attack on a lord nearby, worth 306 to 310 points if it works.',
+      text: 'You get them when you leave a page. Ten pages make one case, so Case 3-5 is page 25. These are the points of a Cross-Server round. A black mask is an item for one attack on a lord nearby. It brings 306 to 310 points if it works.',
       table: {
         label: 'Event points by page',
         columns: ['Page', 'Points', 'Total'],
@@ -63,7 +63,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
       points: [
         'One hit takes your Attack minus the Defense of the criminal. You always hit first, and he hits back the same way until he falls.',
         'Lost HP does not come back on the next page.',
-        'If you lose a fight, you fall back to the start of the stage. A new stage starts every 10 pages, and pages 20 and 30 are only a boss fight.',
+        'If you lose a fight, you fall back to the first page of the case. Pages 20 and 30 are only a boss fight.',
         'A man in a black hood has a counter. It drops by 1 with every Clue, and at the end he hits you once, even while he is covered.',
       ],
       figure: {
@@ -136,7 +136,7 @@ export const mysteryMurderGuide = defineGuide('Mystery Murder', {
     },
     {
       heading: 'Never start a fight you may lose',
-      text: 'A lost fight throws you back to the start of the stage. Check the estimated loss first, above all before a boss. One Attack tile can save a whole round: on pages 20 and 30 it would have saved 1,297 and 1,589 HP.',
+      text: 'A lost fight throws you back to the first page of the case. Check the estimated loss first, above all before a boss. One Attack tile can save a whole round: on pages 20 and 30 it would have saved 1,297 and 1,589 HP.',
     },
   ],
   source:

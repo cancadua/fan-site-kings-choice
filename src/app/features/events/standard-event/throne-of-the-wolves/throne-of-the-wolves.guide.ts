@@ -25,8 +25,8 @@ export const throneOfTheWolvesGuide = defineGuide('Throne of the Wolves', {
     {
       heading: 'The Lupine King',
       points: [
-        'You attack him with the tears you collect. You can carry 12.',
-        'Wolfsbane adds damage, and more of it adds more. You lose a part of it every time a king falls.',
+        'You attack him with tears. They are cards you win from bandits and werewolves, and you can carry 12.',
+        'Wolfsbane is a card too: the more you carry, the more damage you deal. You lose a part of it every time a king falls.',
         'The king chooses three lords as werewolves. The longer he lives, up to a full hour, the more points all of them get.',
         'Werewolves cannot attack the king.',
       ],
@@ -35,7 +35,7 @@ export const throneOfTheWolvesGuide = defineGuide('Throne of the Wolves', {
   tips: [
     {
       heading: 'Merge every golden horn',
-      text: 'Do not pick up the first one. Wait for a second and merge them: this makes one knight stronger for the rest of the event. A mirror card, which copies another card, is best used on a horn too.',
+      text: 'Two golden horns merged into one card make a knight hit harder for the rest of the event. So leave the first one lying until a second comes. A mirror card copies another card: use it on a horn.',
     },
     {
       heading: 'Move on when the horns are gone',

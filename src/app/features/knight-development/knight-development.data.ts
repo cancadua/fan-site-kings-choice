@@ -41,7 +41,7 @@ export const KNIGHT_SECTIONS: Section[] = [
             ],
             items: [
               'Additional aura percentage bonuses',
-              'Combined amount of talents in the main attribute',
+              'Combined amount of talents in the main attribute. The stars of a talent, 1★ to 6★, show how much one upgrade adds',
             ],
           },
         ],
@@ -181,6 +181,7 @@ export const KNIGHT_SECTIONS: Section[] = [
     content: [
       {
         text: [
+          'An edict tries to raise one talent of its attribute by a level. It can fail, and the more stars a talent has, the more often it fails.',
           'Never use a Strength edict on a 2★ Strength talent. Use it on a 5★ or 6★ one instead.',
           'After 8 failed edicts in a row the 9th is guaranteed, and every success resets the count. That hardly matters on a 1★ or 2★ talent, but on 6★ it makes an edict worth about 24% more on average.',
           'Talent EXP should upgrade 1★, 2★, 3★, and 4★ talents where cost per upgrade is lower.',
@@ -274,7 +275,7 @@ export const KNIGHT_SECTIONS: Section[] = [
           {
             text: [
               'Objective: Unlock every daily activity, maximize silver production, establish four specialists.',
-              'Forget rankings. The whales own the first month. You build the engine.',
+              'Forget rankings. Big spenders own the first month. You build the engine.',
             ],
           },
         ],
@@ -285,10 +286,10 @@ export const KNIGHT_SECTIONS: Section[] = [
           {
             text: [],
             items: [
-              'Strength → Edward > Magellan, but you swap to an Arthurian very quickly',
-              'Leadership → Francis Drake > Galileo, but you get an aura Scholar really quickly',
-              'Charisma → Edward > Bertrand',
-              'Intellect → Dante > Magellan',
+              'Strength → Edward, then Magellan, but you swap to an Arthurian very quickly',
+              'Leadership → Francis Drake, then Galileo, but you get an aura Scholar really quickly',
+              'Charisma → Edward, then Bertrand',
+              'Intellect → Dante, then Magellan',
             ],
           },
         ],

@@ -35,7 +35,7 @@ export const warForTheCrownGuide = defineGuide('War for the Crown', {
       heading: 'Merits and allies',
       points: [
         'Battle Merits come from castles, walls and defeated soldiers. They count for the points of your whole side.',
-        'Castles in one Union do not attack each other and can send help.',
+        'A Union is an agreement between castles. They do not attack each other and can send help.',
         'Fallen soldiers sometimes leave a [[soul-of-glory|Soul of Glory]], which makes your troops stronger or hurts the enemy in an area.',
       ],
     },
@@ -62,8 +62,8 @@ export const warForTheCrownGuide = defineGuide('War for the Crown', {
       text: 'Breaking into a castle brings fewer plunder points since March 2026. Plan for steady fights, not for a single big raid.',
     },
     {
-      heading: 'Compare both paths',
-      text: 'The same update made the Path of the Lone King buff stronger. Read its current value before you agree to a Union.',
+      heading: 'Read the Lone King buff first',
+      text: 'The same update made the buff called Path of the Lone King stronger. We have not confirmed when it works, so read it in the game before you agree to a Union.',
     },
     {
       heading: 'Swap skills between fights',
@@ -71,7 +71,7 @@ export const warForTheCrownGuide = defineGuide('War for the Crown', {
     },
     {
       heading: 'Prepare a second Vanguard',
-      text: 'The Vanguard can hand over the role, and it can also pass on automatically. Decide who comes next before the first march.',
+      text: 'The Vanguard is the lord who marks a territory with a bugle. He can hand over the role, and it passes on by itself when he does not mark for some time. Decide who comes next before the first march.',
     },
   ],
   source:
